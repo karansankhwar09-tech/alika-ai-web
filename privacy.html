@@ -165,34 +165,60 @@
 
     <div class="card">
         <h1>Privacy & Security Policy</h1>
-        <p class="meta-date">Version 1.0.4 • Effective: November 2026</p>
+        <p class="meta-date">Version 1.0.4 • Effective: December 2026</p>
 
-        <p>ALIKA AI ("we", "our", or "the application") respects your personal privacy and values architectural transparency. This Privacy Policy details how data is handled across our Windows desktop application and official website.</p>
+        <p>ALIKA AI ("we", "our", or "the application") is a personal AI desktop assistant developed by <strong>Karan Gautam</strong>. We design ALIKA AI with a local-first architecture and transparent data practices. This Privacy Policy details how data is handled across our Windows desktop application, optional companion sync services, and official website.</p>
 
         <div class="highlight-box">
-            <strong>Local-First Guarantee:</strong> ALIKA AI operates on a private Bring-Your-Own-Key (BYOK) architecture. Your Gemini API key is stored locally on your machine in <code>secrets.json</code>. No intermediate developer servers intercept, log, or broker your communications.
+            <strong>Local-First &amp; Flexible Access:</strong> ALIKA AI is completely free software (₹0 / $0) with no paid tiers or subscriptions. In Bring-Your-Own-Key (BYOK) mode, your Google Gemini API key is stored locally on your machine and requests go directly to Google. Optional Free Guest Mode and Cloud Sync features use our Cloudflare backend strictly to enforce fair-use quotas, issue short-lived ephemeral session tokens, or sync data you explicitly opt in to back up.
         </div>
 
-        <h2>1. Microphone & Voice Data</h2>
-        <p>ALIKA AI Desktop accesses your device's microphone exclusively when actively in session or when the optional Hands-Free "Hey Alika" Wake Word listener is enabled. Voice audio streams are transmitted via TLS-encrypted WebSockets directly to Google Gemini Live WebSockets for real-time natural language reasoning. We do not record, store, log, or sell your voice data to any third party.</p>
+        <h2>1. Microphone, Voice &amp; Optional Webcam Data</h2>
+        <ul>
+            <li><strong>Live Voice Sessions:</strong> ALIKA AI Desktop accesses your device's microphone exclusively when you actively start a session or enable the optional Hands-Free "Hey Alika" Wake Word listener. Voice audio streams are transmitted via TLS-encrypted WebSockets to Google Gemini Live API for real-time natural language reasoning.</li>
+            <li><strong>Wake-Word Speech Snippets:</strong> When hands-free wake-word detection is enabled, short audio snippets may be processed via speech recognition services (including Google Speech Recognition) strictly to detect wake-word triggers and transcribe spoken commands.</li>
+            <li><strong>Optional Webcam Perception (<code>Alt + C</code>):</strong> Camera access is disabled by default and captures a single frame only when you explicitly invoke visual camera tools. We do not continuously record, store, log, or sell audio or video data.</li>
+        </ul>
 
-        <h2>2. Screen Perception & RAM Frames</h2>
-        <p>When you explicitly trigger <strong>Alt + Q</strong> ("Ask About Screen") or activate screen-reading tools, ALIKA AI captures an in-memory frame of your desktop via local Win32/MSS APIs. These frames reside strictly in volatile RAM for the duration of the query and are discarded immediately upon completion. ALIKA AI does not continuously broadcast, stream, or archive your screen.</p>
+        <h2>2. Screen Perception, Clipboard &amp; User-Saved Files</h2>
+        <ul>
+            <li><strong>Screen Perception (<code>Alt + Q</code>):</strong> When you explicitly trigger "Ask About Screen" or screen-reading tools, ALIKA AI captures an in-memory frame of your desktop via local Windows APIs. Frames reside transiently in volatile RAM for the duration of your query and are discarded immediately afterward unless you explicitly instruct the app to save a screenshot (saved locally to <code>~/Pictures/AlikaScreenshots</code>).</li>
+            <li><strong>RAM-Only Clipboard Watcher:</strong> When enabled, clipboard monitoring operates strictly in local RAM to assist with user-requested actions and is never uploaded to developer servers.</li>
+        </ul>
 
-        <h2>3. Local Data Storage & SQLite Memory</h2>
-        <p>Personal memories, study targets, and daily progress are persisted locally on your device within a dedicated SQLite database (<code>alika_daily_memory.sqlite</code>) and local JSON configs. You retain complete ownership and physical control over these files. They can be inspected or purged at any time by deleting the local application directory.</p>
+        <h2>3. Local Data Storage, Store Migration &amp; Uninstallation</h2>
+        <ul>
+            <li><strong>Local SQLite Memory &amp; Configs:</strong> Conversation history, personal memories (CHRONICLE / CORTEX / SOUL), Sticky To-Dos, Notch Notes, daily targets, and preferences are stored locally on your device in an SQLite database and JSON configuration files under <code>%USERPROFILE%\.alika-ai</code> (Microsoft Store Edition) or <code>%APPDATA%\Alika AI</code> (Direct Edition).</li>
+            <li><strong>Read-Only Edition Migration:</strong> When upgrading to the Microsoft Store Edition, existing local data is copied safely without altering your original Direct Edition files.</li>
+            <li><strong>User-Saved Notes &amp; Local Logs:</strong> Exported notes are saved locally under <code>~/Documents/ALIKA_Notes</code>, and diagnostic logs (<code>logs/crash.log</code>) remain on your PC unless you manually share them with support.</li>
+            <li><strong>Clean Removal:</strong> Uninstalling the Microsoft Store Edition via <strong>Windows Settings &gt; Apps &gt; Installed apps &gt; ALIKA AI &gt; Uninstall</strong> removes the application package cleanly while preserving your local <code>%USERPROFILE%\.alika-ai</code> data folder so your personal notes are not lost; you may delete that folder manually at any time.</li>
+        </ul>
 
-        <h2>4. System Automation & Windows APIs</h2>
-        <p>Desktop automation actions—such as brightness adjustments, audio volume controls, media controls (GSMTC), and application launching—execute on your local machine via our lightweight local FastAPI agent running on port <code>8765</code>. The agent interacts with authorized Windows UI Automation (UIA) APIs only upon user instruction and does not monitor private keystrokes or unrelated filesystem directories.</p>
+        <h2>4. System Automation &amp; Local Loopback Agent</h2>
+        <p>Desktop automation actions—such as brightness adjustments, audio volume controls, media controls (GSMTC), window management, and application launching—execute locally on your Windows PC via our bundled Python Desktop Agent communicating strictly over localhost loopback (<code>127.0.0.1</code>). The agent interacts with Windows APIs only upon your instruction and does not monitor private keystrokes or unrelated directories.</p>
 
-        <h2>5. Website Privacy, Cookies & Discussions</h2>
-        <p>The official website (<code>https://alika-ai.vercel.app/</code>) does not deploy third-party advertising cookies or tracking beacons. Client-side storage (<code>localStorage</code>) is used solely to store local feedback sandbox entries and UI preferences (e.g. Calm Mode). Community discussions are powered by GitHub Discussions via Giscus, which operates subject to GitHub's standard privacy practices.</p>
+        <h2>5. Optional Cloud Worker, Guest Mode &amp; Sync Services</h2>
+        <p>No developer server intercepts your private BYOK Gemini API traffic. However, if you choose to use optional cloud features, ALIKA AI communicates over HTTPS with our Cloudflare Worker backend (<code>https://alika-cloud-backend.alika-brain.workers.dev</code>) and Cloudflare D1 database:</p>
+        <ul>
+            <li><strong>Free Guest Mode &amp; Ephemeral Tokens:</strong> Allows testing without a personal API key using daily fair-use quotas and short-lived ephemeral Gemini Live session tokens.</li>
+            <li><strong>Optional Google Sign-In &amp; Cloud Sync:</strong> If you explicitly sign in with Google and enable Cloud Backup or Daily Target sync, your account identifier, daily targets, and synced notes are stored in Cloudflare D1 so you can access them across sessions. You may request deletion of your cloud records at any time.</li>
+            <li><strong>Optional Web Search:</strong> When you ask ALIKA AI to search the web, search queries are sent to DuckDuckGo (<code>lite.duckduckgo.com</code> / <code>html.duckduckgo.com</code>) without personal account identifiers.</li>
+        </ul>
 
-        <h2>6. Third-Party Services & Google Gemini</h2>
-        <p>Direct API communications connect directly from your machine to Google Cloud AI endpoints using your personal Google AI Studio key. Usage is governed by Google Cloud and Google AI Studio API Terms of Service.</p>
+        <h2>6. Live Generative AI &amp; Content Reporting</h2>
+        <p>ALIKA AI generates text and voice responses dynamically using Google Gemini models. AI-generated outputs may occasionally be inaccurate or unexpected. Users can report inappropriate or harmful AI-generated content directly inside the desktop app via <strong>Report AI Content</strong> in Settings/Help (which directs reports to our issue tracker and developer support) or by emailing us directly.</p>
 
-        <h2>7. Contact & Security Inquiries</h2>
-        <p>For questions or security disclosures regarding this policy, reach out via our official GitHub repository: <a href="https://github.com/karansankhwar09-tech/alika-ai-web" target="_blank" rel="noopener noreferrer">karansankhwar09-tech/alika-ai-web</a>.</p>
+        <h2>7. Website Privacy, Cookies &amp; Discussions</h2>
+        <p>The official website (<code>https://alika-ai.vercel.app/</code>) does not deploy third-party advertising cookies or tracking beacons. Client-side storage (<code>localStorage</code>) is used solely for UI preferences (such as Calm Mode) and local sandbox entries. Community discussions powered by GitHub Discussions (Giscus) operate under GitHub's privacy practices.</p>
+
+        <h2>8. Contact, Data Deletion &amp; Security Inquiries</h2>
+        <p>For questions about this Privacy Policy, requests to delete optional cloud sync data, or security and content reports, contact the developer directly:</p>
+        <ul>
+            <li><strong>Developer:</strong> Karan Gautam</li>
+            <li><strong>Support Email:</strong> <a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a></li>
+            <li><strong>Official Website:</strong> <a href="https://alika-ai.vercel.app/">https://alika-ai.vercel.app/</a></li>
+            <li><strong>GitHub Repository:</strong> <a href="https://github.com/karansankhwar09-tech/alika-ai-web" target="_blank" rel="noopener noreferrer">karansankhwar09-tech/alika-ai-web</a></li>
+        </ul>
     </div>
 
     <footer>
