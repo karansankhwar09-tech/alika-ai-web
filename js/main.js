@@ -144,52 +144,56 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Preload transparent character state sprites cleanly for instant zero-flash state switching
+  const personaSprites = {
+    idle: 'assets/alika_state_idle.png',
+    listening: 'assets/alika_state_listening.png',
+    thinking: 'assets/alika_state_thinking.png',
+    speaking: 'assets/alika_state_speaking.png',
+    seeing: 'assets/alika_state_seeing.png',
+    acting: 'assets/alika_state_acting.png'
+  };
+  Object.values(personaSprites).forEach((src) => {
+    const pre = new Image();
+    pre.src = src;
+  });
+
   // 6. Phase 2: Neural Orb & Character Persona State Controller (Lab Demo)
   const orbStateBtns = document.querySelectorAll('.orb-state-btn');
   const interactiveNeuralOrb = document.getElementById('interactiveNeuralOrb');
   const orbStateDescription = document.getElementById('orbStateDescription');
   const orbStateBadge = document.getElementById('orbStateBadge');
-  const personaCharacterVideo = document.getElementById('personaCharacterVideo');
-  const personaVideoSource = document.getElementById('personaVideoSource');
-
-  const personaClips = {
-    idle: 'assets/idle.mp4',
-    listening: 'assets/listening.mp4',
-    thinking: 'assets/thinking.mp4',
-    speaking: 'assets/speaking.mp4',
-    seeing: 'assets/seeing.mp4',
-    acting: 'assets/acting.mp4'
-  };
+  const personaCharacterImg = document.getElementById('personaCharacterImg');
 
   const orbStateData = {
     idle: {
       badge: 'State: Idle (Passive Baseline)',
-      desc: 'Dedicated idle loop (assets/idle.mp4). Natural resting posture and breathing baseline. Minimal background power draw. Local hotkey listener (Alt + M) active.',
+      desc: 'Resting posture and relaxed baseline. Minimal background resource draw with global hotkey listener (Alt + M) standing by.',
       color: 'text-cyan-400'
     },
     listening: {
       badge: 'State: Listening (Microphone Active)',
-      desc: 'Dedicated listening clip (assets/listening.mp4, trimmed 0.0s–2.8s from idle footage). Attentive expression and gaze. Real-time Voice Activity Detection (VAD) active.',
+      desc: 'Attentive listening expression and gaze. Real-time Voice Activity Detection (VAD) active over encrypted Gemini Live WebSockets.',
       color: 'text-emerald-400'
     },
     thinking: {
       badge: 'State: Thinking (Gemini Live Reasoning)',
-      desc: 'Dedicated thinking footage (assets/thinking.mp4). Thoughtful, hand-to-chin gesture during multimodal inference. Connecting speech tokens and screen context.',
+      desc: 'Reflective multimodal inference posture while reasoning across speech tokens and desktop vision context.',
       color: 'text-indigo-400'
     },
     speaking: {
       badge: 'State: Speaking (Voice Synthesized)',
-      desc: 'Dedicated speaking clip (assets/speaking.mp4, from talking footage). Natural talking movement and gestures. Streaming low-latency voice packets with interrupt capability.',
+      desc: 'Natural expressive conversational pose while streaming low-latency voice responses with instant barge-in interrupt support.',
       color: 'text-amber-400'
     },
     seeing: {
       badge: 'State: Seeing (Screen Vision Active)',
-      desc: 'Dedicated seeing clip (assets/seeing.mp4, trimmed 2.2s–5.0s from idle footage). Attentive observing gaze and subtle blink. Capturing desktop frames via Win32 MSS API (Alt + Q).',
+      desc: 'Focused visual inspection posture when analyzing active desktop regions via Win32 MSS (Alt + Q) in volatile RAM.',
       color: 'text-cyan-300'
     },
     acting: {
       badge: 'State: Acting (Windows System Automation)',
-      desc: 'Dedicated acting clip (assets/acting.mp4, trimmed 1.5s–4.5s from talking footage). Expressive dynamic movement. Executing authorized local system actions via FastAPI agent (:8765).',
+      desc: 'Dynamic execution state while dispatching authorized local system actions via FastAPI agent (:8765).',
       color: 'text-rose-400'
     }
   };
@@ -212,17 +216,14 @@ document.addEventListener('DOMContentLoaded', () => {
           orbStateDescription.textContent = orbStateData[targetState].desc;
         }
 
-        if (personaCharacterVideo && personaVideoSource && personaClips[targetState]) {
-          const newSrc = personaClips[targetState];
-          const currentSrcAttr = personaVideoSource.getAttribute('src');
-          if (currentSrcAttr !== newSrc) {
-            personaCharacterVideo.classList.add('switching');
+        if (personaCharacterImg && personaSprites[targetState]) {
+          const newSrc = personaSprites[targetState];
+          if (personaCharacterImg.getAttribute('src') !== newSrc) {
+            personaCharacterImg.classList.add('switching');
             setTimeout(() => {
-              personaVideoSource.setAttribute('src', newSrc);
-              personaCharacterVideo.load();
-              personaCharacterVideo.play().catch(() => {});
-              personaCharacterVideo.classList.remove('switching');
-            }, 150);
+              personaCharacterImg.setAttribute('src', newSrc);
+              personaCharacterImg.classList.remove('switching');
+            }, 130);
           }
         }
       });
@@ -231,28 +232,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Hero Character State Selector (Idle, Listening, Thinking)
   const heroStateTabs = document.querySelectorAll('.hero-state-tab');
-  const heroCharacterVideo = document.getElementById('heroCharacterVideo');
-  const heroVideoSource = document.getElementById('heroVideoSource');
+  const heroCharacterImg = document.getElementById('heroCharacterImg');
 
-  if (heroStateTabs.length > 0 && heroCharacterVideo && heroVideoSource) {
+  if (heroStateTabs.length > 0 && heroCharacterImg) {
     heroStateTabs.forEach(tab => {
       tab.addEventListener('click', () => {
         const targetState = tab.getAttribute('data-hero-state');
-        if (!targetState || !personaClips[targetState]) return;
+        if (!targetState || !personaSprites[targetState]) return;
 
         heroStateTabs.forEach(t => t.classList.remove('active'));
         tab.classList.add('active');
 
-        const newSrc = personaClips[targetState];
-        const currentSrc = heroVideoSource.getAttribute('src');
-        if (currentSrc !== newSrc) {
-          heroCharacterVideo.classList.add('switching');
+        const newSrc = personaSprites[targetState];
+        if (heroCharacterImg.getAttribute('src') !== newSrc) {
+          heroCharacterImg.classList.add('switching');
           setTimeout(() => {
-            heroVideoSource.setAttribute('src', newSrc);
-            heroCharacterVideo.load();
-            heroCharacterVideo.play().catch(() => {});
-            heroCharacterVideo.classList.remove('switching');
-          }, 150);
+            heroCharacterImg.setAttribute('src', newSrc);
+            heroCharacterImg.classList.remove('switching');
+          }, 130);
         }
       });
     });

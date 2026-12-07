@@ -86,60 +86,61 @@
     <div class="floating-nav flex items-center justify-between">
       
       <!-- Brand Logo (Official Approved ALIKA AI Logo & Official Name) -->
-      <a href="#" class="flex items-center gap-3 group shrink-0">
+      <a href="#" class="flex items-center gap-2 sm:gap-3 group min-w-0 shrink">
         <img 
           src="assets/ALIKA_BRAND_LOGO_ICON.png" 
-          alt="ALIKA AI Official Logo" 
-          class="w-10 h-10 rounded-full object-cover border border-cyan-400/40 shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition duration-300"
+          alt="ALIKA AI" 
+          width="40" 
+          height="40" 
+          loading="eager" 
+          decoding="async" 
+          onerror="this.onerror=null;this.src='favicon.png';" 
+          class="w-8 h-8 sm:w-10 sm:h-10 rounded-full object-cover aspect-square shrink-0 border border-cyan-400/40 shadow-lg shadow-cyan-500/20 group-hover:scale-105 transition duration-300"
         >
-        <div class="flex flex-col">
+        <div class="flex flex-col min-w-0">
           <div class="flex items-center gap-2">
-            <span class="font-black text-base sm:text-lg tracking-tight text-white group-hover:text-cyan-400 transition whitespace-nowrap">ALIKA AI</span>
+            <span class="font-black text-sm sm:text-lg tracking-tight text-white group-hover:text-cyan-400 transition whitespace-nowrap">ALIKA AI</span>
             <span class="hidden 2xl:inline-flex text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/20 whitespace-nowrap">Voice &amp; Vision</span>
           </div>
-          <span class="text-[10px] text-slate-400 font-mono tracking-wider whitespace-nowrap">Windows Companion &bull; v1.0.4</span>
+          <span class="text-[9px] sm:text-[10px] text-slate-400 font-mono tracking-tight sm:tracking-wider whitespace-nowrap truncate"><span class="hidden sm:inline">Windows &amp; Android &bull; </span>v1.0.4</span>
         </div>
       </a>
 
       <!-- Desktop Nav Menu -->
-      <nav class="hidden lg:flex items-center gap-3 xl:gap-4.5 2xl:gap-6 text-xs font-semibold text-slate-300">
-        <a href="#about" class="hover:text-cyan-300 transition">About</a>
-        <a href="#roadmap" class="hover:text-cyan-300 transition">Roadmap</a>
-        <a href="#interactive-demo" class="hover:text-cyan-300 transition">Interactive Labs</a>
-        <a href="#architecture" class="hover:text-cyan-300 transition">Architecture</a>
-        <a href="#privacy-trust" class="hover:text-cyan-300 transition">Privacy &amp; Trust</a>
-        <a href="#capabilities" class="hover:text-cyan-300 transition">Capabilities</a>
-        <a href="#showcase" class="hover:text-cyan-300 transition">Before &amp; After</a>
-        <a href="#gallery" class="hover:text-cyan-300 transition">Screening Room</a>
-        <a href="#setup" class="hover:text-cyan-300 transition">Setup Guide</a>
-        <a href="#download" class="hover:text-cyan-300 transition">Download</a>
-        <a href="privacy.html" class="hover:text-cyan-300 transition text-slate-400">Policy</a>
+      <nav class="hidden lg:flex items-center gap-3 xl:gap-4 2xl:gap-5 text-xs font-semibold text-slate-300">
+        <a href="#about" class="hover:text-cyan-300 transition whitespace-nowrap">About</a>
+        <a href="#roadmap" class="hover:text-cyan-300 transition whitespace-nowrap">Roadmap</a>
+        <a href="#interactive-demo" class="hover:text-cyan-300 transition whitespace-nowrap">Labs</a>
+        <a href="#architecture" class="hover:text-cyan-300 transition whitespace-nowrap">Architecture</a>
+        <a href="#privacy-trust" class="hover:text-cyan-300 transition whitespace-nowrap">Privacy</a>
+        <a href="#capabilities" class="hover:text-cyan-300 transition whitespace-nowrap">Capabilities</a>
+        <a href="#showcase" class="hover:text-cyan-300 transition whitespace-nowrap">Showcase</a>
+        <a href="#gallery" class="hover:text-cyan-300 transition whitespace-nowrap">Gallery</a>
+        <a href="#setup" class="hover:text-cyan-300 transition whitespace-nowrap">Setup</a>
+        <a href="#download" class="hover:text-cyan-300 transition whitespace-nowrap">Download</a>
+        <a href="privacy.html" class="hover:text-cyan-300 transition text-slate-400 whitespace-nowrap">Policy</a>
       </nav>
 
       <!-- Quick Action Buttons & Mobile Toggle -->
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
         <a 
-          href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v1.0.4/ALIKA.apk" 
-          class="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/20 transition"
+          href="public/downloads/ALIKA-AI-v1.0.4.apk" 
+          download="ALIKA-AI-v1.0.4.apk" 
+          class="hidden md:flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/20 transition whitespace-nowrap"
+          title="Android APK • v1.0.4"
         >
-          <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-400"></i>
-          <span>Android APK</span>
+          <i data-lucide="smartphone" class="w-3.5 h-3.5 text-emerald-400 shrink-0"></i>
+          <span>For Android</span>
+          <span class="hidden 2xl:inline text-[10px] text-emerald-200/80 border-l border-emerald-500/30 pl-1.5">Android APK &bull; v1.0.4</span>
         </a>
         <a 
           href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v1.0.4/Alika.AI.Setup.exe" 
-          target="_blank" 
-          rel="noopener noreferrer"
-          class="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition"
+          class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold glow-btn transition-all duration-300 flex items-center gap-1.5 whitespace-nowrap"
+          title="Windows • Latest Version"
         >
-          <i data-lucide="github" class="w-3.5 h-3.5 text-slate-400"></i>
-          <span>Releases</span>
-        </a>
-        <a 
-          href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v1.0.4/Alika.AI.Setup.exe" 
-          class="px-4 py-2 sm:px-4 sm:py-2 rounded-xl text-xs font-bold glow-btn transition-all duration-300 flex items-center gap-2"
-        >
-          <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          <span>Download .exe</span>
+          <i data-lucide="download" class="w-3.5 h-3.5 shrink-0"></i>
+          <span>For Desktop</span>
+          <span class="hidden 2xl:inline text-[10px] font-mono opacity-80 border-l border-slate-900/25 pl-1.5">Windows &bull; Latest Version</span>
         </a>
 
         <!-- Mobile Menu Toggle Button -->
@@ -149,7 +150,7 @@
           aria-expanded="false" 
           aria-controls="mobileMenu" 
           aria-label="Toggle navigation menu"
-          class="lg:hidden p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition"
+          class="lg:hidden p-1.5 sm:p-2 rounded-xl bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 transition shrink-0"
         >
           <i id="menuOpenIcon" data-lucide="menu" class="w-5 h-5"></i>
           <i id="menuCloseIcon" data-lucide="x" class="w-5 h-5 hidden"></i>
@@ -161,7 +162,7 @@
     <!-- Mobile Navigation Drawer -->
     <div id="mobileMenu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl border border-white/10 bg-[#060c1d]/95 backdrop-blur-2xl p-5 shadow-2xl transition-all">
       <div class="flex items-center gap-2.5 pb-3 mb-3 border-b border-white/10">
-        <img src="assets/ALIKA_BRAND_LOGO_ICON.png" alt="ALIKA AI Official Logo" class="w-7 h-7 rounded-full object-cover border border-cyan-400/30">
+        <img src="assets/ALIKA_BRAND_LOGO_ICON.png" alt="ALIKA AI" width="28" height="28" onerror="this.onerror=null;this.src='favicon.png';" class="w-7 h-7 rounded-full object-cover aspect-square border border-cyan-400/30">
         <span class="font-bold text-white text-sm">ALIKA AI</span>
         <span class="text-[10px] font-mono text-cyan-300 px-2 py-0.5 rounded-full bg-cyan-500/10 border border-cyan-500/20">v1.0.4</span>
       </div>
@@ -183,17 +184,24 @@
       <div class="mt-4 pt-4 border-t border-white/10 flex flex-col gap-2">
         <a 
           href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v1.0.4/Alika.AI.Setup.exe" 
-          class="w-full py-2.5 rounded-xl glow-btn font-bold text-xs text-center flex items-center justify-center gap-2"
+          class="w-full py-2.5 px-4 rounded-xl glow-btn font-bold text-xs text-center flex items-center justify-center gap-2"
         >
-          <i data-lucide="download" class="w-4 h-4"></i>
-          <span>Download ALIKA AI for Windows (159 MB)</span>
+          <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+          <span class="flex flex-col text-left leading-tight">
+            <span>For Desktop</span>
+            <span class="text-[10px] font-mono opacity-80">Windows &bull; Latest Version</span>
+          </span>
         </a>
         <a 
-          href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v1.0.4/ALIKA.apk" 
-          class="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-300 font-bold text-xs text-center flex items-center justify-center gap-2"
+          href="public/downloads/ALIKA-AI-v1.0.4.apk" 
+          download="ALIKA-AI-v1.0.4.apk" 
+          class="w-full py-2.5 px-4 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/30 text-emerald-300 font-bold text-xs text-center flex items-center justify-center gap-2"
         >
-          <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i>
-          <span>Download Android APK (5.7 MB)</span>
+          <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+          <span class="flex flex-col text-left leading-tight">
+            <span>For Android</span>
+            <span class="text-[10px] font-mono text-emerald-200/80">Android APK &bull; v1.0.4</span>
+          </span>
         </a>
       </div>
     </div>
@@ -213,22 +221,18 @@
         <span class="text-amber-400 font-mono text-[11px] hidden sm:inline">&bull; Windows Voice &amp; Vision Companion</span>
       </div>
 
-      <!-- The Central ALIKA Character Model (Natural Standing Figure, No Rings, No Boxes) -->
+      <!-- The Central ALIKA Character Model (Transparent Alpha Figure, Zero Frames or Backdrops) -->
       <div id="heroCharacterStage" class="hero-character-stage mx-auto mb-6 relative flex flex-col items-center justify-center" aria-label="ALIKA AI Companion Character">
-        <div class="character-standing-frame relative overflow-hidden flex items-center justify-center">
-          <video 
-            id="heroCharacterVideo" 
-            autoplay 
-            loop 
-            muted 
-            playsinline 
-            class="character-standing-video" 
-            poster="assets/alika_character_portrait.webp" 
-            aria-label="ALIKA AI Character Standing Figure"
-          >
-            <source id="heroVideoSource" src="assets/idle.mp4" type="video/mp4">
-          </video>
-        </div>
+        <img 
+          id="heroCharacterImg" 
+          src="assets/alika_state_idle.png" 
+          alt="ALIKA AI Character Standing Figure" 
+          width="400" 
+          height="706" 
+          decoding="async" 
+          loading="eager" 
+          class="character-standing-figure select-none"
+        >
 
         <!-- State-Specific Character Animation Switcher (Idle, Listening, Thinking) -->
         <div class="hero-state-toggle flex items-center gap-2 mt-3" aria-label="Hero Character State Switcher">
@@ -264,24 +268,31 @@
         Gemini Live WebSockets se powered autonomous companion—natural voice conversation, live desktop screen awareness, aur private local memory.
       </p>
 
-      <!-- Prominent Windows Download, Android APK and Product Exploration Actions -->
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mt-8">
-        <!-- Windows Download Button (Primary) -->
+      <!-- Prominent Windows Desktop, Android APK and Product Exploration Actions -->
+      <div class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3.5 mt-8 max-w-sm sm:max-w-none mx-auto">
+        <!-- For Desktop Download Button (Primary) -->
         <a 
           href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v1.0.4/Alika.AI.Setup.exe" 
-          class="w-full sm:w-auto px-7 py-3.5 rounded-2xl glow-btn flex items-center justify-center gap-2.5 transition-all transform hover:-translate-y-0.5"
+          class="w-full sm:w-auto px-6 py-3 rounded-2xl glow-btn flex items-center justify-center gap-3 transition-all transform hover:-translate-y-0.5"
         >
-          <i data-lucide="download" class="w-4 h-4"></i>
-          <span>Download for Windows (.exe)</span>
+          <i data-lucide="download" class="w-5 h-5 shrink-0"></i>
+          <span class="flex flex-col text-left leading-tight">
+            <span class="text-sm font-black">For Desktop</span>
+            <span class="text-[11px] font-mono opacity-80">Windows &bull; Latest Version</span>
+          </span>
         </a>
 
-        <!-- Android APK Download Option (Secondary) -->
+        <!-- For Android Download Option (Secondary) -->
         <a 
-          href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v1.0.4/ALIKA.apk" 
-          class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold flex items-center justify-center gap-2 transition transform hover:-translate-y-0.5"
+          href="public/downloads/ALIKA-AI-v1.0.4.apk" 
+          download="ALIKA-AI-v1.0.4.apk" 
+          class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-bold flex items-center justify-center gap-3 transition transform hover:-translate-y-0.5"
         >
-          <i data-lucide="smartphone" class="w-4 h-4 text-emerald-400"></i>
-          <span>Download Android APK (5.7 MB)</span>
+          <i data-lucide="smartphone" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+          <span class="flex flex-col text-left leading-tight">
+            <span class="text-sm font-bold text-white">For Android</span>
+            <span class="text-[11px] font-mono text-emerald-300/90">Android APK &bull; v1.0.4</span>
+          </span>
         </a>
 
         <!-- Explore Capabilities (Tertiary) -->
@@ -318,7 +329,7 @@
           <!-- Companion Window Header & View Switcher -->
           <div class="mb-3 px-2 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
             <div class="flex items-center gap-2">
-              <img src="assets/ALIKA_BRAND_LOGO_ICON.png" alt="ALIKA AI Official Logo" class="w-4 h-4 rounded-full object-cover border border-cyan-400/40">
+              <img src="assets/ALIKA_BRAND_LOGO_ICON.png" alt="ALIKA AI" width="16" height="16" onerror="this.onerror=null;this.src='favicon.png';" class="w-4 h-4 rounded-full object-cover aspect-square border border-cyan-400/40">
               <span class="w-3 h-3 rounded-full bg-rose-500/80 inline-block"></span>
               <span class="w-3 h-3 rounded-full bg-amber-500/80 inline-block"></span>
               <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
@@ -376,7 +387,7 @@
           <!-- Video & Companion Status Bar -->
           <div class="mt-4 px-3 flex flex-wrap items-center justify-between gap-3 text-xs font-mono text-slate-400">
             <div class="flex items-center gap-2.5">
-              <img src="assets/ALIKA_BRAND_LOGO_ICON.png" alt="ALIKA AI Official Logo" class="w-4 h-4 rounded-full object-cover border border-cyan-400/40">
+              <img src="assets/ALIKA_BRAND_LOGO_ICON.png" alt="ALIKA AI" width="16" height="16" onerror="this.onerror=null;this.src='favicon.png';" class="w-4 h-4 rounded-full object-cover aspect-square border border-cyan-400/40">
               <span class="flex h-2 w-2 relative">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
@@ -443,21 +454,17 @@
               <span id="orbStateBadge" class="font-mono text-xs font-bold text-cyan-400">State: Idle (Passive Baseline)</span>
             </div>
 
-            <!-- Central State-Reactive Persona Character Display (Natural Standing Figure, No Rings, No Boxes) -->
+            <!-- Central State-Reactive Persona Character Display (Transparent Figure, Zero Frames or Backdrops) -->
             <div class="py-4 flex items-center justify-center">
               <div id="interactiveNeuralOrb" class="hero-character-stage persona-character-stage" data-state="idle">
-                <div class="character-standing-frame persona-standing-frame relative overflow-hidden flex items-center justify-center">
-                  <video id="personaCharacterVideo" autoplay loop muted playsinline class="character-standing-video" poster="assets/alika_character_portrait.webp" aria-label="ALIKA AI Persona State Footage">
-                    <source id="personaVideoSource" src="assets/idle.mp4" type="video/mp4">
-                  </video>
-                </div>
+                <img id="personaCharacterImg" src="assets/alika_state_idle.png" alt="ALIKA AI Persona State Figure" width="400" height="706" decoding="async" class="character-standing-figure persona-standing-figure select-none">
               </div>
             </div>
 
             <!-- State Description Box -->
             <div class="p-4 rounded-2xl bg-black/40 border border-white/10 text-center mb-6">
               <p id="orbStateDescription" class="text-xs sm:text-sm text-slate-300 leading-relaxed font-mono">
-                Dedicated idle loop (assets/idle.mp4). Natural resting posture and breathing baseline. Minimal background power draw. Local hotkey listener (Alt + M) active.
+                Resting posture and relaxed baseline. Minimal background resource draw with global hotkey listener (Alt + M) standing by.
               </p>
             </div>
           </div>
@@ -617,16 +624,19 @@
           <div class="lg:col-span-5 flex flex-col justify-center items-stretch gap-4 p-6 rounded-2xl bg-slate-950/70 border border-white/10">
             <div class="text-center space-y-1">
               <span class="text-xs font-mono text-slate-400">Package: <strong class="text-white">Alika.AI.Setup.exe</strong></span>
-              <div class="text-xl font-mono font-bold text-cyan-300">~159 MB Standalone</div>
-              <span class="text-[11px] font-mono text-slate-500 block">Official Standalone Installer &bull; Zero External Dependencies</span>
+              <div class="text-xl font-mono font-bold text-cyan-300">~329 MB Standalone</div>
+              <span class="text-[11px] font-mono text-slate-500 block">Official v1.0.4 Standalone Installer &bull; Zero External Dependencies</span>
             </div>
 
             <a 
               href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v1.0.4/Alika.AI.Setup.exe" 
-              class="w-full py-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-sm flex items-center justify-center gap-2.5 glow-btn transition-all transform hover:scale-[1.02]"
+              class="w-full py-3.5 px-5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black flex items-center justify-center gap-3 glow-btn transition-all transform hover:scale-[1.02]"
             >
-              <i data-lucide="download" class="w-5 h-5"></i>
-              <span>Download ALIKA AI for Windows</span>
+              <i data-lucide="download" class="w-5 h-5 shrink-0"></i>
+              <span class="flex flex-col text-left leading-tight">
+                <span class="text-sm font-black">For Desktop</span>
+                <span class="text-[11px] font-mono opacity-80">Windows &bull; Latest Version</span>
+              </span>
             </a>
 
             <div class="text-center">
@@ -666,12 +676,15 @@
           <div>
             <a 
               href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v1.0.4/Alika.AI.Setup.exe" 
-              class="w-full py-3 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs flex items-center justify-center gap-2 glow-btn transition"
+              class="w-full py-3 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold flex items-center justify-center gap-2.5 glow-btn transition"
             >
-              <i data-lucide="download" class="w-4 h-4"></i>
-              <span>Download Setup (.exe)</span>
+              <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+              <span class="flex flex-col text-left leading-tight">
+                <span class="text-xs font-black">For Desktop</span>
+                <span class="text-[10px] font-mono opacity-80">Windows &bull; Latest Version</span>
+              </span>
             </a>
-            <span class="block text-center text-[10px] font-mono text-slate-500 mt-2">Size: ~159 MB &bull; Standalone .exe</span>
+            <span class="block text-center text-[10px] font-mono text-slate-500 mt-2">Size: ~329 MB &bull; Official v1.0.4 Installer</span>
           </div>
         </div>
 
@@ -692,9 +705,9 @@
               Official standalone Android companion with background floating bubble, instant mic activation, live screen analysis, and private local secrets.
             </p>
             <div class="space-y-1.5 text-[11px] font-mono text-slate-400 bg-black/40 p-3 rounded-xl border border-white/5 mb-5">
-              <div class="flex justify-between items-center">
+              <div class="flex justify-between items-center gap-2">
                 <span>Package:</span>
-                <span class="text-slate-200">ALIKA.apk (~5.71 MB)</span>
+                <span class="text-slate-200 truncate">ALIKA-AI-v1.0.4.apk (~6.34 MB)</span>
               </div>
               <div class="flex justify-between items-center">
                 <span>Application ID:</span>
@@ -702,7 +715,7 @@
               </div>
               <div class="flex justify-between items-center">
                 <span>SHA-256:</span>
-                <span class="text-cyan-300 font-mono text-[9px] truncate max-w-[170px]" title="3cf26f6f9f097dc6f5201b338a9b5a285a9435425833a149eabe6e73fc15f5c7">3cf26f6f9f...fc15f5c7</span>
+                <span class="text-cyan-300 font-mono text-[9px] truncate max-w-[170px]" title="b00f934c9ed45baf813356210a5a49131336642877b3f28ea20c2f993b911db9">b00f934c9e...3b911db9</span>
               </div>
               <div class="flex justify-between items-center">
                 <span>Platform:</span>
@@ -711,11 +724,15 @@
             </div>
           </div>
           <a 
-            href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v1.0.4/ALIKA.apk"
-            class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-bold text-xs text-center flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20 transition-all transform hover:-translate-y-0.5"
+            href="public/downloads/ALIKA-AI-v1.0.4.apk" 
+            download="ALIKA-AI-v1.0.4.apk" 
+            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-bold text-center flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-500/20 transition-all transform hover:-translate-y-0.5"
           >
-            <i data-lucide="download" class="w-4 h-4"></i>
-            <span>Download ALIKA.apk (~5.7 MB)</span>
+            <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+            <span class="flex flex-col text-left leading-tight">
+              <span class="text-xs font-black">For Android</span>
+              <span class="text-[10px] font-mono opacity-80">Android APK &bull; v1.0.4</span>
+            </span>
           </a>
         </div>
 
@@ -803,7 +820,7 @@
               </li>
               <li class="flex items-start gap-2.5">
                 <i data-lucide="check" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
-                <span><strong>Standalone Installer:</strong> ~159 MB NSIS installer with desktop shortcut and uninstaller.</span>
+                <span><strong>Standalone Installer:</strong> ~329 MB NSIS installer with desktop shortcut and uninstaller.</span>
               </li>
             </ul>
           </div>
@@ -2119,26 +2136,32 @@
         <div class="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
           <a 
             href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v1.0.4/Alika.AI.Setup.exe" 
-            class="w-full sm:w-auto px-10 py-5 rounded-2xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black text-lg glow-btn flex items-center justify-center gap-3 transition-all transform hover:scale-105"
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black glow-btn flex items-center justify-center gap-3.5 transition-all transform hover:scale-105"
           >
-            <i data-lucide="download" class="w-6 h-6"></i>
-            <span>Download ALIKA AI for Windows (159 MB)</span>
+            <i data-lucide="download" class="w-6 h-6 shrink-0"></i>
+            <span class="flex flex-col text-left leading-tight">
+              <span class="text-lg font-black">For Desktop</span>
+              <span class="text-xs font-mono opacity-80">Windows &bull; Latest Version (~329 MB)</span>
+            </span>
           </a>
 
           <a 
-            href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v1.0.4/ALIKA.apk" 
-            class="w-full sm:w-auto px-10 py-5 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold text-lg flex items-center justify-center gap-3 transition-all transform hover:scale-105"
+            href="public/downloads/ALIKA-AI-v1.0.4.apk" 
+            download="ALIKA-AI-v1.0.4.apk" 
+            class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold flex items-center justify-center gap-3.5 transition-all transform hover:scale-105"
           >
-            <i data-lucide="smartphone" class="w-6 h-6 text-emerald-400"></i>
-            <span>Download Android APK (5.7 MB)</span>
+            <i data-lucide="smartphone" class="w-6 h-6 text-emerald-400 shrink-0"></i>
+            <span class="flex flex-col text-left leading-tight">
+              <span class="text-lg font-bold text-white">For Android</span>
+              <span class="text-xs font-mono text-emerald-300/90">Android APK &bull; v1.0.4 (~6.34 MB)</span>
+            </span>
           </a>
         </div>
 
         <div class="mt-8 text-xs font-mono text-slate-400 flex flex-wrap items-center justify-center gap-4 sm:gap-8">
-          <span><strong>Format:</strong> Standalone .exe</span>
-          <span><strong>OS:</strong> Windows 10 / 11 (x64)</span>
-          <span><strong>Version:</strong> v1.0.4 Production</span>
-          <span><strong>Package:</strong> Direct GitHub Release</span>
+          <span><strong>Desktop:</strong> Windows 10 / 11 (x64) &bull; Latest v1.0.4</span>
+          <span><strong>Android:</strong> ALIKA-AI-v1.0.4.apk</span>
+          <span><strong>Distribution:</strong> Direct Verified Releases</span>
         </div>
 
       </div>
@@ -2334,7 +2357,7 @@
         <!-- Col 1: Identity & Mission -->
         <div class="col-span-2 md:col-span-3 lg:col-span-2 space-y-4">
           <div class="flex items-center gap-3">
-            <img src="assets/ALIKA_BRAND_LOGO_ICON.png" alt="ALIKA AI Official Logo" class="w-8 h-8 rounded-full object-cover border border-cyan-400/40 shadow-md shadow-cyan-500/20">
+            <img src="assets/ALIKA_BRAND_LOGO_ICON.png" alt="ALIKA AI" width="32" height="32" onerror="this.onerror=null;this.src='favicon.png';" class="w-8 h-8 rounded-full object-cover aspect-square border border-cyan-400/40 shadow-md shadow-cyan-500/20">
             <div>
               <span class="font-bold text-white tracking-wider text-sm">ALIKA AI</span>
               <p class="text-[11px] text-slate-400">Autonomous Voice &amp; Vision Companion</p>
@@ -2378,8 +2401,8 @@
         <div class="space-y-3">
           <h4 class="text-xs font-bold text-white uppercase tracking-wider">Releases</h4>
           <ul class="space-y-2">
-            <li><a href="#releases" class="footer-nav-link">Windows v1.0.4 GA</a></li>
-            <li><a href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v1.0.4/ALIKA.apk" class="footer-nav-link">Download Android APK (v1.0.4)</a></li>
+            <li><a href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v1.0.4/Alika.AI.Setup.exe" class="footer-nav-link">For Desktop (Windows v1.0.4)</a></li>
+            <li><a href="public/downloads/ALIKA-AI-v1.0.4.apk" download="ALIKA-AI-v1.0.4.apk" class="footer-nav-link">For Android (APK v1.0.4)</a></li>
             <li><a href="#platforms" class="footer-nav-link">macOS Roadmap</a></li>
             <li><a href="#roadmap" class="footer-nav-link">Roadmap Constellation</a></li>
             <li><a href="#download" class="footer-nav-link">Download Center</a></li>
