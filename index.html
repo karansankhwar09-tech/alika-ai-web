@@ -1006,7 +1006,7 @@
             </div>
             <h3 class="text-xl font-bold text-white mb-2">Local SQLite Memory Core</h3>
             <p class="text-slate-400 text-sm leading-relaxed">
-              Personal memories aur study targets aapke apne PC par <code class="text-purple-300">alika_daily_memory.sqlite</code> me store hote hain. Koi central server inhein intercept nahi karta.
+              Personal memories aapke apne PC par <code class="text-purple-300">alika_daily_memory.sqlite</code> me locally store hote hain—full history kisi external server par upload nahi hoti (optional study targets sync strictly opt-in hai).
             </p>
           </div>
           <div class="mt-6 pt-4 border-t border-white/5 text-xs font-mono text-purple-400">Private BYOK Architecture</div>
@@ -1221,7 +1221,7 @@
               <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 mb-4 inline-block">With ALIKA AI</span>
               <h3 class="text-xl font-bold text-white mb-3">Local SQLite Memory &amp; Sticky Scratchpad</h3>
               <p class="text-sm text-slate-300 leading-relaxed mb-4">
-                ALIKA retains study targets and project notes in a local SQLite database (<code>alika_daily_memory.sqlite</code>). Ask Alika to remind you what you worked on yesterday without sending personal data to any external server.
+                ALIKA retains memories and project notes in a local SQLite database (<code>alika_daily_memory.sqlite</code>). Ask Alika to remind you what you worked on yesterday without automatically uploading your private memory database (Daily Targets cloud sync is strictly optional).
               </p>
               <div class="zoomable-img-wrapper border border-white/10 rounded-xl overflow-hidden cursor-zoom-in">
                 <img src="assets/ALIKA_WORKFLOW_STICKY.png" alt="ALIKA AI Sticky Scratchpad and Workflow Tools" class="zoomable-img w-full h-auto">
@@ -1659,7 +1659,7 @@
           </span>
         </h2>
         <p class="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">
-          We do not make false claims that "everything stays local". Here is the precise, verified technical reality of what stays on your PC, what transmits to Google Gemini for multimodal reasoning, and what never happens.
+          We do not make false claims that "everything stays local". Here is the precise, verified technical reality of what stays on your PC, what transmits directly to Google Gemini or optional Cloudflare Worker cloud services, and what never happens.
         </p>
 
         <!-- Packet View Tabs -->
@@ -1668,7 +1668,7 @@
             🟢 Stays 100% On-Device
           </button>
           <button type="button" class="packet-path-tab-btn filter-pill" data-packet-view="external">
-            🌐 Transmitted to Google
+            🌐 Transmitted to Google / Cloud
           </button>
           <button type="button" class="packet-path-tab-btn filter-pill" data-packet-view="never">
             🛡️ What Never Happens
@@ -1688,19 +1688,19 @@
               </div>
               <div>
                 <h3 class="text-lg font-bold text-white">Local Device Storage &amp; Execution</h3>
-                <span class="text-xs font-mono text-emerald-400">Zero External Developer Server Sync</span>
+                <span class="text-xs font-mono text-emerald-400">Primary Local BYOK &amp; On-Device Data</span>
               </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
               <div class="p-4 rounded-xl bg-slate-950/70 border border-emerald-500/20">
                 <strong class="text-emerald-300 block mb-1">🔑 BYOK Google AI Studio Key</strong>
-                <p class="text-slate-300 font-sans text-xs">Stored on your local machine in <code>secrets.json</code>. Your key is never sent to or intercepted by any developer server.</p>
+                <p class="text-slate-300 font-sans text-xs">Stored locally in <code>secrets.json</code>. In default Primary Local BYOK mode, your personal key is never sent to Cloudflare Worker or developer servers.</p>
               </div>
 
               <div class="p-4 rounded-xl bg-slate-950/70 border border-emerald-500/20">
                 <strong class="text-emerald-300 block mb-1">🧠 Daily Memories &amp; Study Notes</strong>
-                <p class="text-slate-300 font-sans text-xs">Persisted strictly in a dedicated local SQLite file (<code>alika_daily_memory.sqlite</code>). You retain full physical ownership of the database.</p>
+                <p class="text-slate-300 font-sans text-xs">Persisted locally in <code>alika_daily_memory.sqlite</code> (<code>%USERPROFILE%\.alika-ai</code> on Microsoft Store; <code>%APPDATA%\Alika AI</code> on Direct Edition). Full SQLite history stays on disk.</p>
               </div>
 
               <div class="p-4 rounded-xl bg-slate-950/70 border border-emerald-500/20">
@@ -1709,8 +1709,8 @@
               </div>
 
               <div class="p-4 rounded-xl bg-slate-950/70 border border-emerald-500/20">
-                <strong class="text-emerald-300 block mb-1">📸 Volatile Screen Frames (MSS)</strong>
-                <p class="text-slate-300 font-sans text-xs">When triggered (Alt + Q), captured frame resides in volatile RAM only. Immediately discarded upon completion—never archived locally.</p>
+                <strong class="text-emerald-300 block mb-1">📸 Volatile Screen &amp; Camera Frames</strong>
+                <p class="text-slate-300 font-sans text-xs">When triggered (Alt + Q, Ctrl + Space, Ctrl + Alt + T, Alt + C), captured frame resides in volatile RAM only and discards on completion.</p>
               </div>
             </div>
           </div>
@@ -1724,30 +1724,30 @@
                 <i data-lucide="cloud" class="w-5 h-5"></i>
               </div>
               <div>
-                <h3 class="text-lg font-bold text-white">Direct External API Communications</h3>
-                <span class="text-xs font-mono text-sky-400">Direct TLS 1.3 Encrypted WebSocket to Google Endpoints</span>
+                <h3 class="text-lg font-bold text-white">Direct Google &amp; Optional Cloud Communications</h3>
+                <span class="text-xs font-mono text-sky-400">Direct TLS 1.3 to Google Gemini + Optional Cloudflare Worker</span>
               </div>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
               <div class="p-4 rounded-xl bg-slate-950/70 border border-sky-500/20">
                 <strong class="text-sky-300 block mb-1">🎙️ Real-Time Voice Audio Packets</strong>
-                <p class="text-slate-300 font-sans text-xs">Streamed as PCM audio via TLS-encrypted WebSockets directly to Google Gemini Live API for real-time speech-to-speech reasoning.</p>
+                <p class="text-slate-300 font-sans text-xs">OFF by default at launch. When active, PCM audio streams via TLS WebSockets directly to Google Gemini Live API for real-time speech reasoning.</p>
               </div>
 
               <div class="p-4 rounded-xl bg-slate-950/70 border border-sky-500/20">
-                <strong class="text-sky-300 block mb-1">🖼️ Explicit Screen Query Frames</strong>
-                <p class="text-slate-300 font-sans text-xs">When you press Alt + Q ("Ask About Screen"), the captured desktop frame is transmitted directly to Google Gemini Live for visual understanding.</p>
+                <strong class="text-sky-300 block mb-1">🖼️ Explicit Screen &amp; Camera Queries</strong>
+                <p class="text-slate-300 font-sans text-xs">When you press Alt + Q, Ctrl + Space, Ctrl + Alt + T, or Alt + C (immediate <code>track.stop()</code>), the frame is transmitted over TLS directly to Google Gemini.</p>
               </div>
 
               <div class="p-4 rounded-xl bg-slate-950/70 border border-sky-500/20">
-                <strong class="text-sky-300 block mb-1">🔍 Real-Time Web Search Queries</strong>
-                <p class="text-slate-300 font-sans text-xs">When web search tool is invoked, text search terms are dispatched to standard search endpoints to fetch live context.</p>
+                <strong class="text-sky-300 block mb-1">☁️ Optional Guest, Auth &amp; Cloud Sync</strong>
+                <p class="text-slate-300 font-sans text-xs">Opt-in Guest Mode, Google Sign-In, Cloud Backup ephemeral tokens (<code>/api/live/token</code>), Daily Targets (<code>/api/targets</code>), and Mobile Sync use <code>alika-cloud-backend.alika-brain.workers.dev</code>.</p>
               </div>
 
               <div class="p-4 rounded-xl bg-slate-950/70 border border-sky-500/20">
-                <strong class="text-sky-300 block mb-1">💬 Community Discussions (Giscus)</strong>
-                <p class="text-slate-300 font-sans text-xs">Website feedback threads are hosted publicly on GitHub Discussions via the Giscus app subject to GitHub terms.</p>
+                <strong class="text-sky-300 block mb-1">🔍 Web Search &amp; Discussions</strong>
+                <p class="text-slate-300 font-sans text-xs">On-demand web lookups query DuckDuckGo; website Discussions use Giscus and user-consented sanitized AI-safety reports open GitHub Issues.</p>
               </div>
             </div>
           </div>
@@ -1768,13 +1768,13 @@
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs font-mono">
               <div class="p-4 rounded-xl bg-slate-950/70 border border-rose-500/20">
-                <strong class="text-rose-300 block mb-1">🚫 No Intermediate Developer Servers</strong>
-                <p class="text-slate-300 font-sans text-xs">ALIKA does not operate middleman servers, proxy brokers, or API gateways. Traffic flows directly between your machine and Google.</p>
+                <strong class="text-rose-300 block mb-1">🚫 No Proxying of BYOK Keys or Chats</strong>
+                <p class="text-slate-300 font-sans text-xs">In Primary Local BYOK mode, traffic goes directly to Google without developer servers. Optional Cloudflare Worker features (<code>alika-cloud-backend.alika-brain.workers.dev</code>) handle only Guest/Google auth, quotas, ephemeral tokens, and opt-in target sync.</p>
               </div>
 
               <div class="p-4 rounded-xl bg-slate-950/70 border border-rose-500/20">
-                <strong class="text-rose-300 block mb-1">🚫 No Passive 24/7 Screen Recording</strong>
-                <p class="text-slate-300 font-sans text-xs">Screen is read strictly upon on-demand user hotkey (Alt + Q). There is zero continuous screen broadcasting, recording, or archival.</p>
+                <strong class="text-rose-300 block mb-1">🚫 No Passive 24/7 Screen or Webcam Capture</strong>
+                <p class="text-slate-300 font-sans text-xs">Microphone, Camera (Alt + C), and Desktop Agent wake-word (<code>tools_wakeword</code>) are OFF by default at launch. There is zero continuous screen recording or archival.</p>
               </div>
 
               <div class="p-4 rounded-xl bg-slate-950/70 border border-rose-500/20">
@@ -1797,11 +1797,11 @@
         <div class="space-y-2">
           <div class="flex items-center gap-2 text-xs font-mono text-cyan-300">
             <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
-            <span>Verified Bring-Your-Own-Key Architecture</span>
+            <span>Verified Primary Local BYOK + Optional Cloud Sync</span>
           </div>
           <h3 class="text-xl font-bold text-white">Full Privacy &amp; Security Policy</h3>
           <p class="text-xs sm:text-sm text-slate-300 max-w-xl leading-relaxed">
-            Read our complete, honest disclosure regarding data handling, microphone access, Win32 screen frames, and local storage.
+            Read our complete December 2026 (v1.0.4) disclosure covering Primary Local BYOK, optional Guest/Google/Cloud Sync via Cloudflare Worker, camera/mic/wake-word defaults, and deletion controls.
           </p>
         </div>
 
@@ -2343,8 +2343,9 @@
           <p class="text-xs text-slate-400 leading-relaxed font-sans max-w-sm">
             Midnight Intelligence. Human Warmth. Real-time sub-second multimodal intelligence built for Windows 10 &amp; 11 with Google Gemini Live.
           </p>
-          <div class="text-[11px] text-slate-500">
-            Authored &amp; Engineered with ❤️ by <strong class="text-slate-300">Karan</strong>
+          <div class="text-[11px] text-slate-500 space-y-1">
+            <div>Publisher: <strong class="text-slate-300">Developed by karan (Karan Gautam)</strong></div>
+            <div>Store Listing: <span class="text-slate-400">Alika AI - Assistant</span> &bull; <a href="mailto:karansankhwar09@gmail.com" class="text-cyan-400 hover:underline">karansankhwar09@gmail.com</a></div>
           </div>
         </div>
 
@@ -2394,6 +2395,7 @@
             <li><a href="#setup-troubleshooting" class="footer-nav-link">Troubleshooting FAQ</a></li>
             <li><a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer" class="footer-nav-link">Google AI Studio &rarr;</a></li>
             <li><a href="#community" class="footer-nav-link">Community Help</a></li>
+            <li><a href="mailto:karansankhwar09@gmail.com" class="footer-nav-link">Support Email</a></li>
           </ul>
         </div>
 
@@ -2402,7 +2404,7 @@
       <!-- Bottom Bar -->
       <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-[11px] text-slate-500">
         <div>
-          <span>&copy; 2026 ALIKA AI. All rights reserved. Exclusively authored by <strong class="text-slate-300">Karan</strong>.</span>
+          <span>&copy; 2026 ALIKA AI. All rights reserved. <strong class="text-slate-300">Developed by karan (Karan Gautam)</strong>.</span>
         </div>
 
         <div class="flex items-center gap-4">

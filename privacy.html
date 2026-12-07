@@ -128,10 +128,13 @@
             border-radius: 6px;
             color: var(--cyan-accent);
             border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
         a {
             color: var(--cyan-accent);
             text-decoration: underline;
+            overflow-wrap: anywhere;
         }
         a:hover {
             color: #34f5c5;
@@ -152,6 +155,11 @@
             font-family: 'JetBrains Mono', monospace;
             color: #64748b;
         }
+        @media (max-width: 640px) {
+            body { padding: 24px 14px; }
+            .card { padding: 24px 18px; }
+            h1 { font-size: 26px; }
+        }
     </style>
 </head>
 <body>
@@ -164,65 +172,80 @@
     </div>
 
     <div class="card">
-        <h1>Privacy & Security Policy</h1>
+        <h1>Privacy &amp; Security Policy</h1>
         <p class="meta-date">Version 1.0.4 • Effective: December 2026</p>
 
-        <p>ALIKA AI ("we", "our", or "the application") is a personal AI desktop assistant developed by <strong>Karan Gautam</strong>. We design ALIKA AI with a local-first architecture and transparent data practices. This Privacy Policy details how data is handled across our Windows desktop application, optional companion sync services, and official website.</p>
+        <p><strong style="color: #f8fafc;">Publisher: Developed by karan (Karan Gautam). Microsoft Store listing name: Alika AI - Assistant.</strong></p>
+
+        <p>ALIKA AI ("we", "our", or "the application") respects your personal privacy and values architectural transparency. This Privacy &amp; Security Policy explains what data is processed locally on your device, when data is transmitted to Google Gemini or optional Cloudflare cloud services, and how you control or delete your information across our Windows desktop editions, mobile apps, and website.</p>
 
         <div class="highlight-box">
-            <strong>Local-First &amp; Flexible Access:</strong> ALIKA AI is completely free software (₹0 / $0) with no paid tiers or subscriptions. In Bring-Your-Own-Key (BYOK) mode, your Google Gemini API key is stored locally on your machine and requests go directly to Google. Optional Free Guest Mode and Cloud Sync features use our Cloudflare backend strictly to enforce fair-use quotas, issue short-lived ephemeral session tokens, or sync data you explicitly opt in to back up.
+            <strong>Architecture &amp; Connection Modes:</strong> ALIKA AI Desktop defaults to <strong>Primary Local BYOK (Bring-Your-Own-Key)</strong> mode, storing your personal Google Gemini API key locally on your PC (<code>secrets.json</code>) and communicating over TLS directly with Google Gemini API endpoints without passing your personal API key through developer servers. Users may optionally choose <strong>Free Guest Mode</strong>, <strong>Google Sign-In</strong>, <strong>Cloud Backup</strong>, <strong>Daily Targets Cloud Sync</strong>, or <strong>Mobile Companion Pairing</strong> backed by our Cloudflare Worker backend (<code>https://alika-cloud-backend.alika-brain.workers.dev</code>).
         </div>
 
-        <h2>1. Microphone, Voice &amp; Optional Webcam Data</h2>
+        <h2>1. Connection Modes, Cloudflare Worker (<code>alika-cloud-backend</code>), Retention &amp; Deletion</h2>
         <ul>
-            <li><strong>Live Voice Sessions:</strong> ALIKA AI Desktop accesses your device's microphone exclusively when you actively start a session or enable the optional Hands-Free "Hey Alika" Wake Word listener. Voice audio streams are transmitted via TLS-encrypted WebSockets to Google Gemini Live API for real-time natural language reasoning.</li>
-            <li><strong>Wake-Word Speech Snippets:</strong> When hands-free wake-word detection is enabled, short audio snippets may be processed via speech recognition services (including Google Speech Recognition) strictly to detect wake-word triggers and transcribe spoken commands.</li>
-            <li><strong>Optional Webcam Perception (<code>Alt + C</code>):</strong> Camera access is disabled by default and captures a single frame only when you explicitly invoke visual camera tools. We do not continuously record, store, log, or sell audio or video data.</li>
+            <li><strong>Primary Local BYOK Mode (Default):</strong> Text prompts, voice audio, and optional user-triggered screen or camera captures are sent over TLS directly from your device to Google Cloud / Google Gemini endpoints using your own API key stored locally in <code>secrets.json</code>. Your BYOK key is never sent to Cloudflare Worker or developer servers.</li>
+            <li><strong>Free Guest Mode (Optional):</strong> When activated without your own API key, ALIKA AI requests an anonymous guest session via <code>https://alika-cloud-backend.alika-brain.workers.dev</code> (<code>/api/auth/guest</code> or auto-generated <code>guest_*</code> registration via <code>/api/auth/register</code>) and checks daily quota counters via <code>GET /api/me</code> (free daily quotas reset at <code>00:00 UTC</code>). The session JWT (<code>alika_cloud_token</code>) and guest profile (<code>alika_cloud_user</code>) are stored locally in browser/Chromium <code>localStorage</code>.</li>
+            <li><strong>Google Sign-In (Optional):</strong> OAuth 2.0 login flows via <code>/api/auth/google/url</code> and <code>/api/auth/google/callback</code> on the Cloudflare Worker and redirects back to your localhost callback port, storing your session JWT and basic profile fields (<code>id</code>, <code>username</code>, <code>role</code>) locally in <code>localStorage</code>.</li>
+            <li><strong>Cloud Backup Live Token Mode (Optional):</strong> Switching explicitly to Cloud Backup calls <code>POST /api/live/token</code> with your Bearer token to mint a short-lived ephemeral Gemini Live WebSocket token server-side so you can stream voice within daily quotas. Real-time audio still connects directly to Google Gemini Live WebSockets rather than being archived on Cloudflare. Full local conversation logs and SQLite memory databases are never automatically uploaded.</li>
+            <li><strong>Daily Targets &amp; Cross-Device Pairing Sync (Optional):</strong> Study targets saved locally in <code>targets.json</code> (subject/chapter title, priority, target hours/questions, completion status, revision dates) can optionally sync with Cloudflare D1 (<code>/api/targets</code>, <code>/api/targets/sync</code>, <code>/api/targets/:id</code>). When mobile companion pairing (<code>pairing.json</code>) is linked, sync events flow via <code>/api/sync</code> and <code>/api/sync/events</code> using your pairing <code>sessionToken</code> and <code>desktop-alika-client</code> device ID.</li>
+            <li><strong>Cloud Retention &amp; Account/Sync Deletion Controls:</strong> Local session tokens (<code>alika_cloud_token</code>, <code>alika_pairing_session</code>) can be cleared immediately inside <strong>Settings</strong> (Sign Out / Clear) or by removing local storage. Deleting a target inside the app issues <code>DELETE /api/targets/:id</code> and propagates <code>target_deleted</code> to Cloudflare D1. Guest session tokens and account/D1 sync records remain on Cloudflare backend until you sign out locally, delete synced targets, or email <a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a> to request complete server-side deletion of your guest/Google account profile or synced Cloudflare D1 data.</li>
         </ul>
 
-        <h2>2. Screen Perception, Clipboard &amp; User-Saved Files</h2>
+        <h2>2. Microphone, Camera &amp; Wake-Word Defaults</h2>
         <ul>
-            <li><strong>Screen Perception (<code>Alt + Q</code>):</strong> When you explicitly trigger "Ask About Screen" or screen-reading tools, ALIKA AI captures an in-memory frame of your desktop via local Windows APIs. Frames reside transiently in volatile RAM for the duration of your query and are discarded immediately afterward unless you explicitly instruct the app to save a screenshot (saved locally to <code>~/Pictures/AlikaScreenshots</code>).</li>
-            <li><strong>RAM-Only Clipboard Watcher:</strong> When enabled, clipboard monitoring operates strictly in local RAM to assist with user-requested actions and is never uploaded to developer servers.</li>
+            <li><strong>Live Voice Microphone (<code>microphone</code>) — OFF by Default at Launch:</strong> ALIKA starts in a disconnected voice standby state. Real-time microphone audio (16 kHz PCM) is captured and streamed over TLS WebSockets (<code>wss://</code>) directly to Google Gemini Live only when you actively initiate or unmute a voice session (e.g., via <strong>Alt + M</strong> or tapping the voice orb). We do not maintain developer voice-recording archives.</li>
+            <li><strong>Camera / Webcam (<code>webcam</code>) — OFF by Default:</strong> Camera streaming and capture remain completely inactive until you explicitly switch to Camera visual mode or press <strong>Alt + C</strong> (on-demand single-frame capture). User-triggered camera frames are sent over TLS directly to Google Gemini for that query, and <strong>Alt + C</strong> immediately stops all hardware camera tracks (<code>track.stop()</code>) after capturing the single RAM frame.</li>
+            <li><strong>Hands-Free Wake Word:</strong> The bundled Desktop Agent background wake-word listener (<code>tools_wakeword</code>) is <strong>OFF by default</strong> unless explicitly enabled or triggered. Where user-configurable in-app Web Speech wake-word detection is enabled in <strong>Settings</strong> (with OS/browser microphone permission granted), audio is buffered transiently for wake-phrase detection and can be toggled completely OFF anytime in <strong>Settings</strong>; optional Python speech wake-word helpers (when explicitly run) send short wake-phrase clips to Google Web Speech Recognition solely to detect the wake phrase.</li>
         </ul>
 
-        <h2>3. Local Data Storage, Store Migration &amp; Uninstallation</h2>
+        <h2>3. Screen Perception (Ask About Screen), Saves &amp; In-Memory Clipboard</h2>
+        <p>When you explicitly trigger <strong>Ask About Screen</strong> (<strong>Alt + Q</strong>), <strong>Instant Screen Explainer</strong> (<strong>Ctrl + Space</strong>), <strong>Screen OCR</strong> (<strong>Ctrl + Alt + T</strong>), or vision agent commands, ALIKA captures a screenshot strictly in volatile RAM and transmits frames over TLS directly to Google Gemini only when AI screen/vision analysis is requested, discarding the RAM buffer immediately afterward. ALIKA does not continuously record or broadcast your screen.</p>
+        <p>Screenshots or slide notes are saved to disk only upon your explicit instruction in <code>~/Pictures/AlikaScreenshots</code> or <code>~/Documents/ALIKA_Notes</code>. While running on Windows Desktop, ALIKA temporarily holds up to 15 recent copied text items (up to 4,000 characters each) strictly in volatile RAM for Dynamic Notch Clipboard AI tools (grammar polish, summary, translation); this RAM buffer clears automatically upon exit and is sent to Gemini only when you manually invoke an AI action.</p>
+
+        <h2>4. Local Storage, Store Migration &amp; Device Data Deletion</h2>
+        <p>Personal memories, chat context, targets, preferences, API keys, and diagnostic logs are stored locally on your Windows PC:</p>
         <ul>
-            <li><strong>Local SQLite Memory &amp; Configs:</strong> Conversation history, personal memories (CHRONICLE / CORTEX / SOUL), Sticky To-Dos, Notch Notes, daily targets, and preferences are stored locally on your device in an SQLite database and JSON configuration files under <code>%USERPROFILE%\.alika-ai</code> (Microsoft Store Edition) or <code>%APPDATA%\Alika AI</code> (Direct Edition).</li>
-            <li><strong>Read-Only Edition Migration:</strong> When upgrading to the Microsoft Store Edition, existing local data is copied safely without altering your original Direct Edition files.</li>
-            <li><strong>User-Saved Notes &amp; Local Logs:</strong> Exported notes are saved locally under <code>~/Documents/ALIKA_Notes</code>, and diagnostic logs (<code>logs/crash.log</code>) remain on your PC unless you manually share them with support.</li>
-            <li><strong>Clean Removal:</strong> Uninstalling the Microsoft Store Edition via <strong>Windows Settings &gt; Apps &gt; Installed apps &gt; ALIKA AI &gt; Uninstall</strong> removes the application package cleanly while preserving your local <code>%USERPROFILE%\.alika-ai</code> data folder so your personal notes are not lost; you may delete that folder manually at any time.</li>
+            <li><strong>Direct Edition (NSIS):</strong> <code>%APPDATA%\Alika AI</code></li>
+            <li><strong>Microsoft Store Edition (MSIX):</strong> <code>%USERPROFILE%\.alika-ai</code> (non-virtualized user directory so Microsoft Store updates and uninstalls preserve your personal SQLite memory and settings). On first launch of the Store Edition, eligible files from <code>%APPDATA%\Alika AI</code> are copied safely read-only without modifying or deleting your legacy Direct Edition files.</li>
+        </ul>
+        <p><strong>Local Files &amp; User Control:</strong> Local files include <code>alika_daily_memory.sqlite</code>, <code>memories.json</code>, <code>life_knowledge.json</code>, <code>relationship_state.json</code>, <code>metadata.json</code>, <code>secrets.json</code>, <code>settings.json</code>, <code>targets.json</code>, <code>notch_notes.json</code>, <code>pairing.json</code>, Chromium storage, and local-only diagnostic logs (<code>logs/*.log</code>, <code>crash.log</code>). You retain full physical control and can clear API keys in <strong>Settings</strong>, delete individual memories in the <strong>Memory Dashboard (Alt + D)</strong>, or delete the data folder directly from disk.</p>
+
+        <h2>5. Desktop Automation, Web Search, Updates &amp; Telemetry</h2>
+        <ul>
+            <li><strong>Local Windows Automation:</strong> Window controls, audio/brightness controls, media playback, file/app launching, and Windows UI Automation execute locally on <code>127.0.0.1:8765</code> strictly upon user command.</li>
+            <li><strong>Live Web Search &amp; Browser Shortcuts:</strong> Invoking live web search or diagnostic web lookup sends query terms to DuckDuckGo (<code>lite.duckduckgo.com/lite/</code>, <code>html.duckduckgo.com/html/</code>); browser shortcut commands open requested destinations in your default web browser.</li>
+            <li><strong>Software Updates Across Stores:</strong> Store distributions receive application updates exclusively through official app marketplaces—<strong>Microsoft Store</strong> on Windows (external self-updater disabled) and <strong>Google Play / Indus Appstore</strong> on mobile platforms. Standalone Direct Edition Windows builds may check updates separately.</li>
+            <li><strong>Zero Ad / Analytics Tracking:</strong> ALIKA AI contains no third-party advertising trackers, behavioral profiling SDKs, or silent remote crash-telemetry uploads.</li>
         </ul>
 
-        <h2>4. System Automation &amp; Local Loopback Agent</h2>
-        <p>Desktop automation actions—such as brightness adjustments, audio volume controls, media controls (GSMTC), window management, and application launching—execute locally on your Windows PC via our bundled Python Desktop Agent communicating strictly over localhost loopback (<code>127.0.0.1</code>). The agent interacts with Windows APIs only upon your instruction and does not monitor private keystrokes or unrelated directories.</p>
-
-        <h2>5. Optional Cloud Worker, Guest Mode &amp; Sync Services</h2>
-        <p>No developer server intercepts your private BYOK Gemini API traffic. However, if you choose to use optional cloud features, ALIKA AI communicates over HTTPS with our Cloudflare Worker backend (<code>https://alika-cloud-backend.alika-brain.workers.dev</code>) and Cloudflare D1 database:</p>
+        <h2>6. AI-Generated Content Safety Reporting (Policy 11.16 — User Review &amp; Public GitHub Behavior)</h2>
+        <p>ALIKA AI includes an in-app reporting tool accessible from assistant messages (<strong>Report AI Response</strong>) and <strong>Settings &gt; About &gt; Report AI Content</strong>:</p>
         <ul>
-            <li><strong>Free Guest Mode &amp; Ephemeral Tokens:</strong> Allows testing without a personal API key using daily fair-use quotas and short-lived ephemeral Gemini Live session tokens.</li>
-            <li><strong>Optional Google Sign-In &amp; Cloud Sync:</strong> If you explicitly sign in with Google and enable Cloud Backup or Daily Target sync, your account identifier, daily targets, and synced notes are stored in Cloudflare D1 so you can access them across sessions. You may request deletion of your cloud records at any time.</li>
-            <li><strong>Optional Web Search:</strong> When you ask ALIKA AI to search the web, search queries are sent to DuckDuckGo (<code>lite.duckduckgo.com</code> / <code>html.duckduckgo.com</code>) without personal account identifiers.</li>
+            <li><strong>Sanitized &amp; User-Reviewed Preview:</strong> Before anything can be submitted, you review and may edit the specific single AI response snippet, select a reason category, and add optional notes. App version/platform metadata is attached, while API keys, passwords, authentication tokens, and complete chat histories are strictly excluded.</li>
+            <li><strong>Explicit Consent &amp; Public GitHub Issue Warning:</strong> Nothing is transmitted automatically. After you check the explicit consent box and click <strong>Submit via GitHub Issues</strong>, ALIKA opens your web browser to a pre-filled report form on the official <strong>public</strong> GitHub Issues repository (<a href="https://github.com/karansankhwar09-tech/alika-ai-web/issues" target="_blank" rel="noopener noreferrer">karansankhwar09-tech/alika-ai-web</a>). Submitting an issue on GitHub makes that report publicly visible on GitHub. If you prefer private safety reporting without posting publicly on GitHub, click <strong>Copy Report</strong> inside the modal and email it directly to <a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a>.</li>
         </ul>
 
-        <h2>6. Live Generative AI &amp; Content Reporting</h2>
-        <p>ALIKA AI generates text and voice responses dynamically using Google Gemini models. AI-generated outputs may occasionally be inaccurate or unexpected. Users can report inappropriate or harmful AI-generated content directly inside the desktop app via <strong>Report AI Content</strong> in Settings/Help (which directs reports to our issue tracker and developer support) or by emailing us directly.</p>
-
-        <h2>7. Website Privacy, Cookies &amp; Discussions</h2>
-        <p>The official website (<code>https://alika-ai.vercel.app/</code>) does not deploy third-party advertising cookies or tracking beacons. Client-side storage (<code>localStorage</code>) is used solely for UI preferences (such as Calm Mode) and local sandbox entries. Community discussions powered by GitHub Discussions (Giscus) operate under GitHub's privacy practices.</p>
+        <h2>7. Website Privacy &amp; Third-Party Services</h2>
+        <p>The official website (<code>https://alika-ai.vercel.app/</code>) does not deploy third-party advertising cookies, using browser <code>localStorage</code> solely for UI preferences. Third-party processors used according to your selected modes include:</p>
+        <ul>
+            <li><strong>Google LLC:</strong> Google Gemini API, Google Gemini Live WebSockets, Google OAuth 2.0, and optional Google Web Speech Recognition.</li>
+            <li><strong>Cloudflare, Inc.:</strong> Cloudflare Workers &amp; D1 hosting <code>https://alika-cloud-backend.alika-brain.workers.dev</code> for optional authentication, quotas, ephemeral Live tokens, and sync.</li>
+            <li><strong>DuckDuckGo:</strong> Live web search queries invoked on command.</li>
+            <li><strong>GitHub, Inc.:</strong> User-submitted public AI-safety/bug reports and website Discussions (Giscus).</li>
+        </ul>
 
         <h2>8. Contact, Data Deletion &amp; Security Inquiries</h2>
-        <p>For questions about this Privacy Policy, requests to delete optional cloud sync data, or security and content reports, contact the developer directly:</p>
+        <p><strong>Publisher:</strong> Developed by karan (Karan Gautam) • <strong>Microsoft Store listing name:</strong> Alika AI - Assistant</p>
         <ul>
-            <li><strong>Developer:</strong> Karan Gautam</li>
-            <li><strong>Support Email:</strong> <a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a></li>
-            <li><strong>Official Website:</strong> <a href="https://alika-ai.vercel.app/">https://alika-ai.vercel.app/</a></li>
-            <li><strong>GitHub Repository:</strong> <a href="https://github.com/karansankhwar09-tech/alika-ai-web" target="_blank" rel="noopener noreferrer">karansankhwar09-tech/alika-ai-web</a></li>
+            <li><strong>Developer Support &amp; Privacy Email:</strong> <a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a></li>
+            <li><strong>Official GitHub Repository:</strong> <a href="https://github.com/karansankhwar09-tech/alika-ai-web" target="_blank" rel="noopener noreferrer">https://github.com/karansankhwar09-tech/alika-ai-web</a></li>
         </ul>
     </div>
 
     <footer>
-        Designed & Engineered with ❤️ by Karan • ALIKA AI Desktop
+        Publisher: Developed by karan (Karan Gautam) • Microsoft Store listing name: Alika AI - Assistant • Support: <a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a>
     </footer>
 </body>
 </html>
