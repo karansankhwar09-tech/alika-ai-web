@@ -178,183 +178,100 @@ picture {
   box-shadow: none;
 }
 
-.character-parallax-wrap {
+.hero-tilt-shell {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 280px;
-  height: 325px;
   transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transition: transform 0.22s ease-out;
   will-change: transform;
 }
 
-@media (min-width: 640px) {
-  .character-parallax-wrap {
-    width: 340px;
-    height: 380px;
-  }
-}
-
-@media (min-width: 1024px) {
-  .character-parallax-wrap {
-    width: 390px;
-    height: 425px;
-  }
-}
-
-.persona-parallax-wrap {
-  width: 270px;
-  height: 310px;
-}
-
-@media (min-width: 640px) {
-  .persona-parallax-wrap {
-    width: 330px;
-    height: 350px;
-  }
-}
-
-.character-video-portal {
+/* Unified Single-Video Circular Persona Stage (Hero & Persona Lab) */
+.persona-stage {
   position: relative;
-  width: 100%;
-  height: 100%;
-  z-index: 2;
-  isolation: isolate;
-  overflow: hidden;
+  width: 280px;
+  height: 280px;
   border-radius: 50%;
+  overflow: hidden;
+  margin: 0 auto;
+  flex-shrink: 0;
   background: transparent;
-  -webkit-mask-image: radial-gradient(ellipse 48% 48% at center, black 58%, transparent 94%);
-  mask-image: radial-gradient(ellipse 48% 48% at center, black 58%, transparent 94%);
-  -webkit-mask-size: 100% 100%;
-  mask-size: 100% 100%;
+  border: 0;
+  isolation: isolate;
 }
 
-.character-layer-video {
+.aura-canvas {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.aura-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  border: 1.5px solid rgba(0, 217, 249, 0.42);
+  box-shadow: inset 0 0 28px rgba(0, 217, 249, 0.24), 0 0 24px rgba(0, 217, 249, 0.18);
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.persona-video {
+  position: relative;
+  z-index: 2;
   width: 100%;
   height: 100%;
   max-width: none;
   display: block;
   object-fit: cover;
-  object-position: 50% 14%;
+  mix-blend-mode: lighten;
+  border: 0;
+  background: transparent;
+  pointer-events: none;
   transform: scale(1.12);
   transform-origin: center 42%;
-  mix-blend-mode: lighten;
-  filter: contrast(1.12) brightness(0.84);
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
+  -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 78%, transparent 100%);
+  filter: contrast(1.1) brightness(0.86);
+  transition: opacity 0.28s ease;
 }
 
-.character-layer-video.is-active,
-.character-layer-video.active {
-  opacity: 1;
-  z-index: 2;
+/* Per-State Reactive Circular Aura Colors */
+.persona-stage[data-state="idle"] .aura-ring {
+  border-color: rgba(0, 217, 249, 0.44);
+  box-shadow: inset 0 0 28px rgba(0, 217, 249, 0.22), 0 0 26px rgba(0, 217, 249, 0.18);
 }
 
-/* Reactive Aura Rings behind Alika */
-.persona-aura-rings {
-  position: absolute;
-  inset: -14px;
-  pointer-events: none;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.persona-stage[data-state="listening"] .aura-ring {
+  border-color: rgba(52, 245, 197, 0.72);
+  box-shadow: inset 0 0 34px rgba(52, 245, 197, 0.32), 0 0 32px rgba(16, 185, 129, 0.28);
 }
 
-.aura-ring-outer {
-  position: absolute;
-  width: 92%;
-  height: 82%;
-  border-radius: 50%;
-  border: 1.5px solid rgba(0, 217, 249, 0.25);
-  box-shadow: 0 0 42px rgba(0, 217, 249, 0.16), inset 0 0 36px rgba(0, 217, 249, 0.08);
-  animation: auraIdleBreathe 4.5s ease-in-out infinite;
-  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+.persona-stage[data-state="thinking"] .aura-ring {
+  border-color: rgba(245, 158, 11, 0.72);
+  box-shadow: inset 0 0 34px rgba(245, 158, 11, 0.32), 0 0 32px rgba(245, 158, 11, 0.28);
 }
 
-.aura-ring-pulse {
-  position: absolute;
-  width: 96%;
-  height: 86%;
-  border-radius: 50%;
-  border: 1px solid transparent;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+.persona-stage[data-state="speaking"] .aura-ring {
+  border-color: rgba(244, 63, 94, 0.72);
+  box-shadow: inset 0 0 34px rgba(244, 63, 94, 0.32), 0 0 32px rgba(244, 63, 94, 0.28);
 }
 
-.aura-ring-arc {
-  position: absolute;
-  width: 104%;
-  height: 92%;
-  border-radius: 50%;
-  border: 2px solid transparent;
-  border-top-color: rgba(245, 158, 11, 0.75);
-  border-right-color: rgba(251, 191, 36, 0.28);
-  opacity: 0;
-  transition: opacity 0.3s ease;
+.persona-stage[data-state="seeing"] .aura-ring {
+  border-color: rgba(59, 130, 246, 0.78);
+  box-shadow: inset 0 0 36px rgba(59, 130, 246, 0.36), 0 0 34px rgba(59, 130, 246, 0.3);
 }
 
-.aura-scan-line {
-  position: absolute;
-  left: 16%;
-  right: 16%;
-  height: 2px;
-  top: 20%;
-  background: linear-gradient(90deg, transparent, #00d9f9, #34f5c5, #00d9f9, transparent);
-  box-shadow: 0 0 14px #00d9f9;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-
-/* Per-State Reactive Aura Transitions */
-[data-state="idle"] .aura-ring-outer {
-  border-color: rgba(0, 217, 249, 0.26);
-  box-shadow: 0 0 45px rgba(0, 217, 249, 0.16), inset 0 0 32px rgba(0, 217, 249, 0.06);
-}
-
-[data-state="listening"] .aura-ring-outer {
-  border-color: rgba(52, 245, 197, 0.55);
-  box-shadow: 0 0 55px rgba(16, 185, 129, 0.28);
-}
-[data-state="listening"] .aura-ring-pulse {
-  border-color: rgba(52, 245, 197, 0.48);
-  opacity: 1;
-  animation: auraListeningRipple 1.6s ease-out infinite;
-}
-
-[data-state="thinking"] .aura-ring-outer {
-  border-color: rgba(245, 158, 11, 0.45);
-  box-shadow: 0 0 55px rgba(245, 158, 11, 0.24);
-}
-[data-state="thinking"] .aura-ring-arc {
-  opacity: 1;
-  animation: orbRingRotate 3.5s linear infinite;
-}
-
-[data-state="speaking"] .aura-ring-outer {
-  border-color: rgba(244, 63, 94, 0.45);
-  box-shadow: 0 0 55px rgba(244, 63, 94, 0.25);
-}
-[data-state="speaking"] .aura-ring-pulse {
-  border-color: rgba(251, 113, 133, 0.55);
-  opacity: 1;
-  animation: auraSpeakingRipple 1.2s ease-out infinite;
-}
-
-[data-state="seeing"] .aura-ring-outer,
-[data-state="acting"] .aura-ring-outer {
-  border-color: rgba(0, 217, 249, 0.6);
-  box-shadow: 0 0 60px rgba(0, 217, 249, 0.28);
-}
-[data-state="seeing"] .aura-scan-line,
-[data-state="acting"] .aura-scan-line {
-  opacity: 0.9;
-  animation: auraScanSweep 2.2s ease-in-out infinite alternate;
+.persona-stage[data-state="acting"] .aura-ring {
+  border-color: rgba(139, 92, 246, 0.78);
+  box-shadow: inset 0 0 36px rgba(139, 92, 246, 0.36), 0 0 34px rgba(139, 92, 246, 0.3);
 }
 
 @keyframes auraIdleBreathe {
@@ -1318,16 +1235,75 @@ html.calm-mode ::after {
   scroll-behavior: auto !important;
 }
 
-html.calm-mode .aura-ring-outer,
-html.calm-mode .aura-ring-pulse,
-html.calm-mode .aura-ring-arc,
-html.calm-mode .aura-scan-line,
+html.calm-mode .aura-ring,
+html.calm-mode .aura-canvas,
 html.calm-mode .bento-scan-beam,
 html.calm-mode .hud-orbit-floating,
 html.calm-mode .wave-bar,
 html.calm-mode .animate-ping,
 html.calm-mode .animate-pulse {
   animation: none !important;
+}
+
+.boot-intro-pill {
+  position: fixed;
+  right: 1rem;
+  bottom: 4.85rem;
+  z-index: 48;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(6, 14, 34, 0.92);
+  border: 1px solid rgba(0, 217, 249, 0.35);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #cbd5e1;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.boot-intro-pill.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.telemetry-strip {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 0.85rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 9999px;
+  background: rgba(8, 16, 36, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px;
+  color: #94a3b8;
+  max-width: 100%;
+}
+
+.mic-level-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 18px;
+}
+
+.mic-level-bar {
+  width: 3px;
+  height: 4px;
+  border-radius: 99px;
+  background: #34f5c5;
+  transition: height 0.08s linear;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1337,10 +1313,7 @@ html.calm-mode .animate-pulse {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-  .aura-ring-outer,
-  .aura-ring-pulse,
-  .aura-ring-arc,
-  .aura-scan-line,
+  .aura-canvas,
   .bento-scan-beam,
   .hud-orbit-floating,
   .interrupt-pulse-btn,
@@ -1354,7 +1327,7 @@ html.calm-mode .animate-pulse {
   .prereq-card:hover,
   .roadmap-col:hover,
   .signal-channel-card:hover,
-  .character-parallax-wrap {
+  .hero-tilt-shell {
     transform: none !important;
     transition: none !important;
   }
@@ -1365,8 +1338,8 @@ html.calm-mode .animate-pulse {
 }
 
 /* =========================================================================
-   Mobile / Tablet Circular Aura & Overlapping Video Stack Override (<= 860px)
-   Enforced at the very end of the stylesheet without altering desktop (> 860px).
+   Authoritative Mobile & Tablet Circular Persona Stage (<= 860px)
+   Single circular <video> without vertical stacking or rectangular borders.
    ========================================================================= */
 @media (max-width: 860px) {
   .hero-character-stage,
@@ -1381,86 +1354,62 @@ html.calm-mode .animate-pulse {
     margin-right: auto !important;
   }
 
-  .character-parallax-wrap,
-  .persona-parallax-wrap {
+  .persona-stage {
     position: relative !important;
-    width: 270px !important;
-    height: 270px !important;
-    margin: 0 auto !important;
-    border-radius: 50% !important;
-    flex-shrink: 0 !important;
-  }
-
-  .persona-aura-rings {
-    position: absolute !important;
-    inset: -6px !important;
-    pointer-events: none !important;
-    z-index: 3 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-
-  .aura-ring-outer,
-  .aura-ring-pulse,
-  .aura-ring-arc {
-    width: 100% !important;
-    height: 100% !important;
-    border-radius: 50% !important;
-  }
-
-  .character-video-portal {
-    position: relative !important;
-    width: 270px !important;
-    height: 270px !important;
+    width: 280px !important;
+    height: 280px !important;
     margin: 0 auto !important;
     border-radius: 50% !important;
     overflow: hidden !important;
     flex-shrink: 0 !important;
-    z-index: 2 !important;
-    isolation: isolate !important;
     background: transparent !important;
-    -webkit-mask-image: radial-gradient(circle closest-side at center, black 54%, transparent 98%) !important;
-    mask-image: radial-gradient(circle closest-side at center, black 54%, transparent 98%) !important;
-    -webkit-mask-size: 100% 100% !important;
-    mask-size: 100% 100% !important;
   }
 
-  #heroCharacterStage video,
-  #interactiveNeuralOrb video,
-  .character-video-portal .character-layer-video {
+  .aura-canvas,
+  .aura-ring {
     position: absolute !important;
     inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50% !important;
+    pointer-events: none !important;
+  }
+
+  .persona-video {
+    position: relative !important;
     width: 100% !important;
     height: 100% !important;
     max-width: none !important;
     display: block !important;
     object-fit: cover !important;
-    object-position: 50% 14% !important;
     mix-blend-mode: lighten !important;
-    opacity: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
     pointer-events: none !important;
     transform: scale(1.12) !important;
     transform-origin: center 42% !important;
-    transition: opacity 0.35s ease !important;
-  }
-
-  #heroCharacterStage video.active,
-  #heroCharacterStage video.is-active,
-  #heroCharacterStage video[data-active="true"],
-  #interactiveNeuralOrb video.active,
-  #interactiveNeuralOrb video.is-active,
-  #interactiveNeuralOrb video[data-active="true"],
-  .character-video-portal .character-layer-video.active,
-  .character-video-portal .character-layer-video.is-active,
-  .character-video-portal .character-layer-video[data-active="true"] {
-    opacity: 1 !important;
-    z-index: 2 !important;
+    -webkit-mask-image: radial-gradient(closest-side, #000 78%, transparent 100%) !important;
+    mask-image: radial-gradient(closest-side, #000 78%, transparent 100%) !important;
   }
 
   .hero-state-toggle {
     max-width: 100% !important;
     flex-wrap: wrap !important;
     justify-content: center !important;
+  }
+
+  .telemetry-strip {
+    font-size: 10px !important;
+    gap: 0.25rem 0.45rem !important;
+    padding: 0.35rem 0.7rem !important;
+  }
+
+  .hero-state-tab,
+  .orb-state-btn,
+  .cmd-chip,
+  .filter-pill,
+  #heroCtaZone a,
+  #heroCtaZone button {
+    min-height: 48px !important;
   }
 }
