@@ -89,8 +89,8 @@
   </script>
 
   <!-- Modular Stylesheets -->
-  <link rel="stylesheet" href="css/main.css">
-  <link rel="stylesheet" href="css/feedback.css">
+  <link rel="stylesheet" href="css/main.css?v=20261208b">
+  <link rel="stylesheet" href="css/feedback.css?v=20261208b">
 </head>
 <body id="top" class="midnight-canvas antialiased selection:bg-cyan-500 selection:text-black pb-20 md:pb-0">
 
@@ -280,11 +280,11 @@
         <span class="hidden lg:inline-flex hud-orbit-badge hud-orbit-floating bottom-24 left-6" style="animation-delay:1.4s"><span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>Hinglish / EN</span>
         <span class="hidden lg:inline-flex hud-orbit-badge hud-orbit-floating bottom-24 right-8" style="animation-delay:2.1s"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>BYOK &bull; v1.0.4</span>
 
-        <div id="heroParallaxWrap" class="hero-tilt-shell">
-          <div class="persona-stage" id="heroPersonaStage" data-state="idle" role="img" aria-label="ALIKA persona, state: idle">
-            <canvas id="heroAuraCanvas" class="aura-canvas" aria-hidden="true"></canvas>
-            <div class="aura-ring" aria-hidden="true"></div>
-            <video id="hero-persona-video" class="persona-video" src="assets/idle.mp4" muted playsinline loop autoplay preload="auto" disableremoteplayback aria-label="ALIKA Hero Persona Video"></video>
+        <div id="heroParallaxWrap" class="hero-tilt-shell mx-auto rounded-full">
+          <div class="persona-stage w-[240px] h-[240px] sm:w-[270px] sm:h-[270px] md:w-[280px] md:h-[280px] aspect-square mx-auto rounded-full overflow-hidden relative" id="heroPersonaStage" data-state="idle" role="img" aria-label="ALIKA persona, state: idle" style="border-radius: 50%; border: 2px solid rgba(34, 211, 238, 0.5); box-shadow: 0 0 35px rgba(34, 211, 238, 0.25);">
+            <canvas id="heroAuraCanvas" class="aura-canvas w-full h-full rounded-full pointer-events-none" aria-hidden="true"></canvas>
+            <div class="aura-ring rounded-full pointer-events-none" aria-hidden="true"></div>
+            <video id="hero-persona-video" class="persona-video w-full h-full aspect-square rounded-full overflow-hidden object-cover block" style="border-radius: 50%; overflow: hidden; clip-path: circle(50% at 50% 50%);" src="assets/idle.mp4" muted playsinline loop autoplay preload="auto" disableremoteplayback aria-label="ALIKA Hero Persona Video"></video>
           </div>
         </div>
 
@@ -2879,7 +2879,7 @@
   </div>
 
   <!-- Modular Scripts -->
-  <script src="js/main.js" defer></script>
-  <script src="js/feedback.js" defer></script>
+  <script src="js/main.js?v=20261208b" defer></script>
+  <script src="js/feedback.js?v=20261208b" defer></script>
 </body>
 </html>
