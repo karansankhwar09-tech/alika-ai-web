@@ -158,6 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
     videos.forEach((vid) => {
       const match = vid.getAttribute('data-video-state') === nextState;
       vid.classList.toggle('is-active', match);
+      vid.classList.toggle('active', match);
       if (match) {
         playActiveVideo(vid, userTriggered);
       } else if (!vid.paused) {
@@ -167,7 +168,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // Pause non-active background videos until selected to keep GPU decode lean
-  document.querySelectorAll('.character-layer-video:not(.is-active)').forEach((vid) => {
+  document.querySelectorAll('.character-layer-video:not(.is-active):not(.active)').forEach((vid) => {
     if (!vid.paused) vid.pause();
   });
 
@@ -177,12 +178,12 @@ document.addEventListener('DOMContentLoaded', () => {
     playActiveVideo(heroIdle, false);
     const warmHeroStates = () => {
       if (navigator.connection && navigator.connection.saveData) return;
-      heroStage.querySelectorAll('.character-layer-video[data-src]').forEach(hydrateVideo);
+      heroStage.querySelectorAll('.character-layer-video').forEach(hydrateVideo);
     };
     if (heroIdle && heroIdle.readyState < 3) {
       heroIdle.addEventListener('canplay', warmHeroStates, { once: true });
     }
-    setTimeout(warmHeroStates, 1500);
+    setTimeout(warmHeroStates, 1200);
   }
   const heroStateTabs = document.querySelectorAll('.hero-state-tab');
   heroStateTabs.forEach((tab) => {
@@ -253,10 +254,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (interactiveNeuralOrb && 'IntersectionObserver' in window) {
     const labObs = new IntersectionObserver((entries, obs) => {
       if (entries.some((e) => e.isIntersecting)) {
-        playActiveVideo(interactiveNeuralOrb.querySelector('.character-layer-video.is-active'));
+        interactiveNeuralOrb.querySelectorAll('.character-layer-video').forEach(hydrateVideo);
+        playActiveVideo(interactiveNeuralOrb.querySelector('.character-layer-video.is-active, .character-layer-video.active'));
         obs.disconnect();
       }
-    }, { rootMargin: '450px 0px' });
+    }, { rootMargin: '500px 0px' });
     labObs.observe(interactiveNeuralOrb);
   }
 

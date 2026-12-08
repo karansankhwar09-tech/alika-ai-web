@@ -223,6 +223,7 @@ picture {
   z-index: 2;
   isolation: isolate;
   overflow: hidden;
+  border-radius: 50%;
   background: transparent;
   -webkit-mask-image: radial-gradient(ellipse 48% 48% at center, black 58%, transparent 94%);
   mask-image: radial-gradient(ellipse 48% 48% at center, black 58%, transparent 94%);
@@ -236,17 +237,20 @@ picture {
   width: 100%;
   height: 100%;
   max-width: none;
+  display: block;
   object-fit: cover;
-  object-position: 50% 12%;
-  transform: scale(1.04);
+  object-position: 50% 14%;
+  transform: scale(1.12);
+  transform-origin: center 42%;
   mix-blend-mode: lighten;
   filter: contrast(1.12) brightness(0.84);
   opacity: 0;
-  transition: opacity 0.32s ease;
+  transition: opacity 0.35s ease;
   pointer-events: none;
 }
 
-.character-layer-video.is-active {
+.character-layer-video.is-active,
+.character-layer-video.active {
   opacity: 1;
   z-index: 2;
 }
@@ -305,6 +309,83 @@ picture {
   box-shadow: 0 0 14px #00d9f9;
   opacity: 0;
   transition: opacity 0.25s ease;
+}
+
+/* Mobile Circular Aura & Overlapping <video> Stack Override (<= 860px) */
+@media (max-width: 860px) {
+  .hero-character-stage,
+  .persona-character-stage {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .character-parallax-wrap {
+    position: relative;
+    width: 280px;
+    height: 280px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .persona-parallax-wrap {
+    position: relative;
+    width: 270px;
+    height: 270px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .persona-aura-rings {
+    inset: -10px;
+  }
+
+  .aura-ring-outer,
+  .aura-ring-pulse,
+  .aura-ring-arc {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+  }
+
+  .character-video-portal {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    overflow: hidden;
+    -webkit-mask-image: radial-gradient(circle closest-side at center, black 54%, transparent 98%);
+    mask-image: radial-gradient(circle closest-side at center, black 54%, transparent 98%);
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+
+  .character-layer-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    display: block;
+    object-fit: cover;
+    object-position: 50% 14%;
+    transform: scale(1.12);
+    transform-origin: center 42%;
+    mix-blend-mode: lighten;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s ease;
+  }
+
+  .character-layer-video.is-active,
+  .character-layer-video.active {
+    opacity: 1;
+    z-index: 2;
+  }
 }
 
 /* Per-State Reactive Aura Transitions */
