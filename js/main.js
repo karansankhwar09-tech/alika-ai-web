@@ -159,6 +159,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const match = vid.getAttribute('data-video-state') === nextState;
       vid.classList.toggle('is-active', match);
       vid.classList.toggle('active', match);
+      vid.setAttribute('data-active', match ? 'true' : 'false');
       if (match) {
         playActiveVideo(vid, userTriggered);
       } else if (!vid.paused) {

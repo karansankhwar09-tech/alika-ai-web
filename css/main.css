@@ -311,83 +311,6 @@ picture {
   transition: opacity 0.25s ease;
 }
 
-/* Mobile Circular Aura & Overlapping <video> Stack Override (<= 860px) */
-@media (max-width: 860px) {
-  .hero-character-stage,
-  .persona-character-stage {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .character-parallax-wrap {
-    position: relative;
-    width: 280px;
-    height: 280px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .persona-parallax-wrap {
-    position: relative;
-    width: 270px;
-    height: 270px;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .persona-aura-rings {
-    inset: -10px;
-  }
-
-  .aura-ring-outer,
-  .aura-ring-pulse,
-  .aura-ring-arc {
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-  }
-
-  .character-video-portal {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    border-radius: 50%;
-    overflow: hidden;
-    -webkit-mask-image: radial-gradient(circle closest-side at center, black 54%, transparent 98%);
-    mask-image: radial-gradient(circle closest-side at center, black 54%, transparent 98%);
-    -webkit-mask-size: 100% 100%;
-    mask-size: 100% 100%;
-  }
-
-  .character-layer-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    max-width: none;
-    display: block;
-    object-fit: cover;
-    object-position: 50% 14%;
-    transform: scale(1.12);
-    transform-origin: center 42%;
-    mix-blend-mode: lighten;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.35s ease;
-  }
-
-  .character-layer-video.is-active,
-  .character-layer-video.active {
-    opacity: 1;
-    z-index: 2;
-  }
-}
-
 /* Per-State Reactive Aura Transitions */
 [data-state="idle"] .aura-ring-outer {
   border-color: rgba(0, 217, 249, 0.26);
@@ -1438,5 +1361,106 @@ html.calm-mode .animate-pulse {
   .troubleshoot-icon,
   .troubleshoot-content {
     transition: none !important;
+  }
+}
+
+/* =========================================================================
+   Mobile / Tablet Circular Aura & Overlapping Video Stack Override (<= 860px)
+   Enforced at the very end of the stylesheet without altering desktop (> 860px).
+   ========================================================================= */
+@media (max-width: 860px) {
+  .hero-character-stage,
+  .persona-character-stage {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    max-width: 100% !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+
+  .character-parallax-wrap,
+  .persona-parallax-wrap {
+    position: relative !important;
+    width: 270px !important;
+    height: 270px !important;
+    margin: 0 auto !important;
+    border-radius: 50% !important;
+    flex-shrink: 0 !important;
+  }
+
+  .persona-aura-rings {
+    position: absolute !important;
+    inset: -6px !important;
+    pointer-events: none !important;
+    z-index: 3 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .aura-ring-outer,
+  .aura-ring-pulse,
+  .aura-ring-arc {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50% !important;
+  }
+
+  .character-video-portal {
+    position: relative !important;
+    width: 270px !important;
+    height: 270px !important;
+    margin: 0 auto !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    flex-shrink: 0 !important;
+    z-index: 2 !important;
+    isolation: isolate !important;
+    background: transparent !important;
+    -webkit-mask-image: radial-gradient(circle closest-side at center, black 54%, transparent 98%) !important;
+    mask-image: radial-gradient(circle closest-side at center, black 54%, transparent 98%) !important;
+    -webkit-mask-size: 100% 100% !important;
+    mask-size: 100% 100% !important;
+  }
+
+  #heroCharacterStage video,
+  #interactiveNeuralOrb video,
+  .character-video-portal .character-layer-video {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    display: block !important;
+    object-fit: cover !important;
+    object-position: 50% 14% !important;
+    mix-blend-mode: lighten !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: scale(1.12) !important;
+    transform-origin: center 42% !important;
+    transition: opacity 0.35s ease !important;
+  }
+
+  #heroCharacterStage video.active,
+  #heroCharacterStage video.is-active,
+  #heroCharacterStage video[data-active="true"],
+  #interactiveNeuralOrb video.active,
+  #interactiveNeuralOrb video.is-active,
+  #interactiveNeuralOrb video[data-active="true"],
+  .character-video-portal .character-layer-video.active,
+  .character-video-portal .character-layer-video.is-active,
+  .character-video-portal .character-layer-video[data-active="true"] {
+    opacity: 1 !important;
+    z-index: 2 !important;
+  }
+
+  .hero-state-toggle {
+    max-width: 100% !important;
+    flex-wrap: wrap !important;
+    justify-content: center !important;
   }
 }
