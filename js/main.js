@@ -166,6 +166,11 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // Pause non-active background videos until selected to keep GPU decode lean
+  document.querySelectorAll('.character-layer-video:not(.is-active)').forEach((vid) => {
+    if (!vid.paused) vid.pause();
+  });
+
   const heroStage = document.getElementById('heroCharacterStage');
   if (heroStage) {
     const heroIdle = heroStage.querySelector('.character-layer-video[data-video-state="idle"]');

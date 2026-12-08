@@ -183,7 +183,7 @@ picture {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 248px;
+  width: 280px;
   height: 325px;
   transform: perspective(1000px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
   transition: transform 0.22s ease-out;
@@ -192,26 +192,26 @@ picture {
 
 @media (min-width: 640px) {
   .character-parallax-wrap {
-    width: 290px;
+    width: 340px;
     height: 380px;
   }
 }
 
 @media (min-width: 1024px) {
   .character-parallax-wrap {
-    width: 325px;
+    width: 390px;
     height: 425px;
   }
 }
 
 .persona-parallax-wrap {
-  width: 245px;
+  width: 270px;
   height: 310px;
 }
 
 @media (min-width: 640px) {
   .persona-parallax-wrap {
-    width: 280px;
+    width: 330px;
     height: 350px;
   }
 }
@@ -223,10 +223,9 @@ picture {
   z-index: 2;
   isolation: isolate;
   overflow: hidden;
-  border-radius: 999px;
   background: transparent;
-  -webkit-mask-image: radial-gradient(ellipse 66% 74% at 50% 47%, #000 32%, rgba(0, 0, 0, 0.68) 54%, transparent 82%);
-  mask-image: radial-gradient(ellipse 66% 74% at 50% 47%, #000 32%, rgba(0, 0, 0, 0.68) 54%, transparent 82%);
+  -webkit-mask-image: radial-gradient(ellipse 48% 48% at center, black 58%, transparent 94%);
+  mask-image: radial-gradient(ellipse 48% 48% at center, black 58%, transparent 94%);
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
 }
@@ -238,10 +237,10 @@ picture {
   height: 100%;
   max-width: none;
   object-fit: cover;
-  object-position: 50% 15%;
-  transform: scale(1.13);
+  object-position: 50% 12%;
+  transform: scale(1.04);
   mix-blend-mode: lighten;
-  filter: contrast(1.08) brightness(0.92);
+  filter: contrast(1.12) brightness(0.84);
   opacity: 0;
   transition: opacity 0.32s ease;
   pointer-events: none;
@@ -720,10 +719,10 @@ picture {
   font-size: 0.75rem;
   font-family: 'JetBrains Mono', monospace;
   font-weight: 600;
-  color: #94a3b8;
-  background: rgba(15, 23, 42, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  color: #cbd5e1;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -732,13 +731,13 @@ picture {
 
 .orb-state-btn:hover {
   color: #ffffff;
-  background: rgba(30, 41, 59, 0.8);
-  border-color: rgba(0, 217, 249, 0.3);
+  background: rgba(30, 41, 59, 0.88);
+  border-color: rgba(0, 217, 249, 0.35);
   transform: translateY(-1px);
 }
 
 .orb-state-btn.active {
-  color: #030712;
+  color: #030712 !important;
   font-weight: 800;
   background: linear-gradient(135deg, #00d9f9 0%, #2dd4bf 100%);
   border-color: transparent;
