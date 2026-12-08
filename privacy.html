@@ -202,13 +202,16 @@
         <p>When you explicitly trigger <strong>Ask About Screen</strong> (<strong>Alt + Q</strong>), <strong>Instant Screen Explainer</strong> (<strong>Ctrl + Space</strong>), <strong>Screen OCR</strong> (<strong>Ctrl + Alt + T</strong>), or vision agent commands, ALIKA captures a screenshot strictly in volatile RAM and transmits frames over TLS directly to Google Gemini only when AI screen/vision analysis is requested, discarding the RAM buffer immediately afterward. ALIKA does not continuously record or broadcast your screen.</p>
         <p>Screenshots or slide notes are saved to disk only upon your explicit instruction in <code>~/Pictures/AlikaScreenshots</code> or <code>~/Documents/ALIKA_Notes</code>. While running on Windows Desktop, ALIKA temporarily holds up to 15 recent copied text items (up to 4,000 characters each) strictly in volatile RAM for Dynamic Notch Clipboard AI tools (grammar polish, summary, translation); this RAM buffer clears automatically upon exit and is sent to Gemini only when you manually invoke an AI action.</p>
 
-        <h2>4. Local Storage, Store Migration &amp; Device Data Deletion</h2>
-        <p>Personal memories, chat context, targets, preferences, API keys, and diagnostic logs are stored locally on your Windows PC:</p>
+        <h2>4. Android Companion App (<code>com.alika.android</code>) Permissions, Floating Bubble &amp; Local SQLite Storage</h2>
         <ul>
-            <li><strong>Direct Edition (NSIS):</strong> <code>%APPDATA%\Alika AI</code></li>
-            <li><strong>Microsoft Store Edition (MSIX):</strong> <code>%USERPROFILE%\.alika-ai</code> (non-virtualized user directory so Microsoft Store updates and uninstalls preserve your personal SQLite memory and settings). On first launch of the Store Edition, eligible files from <code>%APPDATA%\Alika AI</code> are copied safely read-only without modifying or deleting your legacy Direct Edition files.</li>
+            <li><strong>Android Permissions Declared (Strictly Minimal):</strong> The Android companion declares <code>INTERNET</code> (TLS connections to Gemini / optional Worker endpoints), <code>RECORD_AUDIO</code> and <code>MODIFY_AUDIO_SETTINGS</code> (voice streaming only when activated), optional <code>CAMERA</code> (on-demand visual capture), <code>SYSTEM_ALERT_WINDOW</code>, <code>FOREGROUND_SERVICE</code> / <code>FOREGROUND_SERVICE_SPECIAL_USE</code>, and <code>POST_NOTIFICATIONS</code> (for the optional floating overlay bubble and foreground notification), plus <code>VIBRATE</code> for haptic confirmation. ALIKA Android does <strong>not</strong> request contacts, SMS, call logs, background location, or advertising IDs.</li>
+            <li><strong>Optional Floating Overlay Bubble (<code>FloatingBubbleService</code>):</strong> Disabled until toggled ON in Settings with your explicit Android "Display over other apps" permission. Provides quick 1-tap voice activation over other apps with a transparent active notification; does not capture screen content passively in the background.</li>
+            <li><strong>Windows &amp; Android Local SQLite / App Storage:</strong></li>
+            <li><strong>Direct Edition (Windows NSIS):</strong> <code>%APPDATA%\Alika AI</code></li>
+            <li><strong>Microsoft Store Edition (Windows MSIX):</strong> <code>%USERPROFILE%\.alika-ai</code> (non-virtualized user directory so Microsoft Store updates and uninstalls preserve your personal SQLite memory and settings). On first launch of the Store Edition, eligible files from <code>%APPDATA%\Alika AI</code> are copied safely read-only without modifying or deleting your legacy Direct Edition files.</li>
+            <li><strong>Android Companion App Sandbox:</strong> Study notes, preferences, and local memory stay inside your Android app's private storage and local SQLite/storage database on-device.</li>
         </ul>
-        <p><strong>Local Files &amp; User Control:</strong> Local files include <code>alika_daily_memory.sqlite</code>, <code>memories.json</code>, <code>life_knowledge.json</code>, <code>relationship_state.json</code>, <code>metadata.json</code>, <code>secrets.json</code>, <code>settings.json</code>, <code>targets.json</code>, <code>notch_notes.json</code>, <code>pairing.json</code>, Chromium storage, and local-only diagnostic logs (<code>logs/*.log</code>, <code>crash.log</code>). You retain full physical control and can clear API keys in <strong>Settings</strong>, delete individual memories in the <strong>Memory Dashboard (Alt + D)</strong>, or delete the data folder directly from disk.</p>
+        <p><strong>Local Files &amp; User Control:</strong> Local files include <code>alika_daily_memory.sqlite</code>, <code>memories.json</code>, <code>life_knowledge.json</code>, <code>relationship_state.json</code>, <code>metadata.json</code>, <code>secrets.json</code>, <code>settings.json</code>, <code>targets.json</code>, <code>notch_notes.json</code>, <code>pairing.json</code>, Chromium/WebView storage, and local-only diagnostic logs (<code>logs/*.log</code>, <code>crash.log</code>). You retain full physical control and can clear API keys in <strong>Settings</strong>, delete individual memories in the <strong>Memory Dashboard (Alt + D)</strong>, or delete the app data folder directly from device settings/disk.</p>
 
         <h2>5. Desktop Automation, Web Search, Updates &amp; Telemetry</h2>
         <ul>
@@ -243,7 +246,7 @@
     </div>
 
     <footer>
-        Publisher: Developed by karan (Karan Gautam) • Microsoft Store listing name: Alika AI - Assistant • Support: <a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a>
+        Publisher: Developed by karan (Karan Gautam) • Microsoft Store listing name: Alika AI - Assistant • <a href="terms.html">Terms of Service</a> • Support: <a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a>
     </footer>
 </body>
 </html>

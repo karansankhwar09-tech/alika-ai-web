@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Terms of Service — ALIKA AI</title>
+    <meta name="description" content="Terms of Service for ALIKA AI Desktop (Windows) and ALIKA AI Android Companion. Developed by Karan Gautam.">
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="canonical" href="https://alika-ai.vercel.app/terms.html">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-void: #030712;
+            --bg-card: rgba(11, 18, 36, 0.8);
+            --border-specular: rgba(255, 255, 255, 0.1);
+            --cyan-accent: #00d9f9;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.7;
+            padding: 48px 20px;
+            max-width: 860px;
+            margin: auto;
+            background-color: var(--bg-void);
+            color: var(--text-main);
+            background-image:
+                radial-gradient(ellipse 90% 60% at 50% -15%, rgba(0, 217, 249, 0.1), transparent 70%),
+                radial-gradient(ellipse 60% 45% at 85% 25%, rgba(99, 102, 241, 0.06), transparent 60%),
+                radial-gradient(ellipse 70% 50% at 15% 45%, rgba(245, 158, 11, 0.04), transparent 60%);
+            background-attachment: fixed;
+        }
+        .header-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 32px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--border-specular);
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .brand-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+        .brand-link img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(0, 217, 249, 0.4);
+        }
+        .brand-link span {
+            font-weight: 800;
+            font-size: 1.1rem;
+            letter-spacing: -0.02em;
+        }
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .back-btn {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--cyan-accent);
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: 10px;
+            background: rgba(0, 217, 249, 0.1);
+            border: 1px solid rgba(0, 217, 249, 0.25);
+            transition: all 0.2s ease;
+        }
+        .back-btn:hover {
+            background: rgba(0, 217, 249, 0.2);
+            color: #ffffff;
+        }
+        .card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid var(--border-specular);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        h1 {
+            color: #ffffff;
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 8px;
+            letter-spacing: -0.03em;
+        }
+        .meta-date {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            color: var(--cyan-accent);
+            margin-bottom: 24px;
+        }
+        h2 {
+            color: #ffffff;
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 32px;
+            margin-bottom: 12px;
+            border-bottom: 1px solid var(--border-specular);
+            padding-bottom: 8px;
+            display: block;
+        }
+        p, li {
+            color: var(--text-muted);
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+        ul {
+            padding-left: 20px;
+            margin-bottom: 16px;
+        }
+        li { margin-bottom: 6px; }
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85em;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 2px 6px;
+            border-radius: 6px;
+            color: var(--cyan-accent);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            overflow-wrap: anywhere;
+        }
+        a {
+            color: var(--cyan-accent);
+            text-decoration: underline;
+            overflow-wrap: anywhere;
+        }
+        a:hover { color: #34f5c5; }
+        .highlight-box {
+            background: rgba(0, 217, 249, 0.05);
+            border: 1px solid rgba(0, 217, 249, 0.2);
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin: 20px 0;
+            font-size: 14px;
+            color: #cbd5e1;
+        }
+        footer {
+            margin-top: 32px;
+            text-align: center;
+            font-size: 12px;
+            font-family: 'JetBrains Mono', monospace;
+            color: #64748b;
+        }
+        @media (max-width: 640px) {
+            body { padding: 24px 14px; }
+            .card { padding: 24px 18px; }
+            h1 { font-size: 26px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-bar">
+        <a href="index.html" class="brand-link">
+            <img src="assets/ALIKA_BRAND_LOGO_ICON.png" alt="ALIKA AI Logo" width="38" height="38" onerror="this.onerror=null;this.src='favicon.png'">
+            <span>ALIKA AI</span>
+        </a>
+        <div class="header-actions">
+            <a href="privacy.html" class="back-btn">Privacy Policy</a>
+            <a href="index.html" class="back-btn">&larr; Back to Home</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h1>Terms of Service</h1>
+        <p class="meta-date">Version 1.0.4 • Effective: December 2026</p>
+
+        <p><strong style="color: #f8fafc;">Publisher: Developed by karan (Karan Gautam) &bull; Microsoft Store Listing: Alika AI - Assistant &bull; Android Package: com.alika.android</strong></p>
+
+        <div class="highlight-box">
+            By downloading, installing, or using <strong>ALIKA AI</strong> on Windows (Microsoft Store or Standalone <code>.exe</code>) or Android (<code>ALIKA-AI-v1.0.4.apk</code>), you agree to these Terms of Service and our <a href="privacy.html">Privacy &amp; Security Policy</a>.
+        </div>
+
+        <h2>1. License &amp; Authorized Distributions</h2>
+        <ul>
+            <li><strong>Personal License:</strong> ALIKA AI is provided under a revocable, non-exclusive, non-transferable license for personal productivity, study workflows, and authorized local desktop automation on devices you own or control.</li>
+            <li><strong>Official Channels Only:</strong> Obtain official releases strictly through <a href="https://apps.microsoft.com/detail/9ND5HLW95F8M" target="_blank" rel="noopener noreferrer">Microsoft Store</a>, <a href="https://alika-ai.vercel.app/">https://alika-ai.vercel.app/</a>, or verified releases at <a href="https://github.com/karansankhwar09-tech/Alika-ai-releases" target="_blank" rel="noopener noreferrer">karansankhwar09-tech/Alika-ai-releases</a>.</li>
+            <li><strong>Intellectual Property:</strong> All original branding, visual assets, source architecture, UI/UX design, Dynamic Notch HUD workflows, and documentation belong exclusively to Karan Gautam. Unauthorized redistribution, commercial resale, cloning, or removal of attribution is prohibited.</li>
+        </ul>
+
+        <h2>2. Bring-Your-Own-Key (BYOK) &amp; Third-Party Services</h2>
+        <ul>
+            <li><strong>Your API Key &amp; Quotas:</strong> In default Local BYOK mode, you supply your own Google AI Studio / Gemini API key. You are solely responsible for securing your key locally and complying with Google LLC's API Terms of Service and usage limits.</li>
+            <li><strong>Optional Guest &amp; Cloud Quota Modes:</strong> Where free guest quotas or cloud token helpers are optionally used via <code>alika-cloud-backend.alika-brain.workers.dev</code>, quotas are subject to fair-use rate limits (daily quota resets at <code>00:00 UTC</code>) and may be adjusted or suspended to prevent abuse.</li>
+        </ul>
+
+        <h2>3. Local Desktop Automation &amp; Safety Responsibility</h2>
+        <ul>
+            <li><strong>User-Initiated Actions:</strong> ALIKA AI's Win32 local agent (<code>127.0.0.1:8765</code>) and Android companion actions (mic, camera, floating bubble overlay) execute on your device. You are responsible for verifying requested actions, open windows, and voice commands before execution.</li>
+            <li><strong>Acceptable Use:</strong> Do not use ALIKA AI to violate applicable laws, automate abusive traffic, bypass authentication or security boundaries, or generate harmful/illegal content.</li>
+        </ul>
+
+        <h2>4. AI Output Disclaimer &amp; No Warranty</h2>
+        <ul>
+            <li><strong>AI Accuracy:</strong> Responses generated by Google Gemini Live models may occasionally contain mistakes, inaccurate code fixes, or incomplete study facts. Always double-check critical system commands, academic formulas, and medical/legal/financial information.</li>
+            <li><strong>"AS IS" Provision:</strong> ALIKA AI is provided <em>"as is"</em> and <em>"as available"</em> without warranties of uninterrupted uptime, compatibility with every hardware driver, or fitness for mission-critical/safety-critical environments. In-app content safety reports can be submitted via <strong>Report AI Content</strong> or emailed to <a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a>.</li>
+        </ul>
+
+        <h2>5. Contact</h2>
+        <p>Support, bug reports, security disclosures, and legal inquiries: <a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a></p>
+    </div>
+
+    <footer>
+        Publisher: Developed by karan (Karan Gautam) &bull; <a href="privacy.html">Privacy Policy</a> &bull; <a href="index.html">Home</a>
+    </footer>
+</body>
+</html>
