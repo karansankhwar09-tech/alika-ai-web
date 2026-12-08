@@ -140,18 +140,24 @@ document.addEventListener('DOMContentLoaded', () => {
     heroObs.observe(heroCtaZone);
   }
 
-  // 4. OS-Aware Hero Highlighting + Share / Send to PC
+  // 4. OS-Aware Hero, Nav & Mobile Dock Highlighting + Share / Send to PC
+  const navWinCta = document.getElementById('navWindowsCta');
+  const navAndCta = document.getElementById('navAndroidCta');
+  const ua = navigator.userAgent || '';
+  const isAndroidOrMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
   if (heroCtaZone) {
-    const ua = navigator.userAgent || '';
-    const isAndroidOrMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
     const androidCta = heroCtaZone.querySelector('[data-cta-platform="android"]');
+    const winCta = heroCtaZone.querySelector('[data-cta-platform="windows"]');
     const osBadge = document.getElementById('heroOsDetectBadge');
     if (isAndroidOrMobile && androidCta) {
       androidCta.classList.add('ring-2', 'ring-emerald-400/70');
       heroCtaZone.prepend(androidCta);
-      if (osBadge) osBadge.textContent = 'Mobile detected • For Android APK v1.0.4 ready';
-    } else if (osBadge) {
-      osBadge.textContent = 'Windows detected • Microsoft Store & .exe v1.0.4 ready';
+      if (osBadge) osBadge.textContent = 'Android device detected • APK v1.0.4 prioritized';
+      if (navAndCta) navAndCta.classList.add('ring-1', 'ring-emerald-400/60');
+    } else {
+      if (winCta) winCta.classList.add('ring-1', 'ring-cyan-300/50');
+      if (osBadge) osBadge.textContent = 'Windows environment • Microsoft Store & .exe v1.0.4';
+      if (navWinCta) navWinCta.classList.add('ring-1', 'ring-cyan-300/60');
     }
   }
 
@@ -453,73 +459,53 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 5b. Opt-In Browser Mic Visualizer (Strictly OFF until user clicks)
+  // 5b. Simulated Mic Waveform Preview (No browser mic access — CSP microphone=() preserved)
   const micBtn = document.getElementById('micSimToggleBtn');
   const micBtnLabel = document.getElementById('micSimBtnLabel');
   const micStatus = document.getElementById('micSimStatus');
   const micBars = Array.from(document.querySelectorAll('#micMeterBars .mic-level-bar'));
-  let micStream = null;
-  let micCtx = null;
-  let micRaf = 0;
+  let micSimTimer = 0;
+  let micSimPhase = 0;
 
-  function stopBrowserMic(statusText = 'Simulation • not connected to the app') {
-    if (micRaf) { cancelAnimationFrame(micRaf); micRaf = 0; }
+  function stopMicSimulation(statusText = 'Simulation • Browser mic disabled by CSP') {
+    if (micSimTimer) { clearInterval(micSimTimer); micSimTimer = 0; }
     micAmplitude = 0;
-    if (micStream) {
-      micStream.getTracks().forEach((t) => t.stop());
-      micStream = null;
-    }
-    if (micCtx) {
-      micCtx.close().catch(() => {});
-      micCtx = null;
-    }
     micBars.forEach((b) => { b.style.height = '6px'; });
-    if (micBtnLabel) micBtnLabel.textContent = 'Use my mic — stays in your browser';
+    if (micBtnLabel) micBtnLabel.textContent = 'Simulate Mic Wave (Preview)';
     if (micStatus) micStatus.textContent = statusText;
+    if (micBtn) micBtn.setAttribute('aria-pressed', 'false');
   }
 
   if (micBtn) {
-    micBtn.addEventListener('click', async () => {
-      if (micStream) {
-        stopBrowserMic();
+    micBtn.setAttribute('aria-pressed', 'false');
+    micBtn.addEventListener('click', () => {
+      if (micSimTimer) {
+        stopMicSimulation();
         return;
       }
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        if (micStatus) micStatus.textContent = 'Simulation • Mic API unavailable here';
+      if (prefersReduced()) {
+        micBars.forEach((bar, idx) => { bar.style.height = `${8 + ((idx % 3) * 3)}px`; });
+        if (micBtnLabel) micBtnLabel.textContent = 'Stop Mic Simulation';
+        if (micStatus) micStatus.textContent = 'Simulation wave active (reduced motion)';
+        micBtn.setAttribute('aria-pressed', 'true');
+        micSimTimer = setInterval(() => {}, 1000);
         return;
       }
-      try {
-        micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        const AC = window.AudioContext || window.webkitAudioContext;
-        micCtx = new AC();
-        const src = micCtx.createMediaStreamSource(micStream);
-        const analyser = micCtx.createAnalyser();
-        analyser.fftSize = 64;
-        src.connect(analyser);
-        const buf = new Uint8Array(analyser.frequencyBinCount);
-        if (micBtnLabel) micBtnLabel.textContent = 'Stop Browser Mic';
-        if (micStatus) micStatus.textContent = 'Live browser mic only • stays on device';
-        const listenBtn = document.querySelector('.orb-state-btn[data-target-state="listening"]');
-        if (listenBtn) listenBtn.click();
-
-        const sample = () => {
-          if (!micStream) return;
-          analyser.getByteFrequencyData(buf);
-          let sum = 0;
-          for (let i = 0; i < buf.length; i += 1) sum += buf[i];
-          micAmplitude = clamp((sum / buf.length) / 96, 0, 1);
-          micBars.forEach((bar, idx) => {
-            const val = buf[idx * 2] || 0;
-            bar.style.height = `${Math.round(5 + (val / 255) * 15)}px`;
-          });
-          micRaf = requestAnimationFrame(sample);
-        };
-        micRaf = requestAnimationFrame(sample);
-      } catch {
-        stopBrowserMic('Simulation • Mic permission dismissed');
-      }
+      if (micBtnLabel) micBtnLabel.textContent = 'Stop Mic Simulation';
+      if (micStatus) micStatus.textContent = 'Simulation active • no microphone hardware accessed';
+      micBtn.setAttribute('aria-pressed', 'true');
+      micSimTimer = setInterval(() => {
+        if (prefersReduced()) { stopMicSimulation(); return; }
+        micSimPhase += 0.38;
+        const env = 0.45 + 0.35 * Math.sin(micSimPhase * 0.7);
+        micAmplitude = clamp(env, 0.15, 0.85);
+        micBars.forEach((bar, idx) => {
+          const wave = Math.abs(Math.sin(micSimPhase + idx * 0.85));
+          bar.style.height = `${Math.round(5 + wave * env * 14)}px`;
+        });
+      }, 90);
     });
-    window.addEventListener('pagehide', () => stopBrowserMic());
+    window.addEventListener('pagehide', () => stopMicSimulation());
   }
 
   // 6. Bento Spotlight Cursor Glow (--mx / --my)
@@ -538,14 +524,21 @@ document.addEventListener('DOMContentLoaded', () => {
       const hash = btn.getAttribute('data-copy-sha');
       if (!hash) return;
       playUiTick(840);
-      try {
-        await navigator.clipboard.writeText(hash);
-      } catch {
+      let copied = false;
+      if (navigator.clipboard && document.hasFocus()) {
+        try {
+          await Promise.race([
+            navigator.clipboard.writeText(hash).then(() => { copied = true; }),
+            new Promise((_, rej) => setTimeout(rej, 150))
+          ]);
+        } catch {}
+      }
+      if (!copied) {
         const ta = document.createElement('textarea');
         ta.value = hash;
         document.body.appendChild(ta);
         ta.select();
-        document.execCommand('copy');
+        try { document.execCommand('copy'); } catch {}
         ta.remove();
       }
       const label = btn.querySelector('[data-copy-label]') || btn;
@@ -808,6 +801,21 @@ document.addEventListener('DOMContentLoaded', () => {
   bindTabGroup('.notch-tab-btn', '.notch-panel', 'data-notch-view');
   bindTabGroup('.packet-path-tab-btn', '.packet-path-panel', 'data-packet-view');
 
+  const fxPacketFlow = document.getElementById('fxPacketFlow');
+  const fxPacketRouteText = document.getElementById('fxPacketRouteText');
+  const packetFlowMeta = {
+    local: 'LOCAL LOOP ONLY · secrets.json + SQLite stay on device · Zero developer server hop',
+    external: 'DIRECT TLS 1.3 · Audio/Frames -> Google Gemini Live (Opt-in Pairing -> Cloudflare Worker)',
+    never: 'STRICTLY BLOCKED · No BYOK key proxy, no background cam/mic, no third-party ad beacons',
+  };
+  document.querySelectorAll('.packet-path-tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-packet-view') || 'local';
+      if (fxPacketFlow) fxPacketFlow.dataset.mode = mode;
+      if (fxPacketRouteText && packetFlowMeta[mode]) fxPacketRouteText.textContent = packetFlowMeta[mode];
+    });
+  });
+
   const galleryFilterBtns = document.querySelectorAll('.gallery-filter-pill');
   const galleryItems = document.querySelectorAll('.gallery-grid-item');
   galleryFilterBtns.forEach((btn) => {
@@ -991,5 +999,334 @@ document.addEventListener('DOMContentLoaded', () => {
       const timer = setTimeout(hideBoot, 1200);
       if (bootSkipBtn) bootSkipBtn.addEventListener('click', () => { clearTimeout(timer); hideBoot(); });
     }
+  }
+
+  // 14. Android Showcase Module Switcher & Keyboard Accessibility
+  const androidTabsWrap = document.getElementById('androidModuleTabs');
+  const androidImg = document.getElementById('androidShowcaseImg');
+  const androidTitle = document.getElementById('androidModuleTitle');
+  const androidBadge = document.getElementById('androidModuleBadge');
+  const androidDesc = document.getElementById('androidModuleDesc');
+  const androidBullets = document.getElementById('androidModuleBullets');
+  const androidTruth = document.getElementById('androidModuleTruthNote');
+  const androidLightboxBtn = document.getElementById('androidLightboxBtn');
+  const androidTabBtns = Array.from(document.querySelectorAll('.android-tab-btn'));
+  const androidSubBtns = Array.from(document.querySelectorAll('.android-subview-btn'));
+
+  if (androidTabsWrap && androidImg) {
+    const androidModules = {
+      home: {
+        src: 'assets/android/android-home.webp',
+        alt: 'ALIKA AI Android Home Console showing voice status, quick docks, and wake button',
+        title: 'Home Console & Quick Docks',
+        badge: 'Home Module',
+        desc: 'Primary command hub with live neural orb status, quick Study Hub / Memory / Tools docks, and single-tap ALIKA wake trigger.',
+        bullets: [
+          'Instant voice & chat launch from bottom command dock',
+          'At-a-glance status bar: Offline / Local indicator & active model badge',
+          'Direct cards for Break Nudge, Daily Targets, and Knowledge Vault',
+        ],
+        truth: 'Genuine POCO M6 Pro 5G capture (Android 15, API 35, 1080x2460)',
+      },
+      chat: {
+        src: 'assets/android/android-chat.webp',
+        alt: 'ALIKA AI Android Chat Workspace with prompt starters and quick mode pills',
+        title: 'Clean Chat Workspace',
+        badge: 'Chat Module',
+        desc: 'Distraction-free conversation interface with categorized quick prompts and direct access to your Gemini API model.',
+        bullets: [
+          'Structured prompt starter cards for coding, study, and daily triage',
+          'Inline model selector & voice-to-text microphone trigger',
+          'Conversation history saved locally in on-device SQLite',
+        ],
+        truth: 'Blank idle chat state captured directly on Android (personal chats excluded)',
+      },
+      voice: {
+        src: 'assets/android/android-voice.webp',
+        alt: 'ALIKA AI Android Fullscreen Voice Assistant overlay in ready state',
+        title: 'Fullscreen Voice Assistant',
+        badge: 'Voice Module',
+        desc: 'Dedicated hands-free voice overlay engineered for low-latency spoken Q&A, study recaps, and quick mobile commands.',
+        bullets: [
+          'Centered neural voice ring with tactile mute and end controls',
+          'Works directly with your on-device Gemini BYOK configuration',
+          'Clean idle/ready visual feedback without background clutter',
+        ],
+        truth: 'Ready state captured directly on POCO M6 Pro 5G (microphone idle)',
+      },
+      memory: {
+        src: 'assets/android/android-memory.webp',
+        alt: 'ALIKA AI Android Memory Manager with facts database and Knowledge Vault link',
+        title: 'On-Device Memory & Vault',
+        badge: 'Memory Module',
+        desc: 'Inspect, search, and manage persistent facts ALIKA remembers about your goals, subjects, and preferences.',
+        bullets: [
+          'Categorized memory facts with search and one-tap deletion',
+          'Integrated Knowledge Vault card view storing notes offline on device',
+          'Defaults Offline / Local; optional QR pairing UI uses session tokens (live sync unverified)',
+        ],
+        truth: 'Genuine Memory & Vault screens captured with zero personal data leaked',
+      },
+      settings: {
+        src: 'assets/android/android-settings-vitals.webp',
+        alt: 'ALIKA AI Android Settings showing System Vitals, API connectivity, and sync status',
+        title: 'Settings, Vitals & BYOK',
+        badge: 'Settings Module',
+        desc: 'Transparent control over Gemini API key storage, System Vitals diagnostics, and opt-in Companion Sync pairing UI.',
+        bullets: [
+          'Live System Vitals readout: storage, runtime health, and local status',
+          'Bring Your Own Key (BYOK) Gemini setup — keys stay masked & local',
+          'Optional Companion QR pairing UI (alika-cloud-backend); stays Offline / Local by default',
+        ],
+        truth: 'Settings Vitals & General screens captured with API key safely masked',
+      },
+      tools: {
+        src: 'assets/android/android-study-hub.webp',
+        alt: 'ALIKA AI Android Exam Study Hub and built-in productivity tools',
+        title: 'Tools: Study Hub, Doctor & Manual',
+        badge: 'Tools Module',
+        desc: 'Built-in exam preparation, daily targets, System Doctor self-check, and interactive offline User Manual in one suite.',
+        bullets: [
+          'Exam Study Hub for flashcards, subject tracking, and revision goals',
+          'System Doctor verifies storage, permissions, and model readiness',
+          'Searchable in-app Manual covering every Android shortcut and dock',
+        ],
+        truth: 'Includes Study Hub, System Doctor, and User Manual genuine captures',
+      },
+    };
+
+    const androidSubviews = {
+      nudge: {
+        mod: 'home',
+        src: 'assets/android/android-nudge-docks.webp',
+        alt: 'ALIKA AI Android Break Nudge and Quick Action Docks overlay',
+        title: 'Quick Docks & Break Nudge',
+        badge: 'Sub-View • Home',
+        desc: 'Swipeable dock drawer and healthy study break reminders built directly into the Android home workspace.',
+        bullets: [
+          'Quick jump tiles for Study Hub, Daily Targets, and Voice Mode',
+          'Configurable break nudges to balance long coding or revision blocks',
+        ],
+        truth: 'Genuine Break Nudge & Quick Docks capture on POCO M6 Pro 5G',
+      },
+      vault: {
+        mod: 'memory',
+        src: 'assets/android/android-vault.webp',
+        alt: 'ALIKA AI Android Knowledge Vault storing organized study and reference notes',
+        title: 'Knowledge Vault Notes',
+        badge: 'Sub-View • Memory',
+        desc: 'Structured personal knowledge vault for saving formulas, code snippets, and curated reference notes offline.',
+        bullets: [
+          'Clean card organization backed by local on-device SQLite',
+          'Opt-in sync with Windows Desktop Vault after QR pairing',
+        ],
+        truth: 'Genuine Knowledge Vault capture on Android 15',
+      },
+      byok: {
+        mod: 'settings',
+        src: 'assets/android/android-settings-general.webp',
+        alt: 'ALIKA AI Android General Settings showing BYOK API key management and preferences',
+        title: 'General Preferences & BYOK',
+        badge: 'Sub-View • Settings',
+        desc: 'Configure model choice, voice behavior, notification preferences, and masked Gemini API credentials.',
+        bullets: [
+          'Zero middleware server: API calls go directly from device to Gemini',
+          'Eye-reveal toggle remains hidden by default for credential safety',
+        ],
+        truth: 'Genuine General & BYOK Settings screen (credentials masked)',
+      },
+      study: {
+        mod: 'tools',
+        src: 'assets/android/android-study-hub.webp',
+        alt: 'ALIKA AI Android Exam Study Hub interface with subjects and revision tools',
+        title: 'Exam Study Hub & Targets',
+        badge: 'Sub-View • Tools',
+        desc: 'Dedicated academic companion for tracking subjects, daily targets, and active revision sessions on the go.',
+        bullets: [
+          'Subject progress cards with quick AI study prompt shortcuts',
+          'Designed to complement Windows Desktop Focus mode sessions',
+        ],
+        truth: 'Genuine Exam Study Hub screen captured on POCO M6 Pro 5G',
+      },
+      doctor: {
+        mod: 'tools',
+        src: 'assets/android/android-doctor.webp',
+        alt: 'ALIKA AI Android System Doctor diagnostic check results',
+        title: 'Android System Doctor',
+        badge: 'Sub-View • Tools',
+        desc: 'One-tap diagnostic health scanner verifying local storage, API readiness, permissions, and companion sync status.',
+        bullets: [
+          'Clear pass/warning checks for offline troubleshooting',
+          'Companion to the interactive in-app User Manual',
+        ],
+        truth: 'Genuine System Doctor screen captured on Android 15',
+      },
+    };
+
+    const renderAndroidView = (data, activeMod, activeSub) => {
+      androidTabBtns.forEach((btn) => {
+        const isMatch = btn.getAttribute('data-android-mod') === activeMod;
+        btn.classList.toggle('active', isMatch);
+        btn.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+      });
+      androidSubBtns.forEach((btn) => {
+        btn.classList.toggle('active', Boolean(activeSub) && btn.getAttribute('data-android-sub') === activeSub);
+      });
+
+      const applyCopy = () => {
+        androidImg.src = data.src;
+        androidImg.setAttribute('data-full-src', data.src);
+        androidImg.alt = data.alt;
+        if (androidTitle) androidTitle.textContent = data.title;
+        if (androidBadge) androidBadge.textContent = data.badge;
+        if (androidDesc) androidDesc.textContent = data.desc;
+        if (androidTruth) androidTruth.textContent = data.truth;
+        if (androidBullets) {
+          androidBullets.textContent = '';
+          data.bullets.forEach((text) => {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2';
+            const dot = document.createElement('span');
+            dot.className = 'text-emerald-400';
+            dot.textContent = '•';
+            const span = document.createElement('span');
+            span.textContent = text;
+            li.append(dot, span);
+            androidBullets.appendChild(li);
+          });
+        }
+      };
+
+      if (prefersReduced()) {
+        applyCopy();
+      } else {
+        androidImg.classList.add('is-swapping');
+        setTimeout(() => {
+          applyCopy();
+          androidImg.classList.remove('is-swapping');
+        }, 90);
+      }
+    };
+
+    androidTabBtns.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        const mod = btn.getAttribute('data-android-mod');
+        if (mod && androidModules[mod]) {
+          renderAndroidView(androidModules[mod], mod, null);
+          playUiTick(700);
+        }
+      });
+      btn.addEventListener('keydown', (e) => {
+        let nextIdx = -1;
+        if (e.key === 'ArrowRight') nextIdx = (idx + 1) % androidTabBtns.length;
+        else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + androidTabBtns.length) % androidTabBtns.length;
+        else if (e.key === 'Home') nextIdx = 0;
+        else if (e.key === 'End') nextIdx = androidTabBtns.length - 1;
+        if (nextIdx >= 0) {
+          e.preventDefault();
+          const target = androidTabBtns[nextIdx];
+          target.focus();
+          const mod = target.getAttribute('data-android-mod');
+          if (mod && androidModules[mod]) {
+            renderAndroidView(androidModules[mod], mod, null);
+            playUiTick(700);
+          }
+        }
+      });
+    });
+
+    androidSubBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const sub = btn.getAttribute('data-android-sub');
+        if (sub && androidSubviews[sub]) {
+          renderAndroidView(androidSubviews[sub], androidSubviews[sub].mod, sub);
+          playUiTick(760);
+        }
+      });
+    });
+
+    if (androidLightboxBtn) {
+      androidLightboxBtn.addEventListener('click', () => {
+        androidImg.click();
+      });
+    }
+  }
+
+  // 15. 2050 Dawn Chapters, Subtle Aperture Reveals, Chapter Rail & Install Console
+  const chapterEls = Array.from(document.querySelectorAll('[data-fx-chapter]'));
+  const railLinks = Array.from(document.querySelectorAll('#fxChapterRail .fx-rail-link'));
+  const chapterAccentMap = {
+    hero: '#22d3ee',
+    labs: '#22d3ee',
+    releases: '#38bdf8',
+    android: '#34f5c5',
+    ecosystem: '#2dd4bf',
+    features: '#22d3ee',
+    privacy: '#34f5c5',
+    install: '#ffb454',
+  };
+
+  function setActiveChapter(ch) {
+    if (!ch) return;
+    document.documentElement.dataset.fxChapter = ch;
+    document.documentElement.style.setProperty('--fx-chapter-accent', chapterAccentMap[ch] || '#22d3ee');
+    railLinks.forEach((link) => {
+      const match = link.getAttribute('data-fx-target') === ch;
+      link.classList.toggle('is-active', match);
+      if (match) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  if (chapterEls.length && 'IntersectionObserver' in window) {
+    const chObs = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          setActiveChapter(entry.target.getAttribute('data-fx-chapter'));
+        }
+      });
+    }, { rootMargin: '-30% 0px -48% 0px', threshold: 0.01 });
+    chapterEls.forEach((el) => chObs.observe(el));
+    setActiveChapter('hero');
+  }
+
+  const apertures = Array.from(document.querySelectorAll('.fx-aperture'));
+  if (apertures.length) {
+    if (prefersReduced() || !('IntersectionObserver' in window)) {
+      apertures.forEach((el) => el.classList.add('is-revealed'));
+    } else {
+      const apObs = new IntersectionObserver((entries, observer) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+      apertures.forEach((el) => apObs.observe(el));
+    }
+  }
+
+  // Install Console Channel Switcher (All / Windows / Android)
+  const consoleTabs = Array.from(document.querySelectorAll('.fx-console-tab[data-console-channel]'));
+  const consolePanes = Array.from(document.querySelectorAll('.fx-console-pane[data-console-channel]'));
+  if (consoleTabs.length && consolePanes.length) {
+    const activateConsole = (ch) => {
+      consoleTabs.forEach((t) => {
+        const active = t.getAttribute('data-console-channel') === ch;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      consolePanes.forEach((p) => {
+        const show = ch === 'all' || p.getAttribute('data-console-channel') === ch;
+        p.classList.toggle('hidden', !show);
+      });
+    };
+    consoleTabs.forEach((t) => {
+      t.addEventListener('click', () => {
+        activateConsole(t.getAttribute('data-console-channel') || 'all');
+        playUiTick(780);
+      });
+    });
   }
 });

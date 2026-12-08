@@ -35,7 +35,7 @@
     "name": "Alika AI - Assistant",
     "alternateName": "ALIKA AI",
     "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": ["Windows 10", "Windows 11", "Android 10+"],
+    "operatingSystem": ["Windows 10", "Windows 11", "Android 7.0+ (API 24)"],
     "softwareVersion": "1.0.4",
     "url": "https://alika-ai.vercel.app/",
     "installUrl": "https://apps.microsoft.com/detail/9ND5HLW95F8M",
@@ -89,18 +89,15 @@
   </script>
 
   <!-- Modular Stylesheets -->
-  <link rel="stylesheet" href="css/main.css?v=20261208b">
-  <link rel="stylesheet" href="css/feedback.css?v=20261208b">
+  <link rel="stylesheet" href="css/main.css?v=20261208d">
+  <link rel="stylesheet" href="css/feedback.css?v=20261208d">
 </head>
-<body id="top" class="midnight-canvas antialiased selection:bg-cyan-500 selection:text-black pb-20 md:pb-0">
+<body id="top" class="midnight-canvas antialiased selection:bg-cyan-500 selection:text-black pb-20 lg:pb-0">
 
   <!-- TOP SCROLL PROGRESS INDICATOR & MIDNIGHT-TO-DAWN ATMOSPHERE -->
   <div id="scrollProgressBar" class="scroll-progress-bar" aria-hidden="true"></div>
   <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[550px] bg-gradient-to-br from-cyan-500/15 via-sky-600/10 to-transparent rounded-full blur-[150px]"></div>
-    <div class="absolute top-[650px] -right-32 w-[650px] h-[650px] bg-indigo-600/10 rounded-full blur-[170px]"></div>
-    <div class="absolute top-[1100px] -left-36 w-[600px] h-[600px] bg-gradient-to-tr from-amber-500/10 via-rose-500/5 to-transparent rounded-full blur-[160px]"></div>
-    <div class="absolute top-[2000px] left-1/3 w-[700px] h-[700px] bg-cyan-600/8 rounded-full blur-[180px]"></div>
+    <div class="fx-sky-backdrop"></div>
     <div id="dawnAtmosphere" class="dawn-scroll-aura"></div>
   </div>
 
@@ -155,14 +152,20 @@
             href="https://apps.microsoft.com/detail/9ND5HLW95F8M" 
             target="_blank" 
             rel="noopener noreferrer"
-            class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-bold ms-store-btn whitespace-nowrap"
+            class="hidden md:inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold ms-store-btn fx-ms-obsidian fx-prism-edge whitespace-nowrap"
             title="Get it from Microsoft Store (Alika AI - Assistant)"
           >
-            <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
+            <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" class="shrink-0">
+              <rect x="2" y="2" width="9" height="9" fill="#F25022" rx="1"/>
+              <rect x="13" y="2" width="9" height="9" fill="#7FBA00" rx="1"/>
+              <rect x="2" y="13" width="9" height="9" fill="#00A4EF" rx="1"/>
+              <rect x="13" y="13" width="9" height="9" fill="#FFB900" rx="1"/>
+            </svg>
             <span>Get it from Microsoft Store</span>
           </a>
 
           <a 
+            id="navWindowsCta"
             href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v1.0.4/Alika.AI.Setup.exe" 
             class="min-h-[44px] sm:min-h-[40px] px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-bold glow-btn transition-all duration-300 flex items-center gap-1.5 whitespace-nowrap"
             title="For Windows — Direct .exe v1.0.4"
@@ -172,6 +175,7 @@
           </a>
 
           <a 
+            id="navAndroidCta"
             href="public/downloads/ALIKA-AI-v1.0.4.apk" 
             download="ALIKA-AI-v1.0.4.apk" 
             class="hidden lg:flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-mono bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/20 transition whitespace-nowrap"
@@ -198,7 +202,7 @@
     </div>
 
     <!-- Mobile Navigation Drawer -->
-    <div id="mobileMenu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl border border-white/10 bg-[#060c1d]/95 backdrop-blur-2xl p-5 shadow-2xl transition-all max-h-[80vh] overflow-y-auto">
+    <div id="mobileMenu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl border border-white/15 bg-[#060c1d]/[0.97] p-5 shadow-2xl transition-all max-h-[80vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2.5 pb-3 mb-3 border-b border-white/10">
         <div class="flex items-center gap-2">
           <img src="assets/ALIKA_BRAND_LOGO_ICON.png" alt="ALIKA AI" width="28" height="28" onerror="this.onerror=null;this.src='favicon.png';" class="w-7 h-7 rounded-full object-cover aspect-square border border-cyan-400/30">
@@ -211,6 +215,8 @@
         <a href="#capabilities" class="mobile-nav-link hover:text-cyan-300 transition py-1">Features Bento Grid</a>
         <a href="#interactive-demo" class="mobile-nav-link hover:text-cyan-300 transition py-1">Persona &amp; Command Deck</a>
         <a href="#releases" class="mobile-nav-link hover:text-cyan-300 transition py-1">Downloads &amp; Checksums</a>
+        <a href="#android-showcase" class="mobile-nav-link hover:text-emerald-300 transition py-1">Android Companion Showcase</a>
+        <a href="#ecosystem-bridge" class="mobile-nav-link hover:text-cyan-300 transition py-1">Windows + Android Bridge</a>
         <a href="#roadmap" class="mobile-nav-link hover:text-cyan-300 transition py-1">Roadmap Constellation</a>
         <a href="#architecture" class="mobile-nav-link hover:text-cyan-300 transition py-1">System Architecture</a>
         <a href="#privacy-trust" class="mobile-nav-link hover:text-cyan-300 transition py-1">Packet Path &amp; Privacy</a>
@@ -223,9 +229,14 @@
           href="https://apps.microsoft.com/detail/9ND5HLW95F8M" 
           target="_blank" 
           rel="noopener noreferrer" 
-          class="w-full min-h-[48px] py-2.5 px-4 rounded-xl ms-store-btn font-bold text-xs flex items-center justify-center gap-2"
+          class="w-full min-h-[48px] py-2.5 px-4 rounded-xl ms-store-btn fx-ms-obsidian fx-prism-edge font-bold text-xs flex items-center justify-center gap-2"
         >
-          <i data-lucide="shopping-bag" class="w-4 h-4 text-sky-400 shrink-0"></i>
+          <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true" class="shrink-0">
+            <rect x="2" y="2" width="9" height="9" fill="#F25022" rx="1"/>
+            <rect x="13" y="2" width="9" height="9" fill="#7FBA00" rx="1"/>
+            <rect x="2" y="13" width="9" height="9" fill="#00A4EF" rx="1"/>
+            <rect x="13" y="13" width="9" height="9" fill="#FFB900" rx="1"/>
+          </svg>
           <span>Get it from Microsoft Store</span>
         </a>
         <a 
@@ -248,12 +259,12 @@
   </header>
 
   <!-- CINEMATIC HERO SECTION ("5-SECOND FUNNEL — OUTCOME FIRST + SINGLE-DECODER CIRCULAR PERSONA") -->
-  <section id="hero" class="relative pt-28 pb-16 md:pt-36 md:pb-24 z-10">
+  <section id="hero" data-fx-chapter="hero" class="relative pt-28 pb-16 md:pt-36 md:pb-24 z-10">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 text-center">
 
       <!-- Static Telemetry Strip & Eyebrow -->
       <div class="flex flex-col items-center gap-2.5 mb-6">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/80 border border-white/10 text-xs font-mono backdrop-blur-md">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-900/95 border border-white/10 text-xs font-mono">
           <span class="flex h-2 w-2 relative">
             <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
             <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-400"></span>
@@ -333,15 +344,20 @@
 
       <!-- OS-Aware Hero CTA Row (Microsoft Store + For Windows + For Android + Share to PC) -->
       <div id="heroCtaZone" class="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center gap-3 mt-6 max-w-md sm:max-w-none mx-auto px-1">
-        <!-- 1. Official Microsoft Store Badge CTA -->
+        <!-- 1. Official Microsoft Store Badge CTA (Obsidian Plate + Prism Edge) -->
         <a 
           href="https://apps.microsoft.com/detail/9ND5HLW95F8M" 
           target="_blank" 
           rel="noopener noreferrer" 
           data-cta-platform="store"
-          class="w-full sm:w-auto min-h-[52px] px-5 py-3 rounded-2xl ms-store-btn flex items-center justify-center gap-3 transition-all"
+          class="w-full sm:w-auto min-h-[52px] px-5 py-3 rounded-2xl ms-store-btn fx-ms-obsidian fx-prism-edge flex items-center justify-center gap-3 transition-all"
         >
-          <i data-lucide="shopping-bag" class="w-5 h-5 text-sky-400 shrink-0"></i>
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" class="shrink-0">
+            <rect x="2" y="2" width="9" height="9" fill="#F25022" rx="1.2"/>
+            <rect x="13" y="2" width="9" height="9" fill="#7FBA00" rx="1.2"/>
+            <rect x="2" y="13" width="9" height="9" fill="#00A4EF" rx="1.2"/>
+            <rect x="13" y="13" width="9" height="9" fill="#FFB900" rx="1.2"/>
+          </svg>
           <span class="flex flex-col text-left leading-tight">
             <span class="text-[10px] font-mono uppercase tracking-wider text-sky-300">Official Listing</span>
             <span class="text-sm font-black text-white">Get it from Microsoft Store</span>
@@ -438,7 +454,7 @@
                 data-full-src="assets/ALIKA_DASHBOARD_HERO.png"
               >
             </div>
-            <div class="absolute bottom-3 left-3 right-3 px-3 py-1.5 rounded-xl bg-slate-950/80 backdrop-blur-md border border-white/10 flex items-center justify-between text-[11px] font-mono text-slate-300 pointer-events-none">
+            <div class="absolute bottom-3 left-3 right-3 px-3 py-1.5 rounded-xl bg-slate-950/90 border border-white/15 flex items-center justify-between text-[11px] font-mono text-slate-300 pointer-events-none">
               <span class="text-cyan-300 flex items-center gap-1.5">
                 <i data-lucide="eye" class="w-3.5 h-3.5"></i>
                 <span>Click image to inspect in full-resolution lightbox</span>
@@ -490,7 +506,7 @@
   </section>
 
   <!-- SECTION: INTERACTIVE PRODUCT EXPERIENCES (NEURAL PERSONA & INTERRUPT-ME LAB) -->
-  <section id="interactive-demo" class="py-20 border-t border-slate-800/40 relative z-10 bg-slate-950/30">
+  <section id="interactive-demo" data-fx-chapter="labs" class="py-20 border-t border-slate-800/40 relative z-10 bg-slate-950/30">
     <div class="max-w-7xl mx-auto px-6">
       
       <!-- Section Header -->
@@ -580,12 +596,12 @@
               </div>
             </div>
 
-            <!-- Opt-In Browser Mic Visualizer (Strictly OFF by default) -->
+            <!-- Simulated Mic Waveform Preview (No browser mic hardware accessed; CSP microphone=() preserved) -->
             <div class="p-3 rounded-2xl bg-slate-950/75 border border-white/10 flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-2.5">
-                <button type="button" id="micSimToggleBtn" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-[11px] font-mono font-bold cursor-pointer flex items-center gap-1.5">
-                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>
-                  <span id="micSimBtnLabel">Use my mic — stays in your browser</span>
+                <button type="button" id="micSimToggleBtn" class="px-3 py-1.5 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-500/30 text-[11px] font-mono font-bold cursor-pointer flex items-center gap-1.5" aria-pressed="false">
+                  <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+                  <span id="micSimBtnLabel">Simulate Mic Wave (Preview)</span>
                 </button>
                 <div id="micMeterBars" class="mic-level-bars" aria-hidden="true">
                   <span class="mic-level-bar"></span>
@@ -595,7 +611,7 @@
                   <span class="mic-level-bar"></span>
                 </div>
               </div>
-              <span id="micSimStatus" class="text-[10px] font-mono text-slate-400">Simulation &middot; not connected to the app</span>
+              <span id="micSimStatus" class="text-[10px] font-mono text-slate-400">Simulation &middot; Browser mic disabled by CSP</span>
             </div>
           </div>
         </div>
@@ -753,12 +769,12 @@
   </section>
 
   <!-- RELEASE INTELLIGENCE & MULTI-PLATFORM MATRIX -->
-  <section id="releases" class="py-20 border-t border-white/5 relative z-10 scroll-mt-20">
+  <section id="releases" data-fx-chapter="releases" class="py-20 border-t border-white/5 relative z-10 scroll-mt-20">
     <div id="platforms" class="scroll-mt-20"></div>
-    <div class="max-w-6xl mx-auto px-6">
+    <div class="max-w-6xl mx-auto px-6 fx-aperture">
       
       <div class="text-center max-w-3xl mx-auto mb-14">
-        <span class="px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+        <span class="inline-block px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
           RELEASE INTELLIGENCE
         </span>
         <h2 class="text-3xl sm:text-5xl font-black text-white mt-4 tracking-tight">
@@ -770,7 +786,7 @@
       </div>
 
       <!-- Verified Production Release Highlight Card (Windows v1.0.4) -->
-      <div class="glass-card p-8 sm:p-10 rounded-3xl border border-cyan-500/40 glow-cyan relative mb-12 overflow-hidden">
+      <div class="glass-card fx-platform-stage p-8 sm:p-10 rounded-3xl border border-cyan-500/40 glow-cyan relative mb-12 overflow-hidden">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <div class="lg:col-span-7 space-y-4">
             <div class="flex flex-wrap items-center gap-3">
@@ -822,9 +838,14 @@
               href="https://apps.microsoft.com/detail/9ND5HLW95F8M" 
               target="_blank" 
               rel="noopener noreferrer" 
-              class="w-full py-3.5 px-5 rounded-xl ms-store-btn font-bold flex items-center justify-center gap-3"
+              class="w-full py-3.5 px-5 rounded-xl ms-store-btn fx-ms-obsidian fx-prism-edge font-bold flex items-center justify-center gap-3"
             >
-              <i data-lucide="shopping-bag" class="w-5 h-5 text-sky-400 shrink-0"></i>
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" class="shrink-0">
+                <rect x="2" y="2" width="9" height="9" fill="#F25022" rx="1.2"/>
+                <rect x="13" y="2" width="9" height="9" fill="#7FBA00" rx="1.2"/>
+                <rect x="2" y="13" width="9" height="9" fill="#00A4EF" rx="1.2"/>
+                <rect x="13" y="13" width="9" height="9" fill="#FFB900" rx="1.2"/>
+              </svg>
               <span class="flex flex-col text-left leading-tight">
                 <span class="text-[10px] font-mono uppercase tracking-wider text-sky-300">Official Microsoft Store</span>
                 <span class="text-sm font-black text-white">Get it from Microsoft Store</span>
@@ -912,9 +933,14 @@
               href="https://apps.microsoft.com/detail/9ND5HLW95F8M" 
               target="_blank" 
               rel="noopener noreferrer" 
-              class="w-full py-2.5 px-4 rounded-xl ms-store-btn font-bold flex items-center justify-center gap-2 text-xs"
+              class="w-full py-2.5 px-4 rounded-xl ms-store-btn fx-ms-obsidian fx-prism-edge font-bold flex items-center justify-center gap-2 text-xs"
             >
-              <i data-lucide="shopping-bag" class="w-4 h-4 text-sky-400 shrink-0"></i>
+              <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" class="shrink-0">
+                <rect x="2" y="2" width="9" height="9" fill="#F25022" rx="1"/>
+                <rect x="13" y="2" width="9" height="9" fill="#7FBA00" rx="1"/>
+                <rect x="2" y="13" width="9" height="9" fill="#00A4EF" rx="1"/>
+                <rect x="13" y="13" width="9" height="9" fill="#FFB900" rx="1"/>
+              </svg>
               <span>Get it from Microsoft Store</span>
             </a>
             <a 
@@ -941,7 +967,7 @@
             </div>
             <h3 class="text-xl font-bold text-white mb-1">ALIKA AI for Android</h3>
             <p class="text-slate-300 text-xs leading-relaxed mb-4">
-              Official signed Android companion with optional Floating Bubble overlay, instant voice streaming, on-demand camera perception, and private local storage.
+              Official signed Android companion (Android 7.0+ / API 24–36) with optional Floating Bubble overlay, instant voice streaming, on-demand camera perception, and private local storage.
             </p>
             <div class="mb-4 flex items-center justify-between px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-[11px] font-mono text-amber-300">
               <span>PhonePe / Indus Appstore:</span>
@@ -953,8 +979,8 @@
                 <span class="text-slate-200 truncate">ALIKA-AI-v1.0.4.apk (~6.34 MB)</span>
               </div>
               <div class="flex justify-between items-center">
-                <span>App ID:</span>
-                <span class="text-slate-200">com.alika.android</span>
+                <span>App ID &amp; SDK:</span>
+                <span class="text-slate-200">com.alika.android &bull; minSdk 24</span>
               </div>
               <div class="flex items-center justify-between gap-2 pt-1">
                 <span>SHA-256:</span>
@@ -981,6 +1007,10 @@
               <span class="text-xs font-black">For Android</span>
               <span class="text-[10px] font-mono opacity-80">v1.0.4 &bull; 6.34 MB</span>
             </span>
+          </a>
+          <a href="#android-showcase" class="mt-2.5 inline-flex items-center justify-center gap-1.5 w-full py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono text-emerald-300 transition">
+            <span>Preview Genuine Android Screens</span>
+            <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
 
@@ -1009,6 +1039,249 @@
 
       </div>
 
+    </div>
+  </section>
+
+  <!-- FEATURE 1: GENUINE ANDROID SHOWCASE (COM.ALIKA.ANDROID v1.0.4) -->
+  <section id="android-showcase" data-fx-chapter="android" class="py-20 border-t border-white/5 relative z-10 scroll-mt-20 bg-slate-950/35">
+    <div class="max-w-6xl mx-auto px-6 fx-aperture">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="inline-block px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-mono font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/25">
+          GENUINE ANDROID COMPANION &bull; COM.ALIKA.ANDROID v1.0.4
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-black text-white mt-4 tracking-tight">
+          ALIKA AI on Android: <br>
+          <span class="bg-gradient-to-r from-emerald-300 via-teal-200 to-cyan-300 bg-clip-text text-transparent">
+            Pocket Voice, Memory &amp; Study Suite
+          </span>
+        </h2>
+        <p class="text-slate-400 mt-4 text-sm sm:text-base leading-relaxed">
+          Genuine unedited captures from a physical <strong>POCO M6 Pro 5G</strong> (Android 15 &bull; API 35, native <code>1080&times;2460</code>). Explore all six core mobile modules inside the device stage below.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+        <!-- Interactive Smartphone Preview Frame (Single Swapping Image) -->
+        <div class="lg:col-span-5 lg:order-2 flex flex-col items-center">
+          <div class="android-showcase-stage">
+            <div class="android-ambient-glow" aria-hidden="true"></div>
+            <div class="android-phone-bezel">
+              <div class="android-phone-punchhole" aria-hidden="true"></div>
+              <div class="android-phone-screen">
+                <img
+                  id="androidShowcaseImg"
+                  src="assets/android/android-home.webp"
+                  data-full-src="assets/android/android-home.webp"
+                  alt="ALIKA AI Android Home Console showing voice status, quick docks, and wake button"
+                  width="720"
+                  height="1640"
+                  loading="lazy"
+                  decoding="async"
+                  class="android-phone-img zoomable-img cursor-zoom-in"
+                >
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center justify-center gap-3 text-[11px] font-mono text-slate-400">
+            <span class="text-emerald-300">POCO M6 Pro 5G &bull; Android 15</span>
+            <button type="button" id="androidLightboxBtn" class="px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/10 text-cyan-300 border border-cyan-500/30 transition cursor-pointer flex items-center gap-1.5">
+              <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+              <span>Inspect Fullscreen</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Module Selector Tabs & Live Info Card -->
+        <div class="lg:col-span-7 lg:order-1 space-y-6">
+          <div>
+            <span class="block text-xs font-mono text-slate-400 mb-3">// Select Android Module:</span>
+            <div id="androidModuleTabs" role="tablist" aria-label="ALIKA Android App Modules" class="flex flex-wrap gap-2">
+              <button type="button" role="tab" aria-selected="true" aria-controls="androidModulePanel" class="android-tab-btn active" data-android-mod="home">
+                <i data-lucide="home" class="w-3.5 h-3.5"></i>
+                <span>Home</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="androidModulePanel" class="android-tab-btn" data-android-mod="chat">
+                <i data-lucide="message-square" class="w-3.5 h-3.5"></i>
+                <span>Chat</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="androidModulePanel" class="android-tab-btn" data-android-mod="voice">
+                <i data-lucide="mic" class="w-3.5 h-3.5"></i>
+                <span>Voice</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="androidModulePanel" class="android-tab-btn" data-android-mod="memory">
+                <i data-lucide="brain" class="w-3.5 h-3.5"></i>
+                <span>Memory</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="androidModulePanel" class="android-tab-btn" data-android-mod="settings">
+                <i data-lucide="sliders" class="w-3.5 h-3.5"></i>
+                <span>Settings</span>
+              </button>
+              <button type="button" role="tab" aria-selected="false" aria-controls="androidModulePanel" class="android-tab-btn" data-android-mod="tools">
+                <i data-lucide="wrench" class="w-3.5 h-3.5"></i>
+                <span>Tools</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Module Details Card -->
+          <div id="androidModulePanel" role="tabpanel" class="glass-card p-6 sm:p-7 rounded-3xl border border-emerald-500/25 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 id="androidModuleTitle" class="text-xl sm:text-2xl font-extrabold text-white">Home Console &amp; Quick Docks</h3>
+              <span id="androidModuleBadge" class="px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[11px] font-mono font-bold">Home Module</span>
+            </div>
+
+            <p id="androidModuleDesc" class="text-sm text-slate-300 leading-relaxed">
+              The primary Android WebView console puts ALIKA's voice awaken control, quick command bar, telemetry chips, and collapsible SYSTEM and WORKSPACE side docks within thumb reach.
+            </p>
+
+            <ul id="androidModuleBullets" class="space-y-2.5 text-xs font-mono text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">&check;</span><span>Live status chips: Android Native Bridge, 0 left Targets, + HUB, SCREEN/CAM/SHARE, BUBBLE, and 450ms Mic Guard.</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">&check;</span><span>Collapsible left (&lt; SYSTEM) and right (WORKSPACE &gt;) docks keep every module one tap away.</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400 font-bold">&check;</span><span>Proactive 2-Hour Study &amp; Screen Break nudges surface gently above the stage without interrupting your flow.</span></li>
+            </ul>
+
+            <div class="pt-3 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+              <span id="androidModuleTruthNote" class="text-amber-300/90">Genuine POCO M6 Pro 5G capture &bull; Zero personal chats or keys exposed</span>
+              <a href="#gallery" class="text-cyan-300 hover:underline">Open All Captures in Gallery &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Compact Sub-View Pills for Multi-Screen Inspection -->
+          <div class="flex flex-wrap items-center gap-2 text-[11px] font-mono">
+            <span class="text-slate-500">Quick Sub-Views:</span>
+            <button type="button" class="android-subview-btn" data-android-sub="nudge">Docks &amp; Break Nudge</button>
+            <button type="button" class="android-subview-btn" data-android-sub="vault">Knowledge Vault</button>
+            <button type="button" class="android-subview-btn" data-android-sub="byok">General &amp; BYOK</button>
+            <button type="button" class="android-subview-btn" data-android-sub="study">Exam Study Hub</button>
+            <button type="button" class="android-subview-btn" data-android-sub="doctor">System Doctor</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURE 2: WINDOWS DESKTOP + ANDROID UNIFIED ECOSYSTEM BRIDGE -->
+  <section id="ecosystem-bridge" data-fx-chapter="ecosystem" class="py-20 border-t border-white/5 relative z-10 scroll-mt-20">
+    <div class="max-w-7xl mx-auto px-6 fx-aperture">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span class="inline-block px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-mono font-bold bg-cyan-500/10 text-cyan-300 border border-cyan-500/20">
+          UNIFIED ECOSYSTEM ARCHITECTURE
+        </span>
+        <h2 class="text-3xl sm:text-5xl font-black text-white mt-4 tracking-tight">
+          One Companion Architecture. <br>
+          <span class="bg-gradient-to-r from-cyan-300 via-sky-200 to-emerald-300 bg-clip-text text-transparent">
+            Windows Desktop &harr; Android Phone
+          </span>
+        </h2>
+        <p class="text-slate-400 mt-4 text-sm sm:text-base leading-relaxed">
+          Two purpose-built form factors sharing ALIKA's local-first design. Both devices store your Gemini BYOK key and local notes independently on-device and remain <strong class="text-slate-200">Offline / Local</strong> by default, with an optional QR pairing workflow built for Daily Targets and sync events.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+        <!-- Windows Desktop Pillar -->
+        <div class="lg:col-span-5 glass-card fx-platform-stage p-6 sm:p-7 rounded-3xl border border-cyan-500/35 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-2 text-sm font-bold text-cyan-300 font-mono">
+                <i data-lucide="monitor" class="w-4 h-4"></i>
+                <span>Windows 10 / 11 Desktop</span>
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 text-[10px] font-mono">Store &amp; .exe Live</span>
+            </div>
+            <div class="zoomable-img-wrapper cursor-zoom-in rounded-2xl overflow-hidden border border-white/10 mb-4 bg-black/50">
+              <img
+                src="assets/ALIKA_DASHBOARD_HERO.png"
+                alt="ALIKA AI Windows Desktop Console showing full command hub and controls"
+                width="1366"
+                height="768"
+                loading="lazy"
+                decoding="async"
+                class="zoomable-img w-full h-auto object-cover"
+              >
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Command Center on Your PC</h3>
+            <ul class="space-y-2 text-xs font-mono text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-cyan-400">&bull;</span><span><strong>Alt+Q Screen Vision:</strong> RAM-only screen reading for code errors and slides.</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyan-400">&bull;</span><span><strong>Dynamic Notch HUD:</strong> Floating top pill with GSMTC media, vitals, and sticky notes.</span></li>
+              <li class="flex items-start gap-2"><span class="text-cyan-400">&bull;</span><span><strong>Local Loopback Agent:</strong> Private Win32 hardware/app execution on <code>127.0.0.1:8765</code>.</span></li>
+            </ul>
+          </div>
+          <div class="pt-3 border-t border-white/10 text-[11px] font-mono text-slate-400 flex items-center justify-between">
+            <span>Store ID: 9ND5HLW95F8M</span>
+            <span class="text-cyan-300">1366&times;768 Native</span>
+          </div>
+        </div>
+
+        <!-- Center Companion Sync Bridge -->
+        <div class="lg:col-span-2 flex flex-col items-center justify-center py-2">
+          <div class="w-full glass-card p-4 sm:p-5 rounded-3xl border border-amber-500/30 bg-slate-950/85 text-center space-y-3">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px] font-mono font-bold">
+              OPT-IN QR UI
+            </span>
+            <div class="ecosystem-bridge-track my-1" aria-hidden="true">
+              <span class="ecosystem-flow-line"></span>
+            </div>
+            <div class="android-gallery-thumb mx-auto cursor-zoom-in zoomable-img-wrapper">
+              <img
+                src="assets/android/android-companion-sync.webp"
+                data-full-src="assets/android/android-companion-sync.webp"
+                alt="ALIKA Android Desktop Companion Sync QR Scanner and session token screen"
+                width="720"
+                height="1640"
+                loading="lazy"
+                decoding="async"
+                class="zoomable-img h-full w-auto object-contain rounded-xl"
+              >
+            </div>
+            <div class="space-y-1">
+              <div class="text-xs font-bold text-white">Optional Companion Sync</div>
+              <p class="text-[11px] text-slate-400 leading-snug">
+                App capture shows QR session pairing (<code>alika-cloud-backend</code>, <code>/api/sync</code>). Default mode stays <strong>Offline / Local</strong>; live cross-device pairing is not verified in this static web showcase.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Android Mobile Pillar -->
+        <div class="lg:col-span-5 glass-card fx-platform-stage p-6 sm:p-7 rounded-3xl border border-emerald-500/35 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+              <span class="inline-flex items-center gap-2 text-sm font-bold text-emerald-300 font-mono">
+                <i data-lucide="smartphone" class="w-4 h-4"></i>
+                <span>Android 7.0+ (API 24–36)</span>
+              </span>
+              <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-mono">APK v1.0.4 Live</span>
+            </div>
+            <div class="android-gallery-thumb zoomable-img-wrapper cursor-zoom-in mb-4">
+              <img
+                src="assets/android/android-home.webp"
+                data-full-src="assets/android/android-home.webp"
+                alt="ALIKA AI Android Home Console captured on POCO M6 Pro 5G"
+                width="720"
+                height="1640"
+                loading="lazy"
+                decoding="async"
+                class="zoomable-img h-full w-auto object-contain rounded-xl"
+              >
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Pocket Voice &amp; Study Companion</h3>
+            <ul class="space-y-2 text-xs font-mono text-slate-300">
+              <li class="flex items-start gap-2"><span class="text-emerald-400">&bull;</span><span><strong>Floating Bubble Overlay:</strong> Optional 1-tap voice button over external Android apps.</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400">&bull;</span><span><strong>Android Native Bridge:</strong> System vitals readout, notifications, &amp; local BYOK storage.</span></li>
+              <li class="flex items-start gap-2"><span class="text-emerald-400">&bull;</span><span><strong>Maarg Study Hub:</strong> Offline Syllabus Tracker, Focus Timer &amp; Memory Core in pocket.</span></li>
+            </ul>
+          </div>
+          <div class="pt-3 border-t border-white/10 text-[11px] font-mono text-slate-400 flex items-center justify-between">
+            <span>Package: com.alika.android</span>
+            <span class="text-amber-300">PhonePe / Indus: In Review</span>
+          </div>
+        </div>
+
+      </div>
     </div>
   </section>
 
@@ -1168,8 +1441,8 @@
   </section>
 
   <!-- ABOUT ALIKA AI & DETAILED CAPABILITIES (HINGLISH) -->
-  <section id="about" class="py-24 border-t border-white/5 relative z-10">
-    <div class="max-w-7xl mx-auto px-6">
+  <section id="about" data-fx-chapter="features" class="py-24 border-t border-white/5 relative z-10">
+    <div class="max-w-7xl mx-auto px-6 fx-aperture">
       
       <div class="text-center max-w-3xl mx-auto mb-16">
         <span class="px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
@@ -1699,6 +1972,9 @@
           <button type="button" class="gallery-filter-pill filter-pill" data-filter="memory">
             Memory &amp; Knowledge
           </button>
+          <button type="button" class="gallery-filter-pill filter-pill" data-filter="android">
+            Android App (Mobile)
+          </button>
           <button type="button" class="gallery-filter-pill filter-pill" data-filter="video">
             Video Demo
           </button>
@@ -1811,6 +2087,60 @@
           </div>
           <h4 class="text-sm font-bold text-white mb-1">Real-Time Interaction Preview</h4>
           <p class="text-xs text-slate-400 font-mono">Demonstrates low-latency Gemini Live WebSocket voice stream in action.</p>
+        </div>
+
+        <!-- Item 10: Android Home Docks & Break Reminder -->
+        <div class="gallery-grid-item glass-card p-4 rounded-3xl border border-emerald-500/20" data-category="android">
+          <div class="android-gallery-thumb zoomable-img-wrapper cursor-zoom-in mb-3">
+            <img src="assets/android/android-nudge-docks.webp" alt="ALIKA Android Home with Expanded Navigation Docks and Study Break Reminder" width="720" height="1640" loading="lazy" decoding="async" class="zoomable-img h-full w-auto object-contain rounded-xl">
+          </div>
+          <h4 class="text-sm font-bold text-white mb-1">Android Console &amp; Docks</h4>
+          <p class="text-xs text-slate-400 font-mono">Expanded SYSTEM/WORKSPACE menus and 2-Hour Study Break reminder on POCO M6 Pro 5G.</p>
+        </div>
+
+        <!-- Item 11: Android Chat Command Input -->
+        <div class="gallery-grid-item glass-card p-4 rounded-3xl border border-emerald-500/20" data-category="android">
+          <div class="android-gallery-thumb zoomable-img-wrapper cursor-zoom-in mb-3">
+            <img src="assets/android/android-chat.webp" alt="ALIKA Android Focused Chat and Quick Command Bar" width="720" height="1640" loading="lazy" decoding="async" class="zoomable-img h-full w-auto object-contain rounded-xl">
+          </div>
+          <h4 class="text-sm font-bold text-white mb-1">Android Quick Command Input</h4>
+          <p class="text-xs text-slate-400 font-mono">Focused inline command bar for silent typing alongside voice awaken control.</p>
+        </div>
+
+        <!-- Item 12: Android Memory Core -->
+        <div class="gallery-grid-item glass-card p-4 rounded-3xl border border-emerald-500/20" data-category="android">
+          <div class="android-gallery-thumb zoomable-img-wrapper cursor-zoom-in mb-3">
+            <img src="assets/android/android-memory.webp" alt="ALIKA Android Memory Core Episodic Recollection Manager" width="720" height="1640" loading="lazy" decoding="async" class="zoomable-img h-full w-auto object-contain rounded-xl">
+          </div>
+          <h4 class="text-sm font-bold text-white mb-1">Android Memory Core</h4>
+          <p class="text-xs text-slate-400 font-mono">On-device Chronicle recollection manager with Daily Journal &amp; Sunday Revision tabs.</p>
+        </div>
+
+        <!-- Item 13: Android 15 Native Vitals & Configuration -->
+        <div class="gallery-grid-item glass-card p-4 rounded-3xl border border-emerald-500/20" data-category="android">
+          <div class="android-gallery-thumb zoomable-img-wrapper cursor-zoom-in mb-3">
+            <img src="assets/android/android-settings-vitals.webp" alt="ALIKA Android Native Actions and Device Vitals Settings Screen" width="720" height="1640" loading="lazy" decoding="async" class="zoomable-img h-full w-auto object-contain rounded-xl">
+          </div>
+          <h4 class="text-sm font-bold text-white mb-1">Android Native Bridge Vitals</h4>
+          <p class="text-xs text-slate-400 font-mono">Live hardware status on Android 15 (API 35) with Encrypted Keystore &amp; App Intent controls.</p>
+        </div>
+
+        <!-- Item 14: Android Exam & Study Hub -->
+        <div class="gallery-grid-item glass-card p-4 rounded-3xl border border-emerald-500/20" data-category="android">
+          <div class="android-gallery-thumb zoomable-img-wrapper cursor-zoom-in mb-3">
+            <img src="assets/android/android-study-hub.webp" alt="ALIKA Android Maarg Exam and Study Hub Syllabus Tracker" width="720" height="1640" loading="lazy" decoding="async" class="zoomable-img h-full w-auto object-contain rounded-xl">
+          </div>
+          <h4 class="text-sm font-bold text-white mb-1">Android Exam &amp; Study Hub</h4>
+          <p class="text-xs text-slate-400 font-mono">Maarg 3-Level SSC CGL Syllabus Tracker, Focus Timer &amp; AI Weekly Analyst on mobile.</p>
+        </div>
+
+        <!-- Item 15: Android User Manual -->
+        <div class="gallery-grid-item glass-card p-4 rounded-3xl border border-emerald-500/20" data-category="android">
+          <div class="android-gallery-thumb zoomable-img-wrapper cursor-zoom-in mb-3">
+            <img src="assets/android/android-manual.webp" alt="ALIKA Android Built-in 12-Chapter User Manual Screen" width="720" height="1640" loading="lazy" decoding="async" class="zoomable-img h-full w-auto object-contain rounded-xl">
+          </div>
+          <h4 class="text-sm font-bold text-white mb-1">Built-in 12-Chapter Manual</h4>
+          <p class="text-xs text-slate-400 font-mono">Searchable mobile User Manual covering Architecture, Chronicle, Automation &amp; Hotkeys.</p>
         </div>
 
       </div>
@@ -1961,8 +2291,8 @@
   </section>
 
   <!-- SECTION: PACKET PATH — DATA, PRIVACY & TRUST -->
-  <section id="privacy-trust" class="py-24 border-t border-slate-800/40 relative z-10">
-    <div class="max-w-7xl mx-auto px-6">
+  <section id="privacy-trust" data-fx-chapter="privacy" class="py-24 border-t border-slate-800/40 relative z-10">
+    <div class="max-w-7xl mx-auto px-6 fx-aperture">
       
       <div class="text-center max-w-3xl mx-auto mb-14">
         <span class="px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
@@ -1989,6 +2319,21 @@
           <button type="button" class="packet-path-tab-btn filter-pill" data-packet-view="never">
             🛡️ What Never Happens
           </button>
+        </div>
+      </div>
+
+      <!-- Animated Privacy Packet Path Visualizer -->
+      <div class="max-w-5xl mx-auto mb-6">
+        <div id="fxPacketFlow" class="fx-packet-flow space-y-2.5" data-mode="local" aria-live="polite">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono">
+            <span class="text-emerald-300 font-bold uppercase tracking-wider">Verified Packet Route Monitor</span>
+            <span id="fxPacketRouteText" class="text-slate-300">LOCAL LOOP ONLY &middot; secrets.json + SQLite stay on device &middot; Zero developer server hop</span>
+          </div>
+          <div class="flex items-center gap-2 sm:gap-4 text-[10px] sm:text-xs font-mono">
+            <div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-emerald-500/35 text-emerald-300 shrink-0">Device (Windows / Android)</div>
+            <div class="fx-packet-track" aria-hidden="true"><span class="fx-packet-pulse"></span></div>
+            <div class="px-3 py-1.5 rounded-xl bg-slate-900 border border-cyan-500/35 text-cyan-200 shrink-0">Direct Gemini TLS / Opt-In Worker</div>
+          </div>
         </div>
       </div>
 
@@ -2469,69 +2814,107 @@
     </div>
   </section>
 
-  <!-- DOWNLOAD BANNER SECTION -->
-  <section id="download" class="py-24 border-t border-white/5 relative z-10">
-    <div class="max-w-5xl mx-auto px-6 text-center">
-      
-      <div class="glass-card p-8 sm:p-14 rounded-3xl border border-cyan-500/30 glow-cyan relative overflow-hidden">
-        
-        <div class="w-16 h-16 rounded-2xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mx-auto mb-6">
-          <i data-lucide="cloud-download" class="w-8 h-8"></i>
-        </div>
+  <!-- INSTALL CONSOLE SECTION (PRE-FOOTER RELEASE TERMINAL) -->
+  <section id="download" data-fx-chapter="install" class="py-24 border-t border-white/5 relative z-10 scroll-mt-20">
+    <div class="max-w-5xl mx-auto px-6 fx-aperture">
 
-        <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
-          Ready to Experience ALIKA AI?
-        </h2>
-        <p class="text-slate-400 mt-4 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-          Install via the official <strong>Microsoft Store</strong>, download the direct <strong>Windows v1.0.4</strong> installer, or grab the signed <strong>Android APK v1.0.4</strong>.
-        </p>
-
-        <div class="mt-8 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4">
-          <a 
-            href="https://apps.microsoft.com/detail/9ND5HLW95F8M" 
-            target="_blank" 
-            rel="noopener noreferrer" 
-            class="w-full sm:w-auto px-7 py-4 rounded-2xl ms-store-btn flex items-center justify-center gap-3 transition-all"
-          >
-            <i data-lucide="shopping-bag" class="w-6 h-6 text-sky-400 shrink-0"></i>
-            <span class="flex flex-col text-left leading-tight">
-              <span class="text-[10px] font-mono uppercase tracking-wider text-sky-300">Published / Live</span>
-              <span class="text-base font-black text-white">Get it from Microsoft Store</span>
-            </span>
-          </a>
-
-          <a 
-            href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v1.0.4/Alika.AI.Setup.exe" 
-            class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black glow-btn flex items-center justify-center gap-3 transition-all transform hover:scale-105"
-          >
-            <i data-lucide="download" class="w-6 h-6 shrink-0"></i>
-            <span class="flex flex-col text-left leading-tight">
-              <span class="text-base font-black">For Windows</span>
-              <span class="text-xs font-mono opacity-80">Direct .exe &bull; v1.0.4 (~329 MB)</span>
-            </span>
-          </a>
-
-          <a 
-            href="public/downloads/ALIKA-AI-v1.0.4.apk" 
-            download="ALIKA-AI-v1.0.4.apk" 
-            class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-semibold flex items-center justify-center gap-3 transition-all transform hover:scale-105"
-          >
-            <i data-lucide="smartphone" class="w-6 h-6 text-emerald-400 shrink-0"></i>
-            <span class="flex flex-col text-left leading-tight">
-              <span class="text-base font-bold text-white">For Android</span>
-              <span class="text-xs font-mono text-emerald-300/90">v1.0.4 &bull; ~6.34 MB</span>
-            </span>
-          </a>
-        </div>
-
-        <div class="mt-6 max-w-2xl mx-auto p-3.5 rounded-2xl bg-slate-950/80 border border-white/10 text-[10px] font-mono text-slate-400 space-y-2 text-left">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span><strong>Windows .exe SHA-256:</strong> <span class="text-cyan-300 break-all">72dafc0b90ff177e65c1bdf915537d44468de2744b9c2560e634549dc4ea2df7</span></span>
-            <button type="button" data-copy-sha="72dafc0b90ff177e65c1bdf915537d44468de2744b9c2560e634549dc4ea2df7" class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 cursor-pointer shrink-0"><span data-copy-label>Copy</span></button>
+      <div class="fx-install-console p-6 sm:p-10 md:p-12 relative overflow-hidden">
+        <!-- Console Terminal Header Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-6 mb-8 border-b border-white/10">
+          <div class="flex items-center gap-2.5 text-xs font-mono">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+            <span class="text-amber-300 font-bold tracking-wider uppercase">ALIKA RELEASE CONSOLE &bull; v1.0.4</span>
           </div>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-1.5 border-t border-white/5">
-            <span><strong>Android APK SHA-256:</strong> <span class="text-emerald-300 break-all">b00f934c9ed45baf813356210a5a49131336642877b3f28ea20c2f993b911db9</span></span>
-            <button type="button" data-copy-sha="b00f934c9ed45baf813356210a5a49131336642877b3f28ea20c2f993b911db9" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 cursor-pointer shrink-0"><span data-copy-label>Copy</span></button>
+          <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Install channel selector">
+            <button type="button" role="tab" aria-selected="true" class="fx-console-tab active" data-console-channel="all">All Channels</button>
+            <button type="button" role="tab" aria-selected="false" class="fx-console-tab" data-console-channel="windows">Windows (Store &amp; .exe)</button>
+            <button type="button" role="tab" aria-selected="false" class="fx-console-tab" data-console-channel="android">Android (.apk v1.0.4)</button>
+          </div>
+        </div>
+
+        <div class="text-center max-w-2xl mx-auto mb-8">
+          <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+            Install Console
+          </h2>
+          <p class="text-slate-300 mt-3 text-sm sm:text-base leading-relaxed">
+            Midnight Intelligence. Human Warmth. Choose official <strong>Microsoft Store</strong>, standalone <strong>Windows v1.0.4</strong>, or verified <strong>Android APK v1.0.4</strong> (<code>Android 7.0+ / minSdk 24</code>).
+          </p>
+        </div>
+
+        <!-- Dual Platform Release Cards Inside Install Console -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-left">
+          <!-- Windows Pane -->
+          <div class="fx-console-pane p-5 rounded-2xl bg-slate-950/80 border border-cyan-500/25 flex flex-col justify-between space-y-4" data-console-channel="windows">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 text-xs font-mono">
+                <span class="text-cyan-300 font-bold">WINDOWS 10 / 11 (64-BIT)</span>
+                <span class="px-2 py-0.5 rounded-full bg-sky-500/15 text-sky-300 border border-sky-500/30 text-[10px]">Store &amp; .exe Live</span>
+              </div>
+              <a
+                href="https://apps.microsoft.com/detail/9ND5HLW95F8M"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="w-full py-3.5 px-4 rounded-xl ms-store-btn fx-ms-obsidian fx-prism-edge flex items-center justify-center gap-3"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" class="shrink-0">
+                  <rect x="2" y="2" width="9" height="9" fill="#F25022" rx="1.2"/>
+                  <rect x="13" y="2" width="9" height="9" fill="#7FBA00" rx="1.2"/>
+                  <rect x="2" y="13" width="9" height="9" fill="#00A4EF" rx="1.2"/>
+                  <rect x="13" y="13" width="9" height="9" fill="#FFB900" rx="1.2"/>
+                </svg>
+                <span class="flex flex-col text-left leading-tight">
+                  <span class="text-[10px] font-mono uppercase tracking-wider text-sky-300">Published / Live</span>
+                  <span class="text-sm font-black text-white">Get it from Microsoft Store</span>
+                </span>
+              </a>
+              <a
+                href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v1.0.4/Alika.AI.Setup.exe"
+                class="w-full py-3.5 px-4 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-black glow-btn flex items-center justify-center gap-2.5"
+              >
+                <i data-lucide="download" class="w-4 h-4 shrink-0"></i>
+                <span class="text-sm font-black">For Windows &bull; Direct .exe (~329 MB)</span>
+              </a>
+            </div>
+            <div class="p-3 rounded-xl bg-black/60 border border-white/10 text-[10px] font-mono text-slate-400 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span><strong>Windows SHA-256:</strong></span>
+                <button type="button" data-copy-sha="72dafc0b90ff177e65c1bdf915537d44468de2744b9c2560e634549dc4ea2df7" class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300 border border-cyan-500/30 cursor-pointer shrink-0"><span data-copy-label>Copy</span></button>
+              </div>
+              <div class="text-cyan-300 break-all select-all">72dafc0b90ff177e65c1bdf915537d44468de2744b9c2560e634549dc4ea2df7</div>
+              <div class="text-slate-300 pt-1 border-t border-white/5"><code>Get-FileHash .\Alika.AI.Setup.exe -Algorithm SHA256</code></div>
+            </div>
+          </div>
+
+          <!-- Android Pane -->
+          <div class="fx-console-pane p-5 rounded-2xl bg-slate-950/80 border border-emerald-500/25 flex flex-col justify-between space-y-4" data-console-channel="android">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between gap-2 text-xs font-mono">
+                <span class="text-emerald-300 font-bold">ANDROID 7.0+ (API 24–36)</span>
+                <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 text-[10px]">Store: In Review</span>
+              </div>
+              <a
+                href="public/downloads/ALIKA-AI-v1.0.4.apk"
+                download="ALIKA-AI-v1.0.4.apk"
+                class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 hover:from-emerald-400 hover:to-teal-300 text-slate-950 font-black flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-500/20"
+              >
+                <i data-lucide="smartphone" class="w-4 h-4 shrink-0"></i>
+                <span class="text-sm font-black">For Android &bull; APK v1.0.4 (~6.34 MB)</span>
+              </a>
+              <a
+                href="#android-showcase"
+                class="w-full py-3 px-4 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-emerald-300 text-xs font-mono font-bold flex items-center justify-center gap-2 transition"
+              >
+                <span>Inspect Genuine Android Screens &rarr;</span>
+              </a>
+            </div>
+            <div class="p-3 rounded-xl bg-black/60 border border-white/10 text-[10px] font-mono text-slate-400 space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span><strong>Android APK SHA-256:</strong></span>
+                <button type="button" data-copy-sha="b00f934c9ed45baf813356210a5a49131336642877b3f28ea20c2f993b911db9" class="px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 cursor-pointer shrink-0"><span data-copy-label>Copy</span></button>
+              </div>
+              <div class="text-emerald-300 break-all select-all">b00f934c9ed45baf813356210a5a49131336642877b3f28ea20c2f993b911db9</div>
+              <div class="text-slate-300 pt-1 border-t border-white/5"><code>sha256sum ALIKA-AI-v1.0.4.apk</code></div>
+            </div>
           </div>
         </div>
 
@@ -2540,7 +2923,6 @@
           <span><strong>PhonePe / Indus Appstore:</strong> In Review</span>
           <button type="button" data-open-release-notes class="text-amber-300 hover:underline cursor-pointer">View v1.0.4 Release Notes</button>
         </div>
-
       </div>
 
     </div>
@@ -2550,7 +2932,7 @@
   <section id="copyright" class="py-16 border-t border-white/10 bg-slate-950/60 relative z-10">
     <div class="max-w-5xl mx-auto px-6">
       
-      <div class="p-6 sm:p-8 rounded-3xl border border-white/15 bg-slate-950/85 backdrop-blur-md">
+      <div class="p-6 sm:p-8 rounded-3xl border border-white/15 bg-slate-950/90">
         <div class="flex items-start gap-4">
           <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 flex items-center justify-center shrink-0">
             <i data-lucide="shield-check" class="w-6 h-6"></i>
@@ -2669,8 +3051,8 @@
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-white/5 pt-16 pb-12 bg-slate-950 relative z-10 text-xs text-slate-400 font-mono">
+  <!-- DAWN GATE FOOTER -->
+  <footer class="fx-dawn-gate pt-16 pb-12 relative z-10 text-xs text-slate-400 font-mono">
     <div class="max-w-7xl mx-auto px-6">
       
       <!-- Multi-Column Footer Grid -->
@@ -2682,17 +3064,22 @@
             <img src="assets/ALIKA_BRAND_LOGO_ICON.png" alt="ALIKA AI" width="32" height="32" onerror="this.onerror=null;this.src='favicon.png';" class="w-8 h-8 rounded-full object-cover aspect-square border border-cyan-400/40 shadow-md shadow-cyan-500/20">
             <div>
               <span class="font-bold text-white tracking-wider text-sm">ALIKA AI</span>
-              <p class="text-[11px] text-slate-400">Autonomous Voice &amp; Vision Companion</p>
+              <p class="text-[11px] text-amber-300/90">Dawn Gate &middot; Autonomous Companion</p>
             </div>
           </div>
           <p class="text-xs text-slate-400 leading-relaxed font-sans max-w-sm">
-            Midnight Intelligence. Human Warmth. Real-time sub-second multimodal intelligence built for Windows 10 &amp; 11 with Google Gemini Live.
+            Midnight Intelligence. Human Warmth. Local-first Voice &amp; Vision AI built for Windows 10 &amp; 11 and Android 7.0+ (API 24&ndash;36).
           </p>
           <div class="text-[11px] text-slate-400 space-y-2">
             <div>Publisher: <strong class="text-slate-300">Developed by karan (Karan Gautam)</strong> &bull; <a href="mailto:karansankhwar09@gmail.com" class="text-cyan-400 hover:underline">karansankhwar09@gmail.com</a></div>
             <div class="flex flex-wrap items-center gap-2 pt-1">
-              <a href="https://apps.microsoft.com/detail/9ND5HLW95F8M" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg ms-store-btn text-[11px] font-bold text-white">
-                <i data-lucide="shopping-bag" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
+              <a href="https://apps.microsoft.com/detail/9ND5HLW95F8M" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg ms-store-btn fx-ms-obsidian fx-prism-edge text-[11px] font-bold text-white">
+                <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" class="shrink-0">
+                  <rect x="2" y="2" width="9" height="9" fill="#F25022" rx="1"/>
+                  <rect x="13" y="2" width="9" height="9" fill="#7FBA00" rx="1"/>
+                  <rect x="2" y="13" width="9" height="9" fill="#00A4EF" rx="1"/>
+                  <rect x="13" y="13" width="9" height="9" fill="#FFB900" rx="1"/>
+                </svg>
                 <span>Get it from Microsoft Store</span>
               </a>
               <span class="text-[10px] text-amber-300/90">Direct APK v1.0.4 &middot; PhonePe / Indus Appstore: In Review</span>
@@ -2772,20 +3159,35 @@
     </div>
   </footer>
 
-  <!-- STICKY MOBILE BOTTOM DOWNLOAD BAR (Appears after scrolling past Hero) -->
-  <div id="mobileStickyBar" class="mobile-sticky-bar px-3 py-2.5 flex items-center justify-between gap-2" aria-label="Quick Mobile Download Bar">
-    <a href="public/downloads/ALIKA-AI-v1.0.4.apk" download="ALIKA-AI-v1.0.4.apk" class="flex-1 py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5">
+  <!-- MOBILE GLASS DOCK (< 1024px) -->
+  <div id="mobileStickyBar" class="mobile-sticky-bar fx-mobile-dock px-2.5 py-2 flex items-center justify-between gap-1.5" aria-label="Mobile Quick Dock">
+    <a href="public/downloads/ALIKA-AI-v1.0.4.apk" download="ALIKA-AI-v1.0.4.apk" class="flex-1 min-h-[40px] py-2 px-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-400 text-slate-950 font-black text-[11px] whitespace-nowrap flex items-center justify-center gap-1.5">
       <i data-lucide="smartphone" class="w-3.5 h-3.5 shrink-0"></i>
-      <span>For Android &bull; v1.0.4</span>
+      <span>For Android</span>
     </a>
-    <a href="https://apps.microsoft.com/detail/9ND5HLW95F8M" target="_blank" rel="noopener noreferrer" class="py-2 px-2.5 rounded-xl ms-store-btn text-[11px] font-bold flex items-center gap-1 shrink-0">
-      <i data-lucide="monitor" class="w-3.5 h-3.5 text-sky-400"></i>
+    <a href="#android-showcase" class="min-h-[40px] py-2 px-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-[11px] font-mono text-emerald-300 whitespace-nowrap flex items-center justify-center shrink-0">
+      <span>Preview</span>
+    </a>
+    <a href="https://apps.microsoft.com/detail/9ND5HLW95F8M" target="_blank" rel="noopener noreferrer" class="min-h-[40px] py-2 px-2 rounded-xl ms-store-btn fx-ms-obsidian text-[11px] font-bold whitespace-nowrap flex items-center gap-1 shrink-0">
+      <i data-lucide="monitor" class="w-3.5 h-3.5 text-sky-400 shrink-0"></i>
       <span>For Windows</span>
     </a>
-    <button id="stickyBarDismissBtn" type="button" aria-label="Dismiss bottom bar" class="p-1.5 rounded-lg text-slate-400 hover:text-white">
+    <button id="stickyBarDismissBtn" type="button" aria-label="Dismiss bottom bar" class="min-h-[40px] min-w-[32px] p-1 rounded-lg text-slate-400 hover:text-white flex items-center justify-center shrink-0">
       <i data-lucide="x" class="w-4 h-4"></i>
     </button>
   </div>
+
+  <!-- DESKTOP CHAPTER RAIL (>= 1440px) -->
+  <nav id="fxChapterRail" class="fx-chapter-rail" aria-label="Page chapters">
+    <a href="#hero" class="fx-rail-link is-active" data-fx-target="hero"><span class="fx-rail-label">Hero</span><span class="fx-rail-dot"></span></a>
+    <a href="#interactive-demo" class="fx-rail-link" data-fx-target="labs"><span class="fx-rail-label">Labs</span><span class="fx-rail-dot"></span></a>
+    <a href="#releases" class="fx-rail-link" data-fx-target="releases"><span class="fx-rail-label">Releases</span><span class="fx-rail-dot"></span></a>
+    <a href="#android-showcase" class="fx-rail-link" data-fx-target="android"><span class="fx-rail-label">Android</span><span class="fx-rail-dot"></span></a>
+    <a href="#ecosystem-bridge" class="fx-rail-link" data-fx-target="ecosystem"><span class="fx-rail-label">Ecosystem</span><span class="fx-rail-dot"></span></a>
+    <a href="#about" class="fx-rail-link" data-fx-target="features"><span class="fx-rail-label">Features</span><span class="fx-rail-dot"></span></a>
+    <a href="#privacy-trust" class="fx-rail-link" data-fx-target="privacy"><span class="fx-rail-label">Privacy</span><span class="fx-rail-dot"></span></a>
+    <a href="#download" class="fx-rail-link" data-fx-target="install"><span class="fx-rail-label">Install</span><span class="fx-rail-dot"></span></a>
+  </nav>
 
   <!-- v1.0.4 RELEASE NOTES MODAL -->
   <div id="releaseNotesModal" class="hidden glass-modal-backdrop" role="dialog" aria-modal="true" aria-label="v1.0.4 Release Notes">
@@ -2850,8 +3252,17 @@
         <button type="button" class="palette-item" data-palette-action="jump" data-palette-target="#releases">
           <span>Jump to Releases &amp; Checksums</span><span class="text-[10px] font-mono text-slate-400">Section</span>
         </button>
+        <button type="button" class="palette-item" data-palette-action="jump" data-palette-target="#android-showcase">
+          <span>Jump to Android App Showcase (1080&times;2460)</span><span class="text-[10px] font-mono text-emerald-300">Mobile</span>
+        </button>
+        <button type="button" class="palette-item" data-palette-action="jump" data-palette-target="#ecosystem-bridge">
+          <span>Jump to Windows + Android Ecosystem</span><span class="text-[10px] font-mono text-cyan-300">Bridge</span>
+        </button>
         <button type="button" class="palette-item" data-palette-action="jump" data-palette-target="#privacy-trust">
           <span>Jump to Packet Path &amp; Privacy</span><span class="text-[10px] font-mono text-slate-400">Section</span>
+        </button>
+        <button type="button" class="palette-item" data-palette-action="jump" data-palette-target="#download">
+          <span>Jump to Install Console &amp; Checksums</span><span class="text-[10px] font-mono text-amber-300">Install</span>
         </button>
         <button type="button" class="palette-item" data-palette-action="jump" data-palette-target="#setup-troubleshooting">
           <span>Jump to Buyer &amp; Setup FAQ</span><span class="text-[10px] font-mono text-slate-400">Section</span>
@@ -2879,7 +3290,7 @@
   </div>
 
   <!-- Modular Scripts -->
-  <script src="js/main.js?v=20261208b" defer></script>
-  <script src="js/feedback.js?v=20261208b" defer></script>
+  <script src="js/main.js?v=20261208d" defer></script>
+  <script src="js/feedback.js?v=20261208d" defer></script>
 </body>
 </html>
