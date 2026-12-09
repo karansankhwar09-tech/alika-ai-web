@@ -1,5 +1,9 @@
 # robots.txt for https://alika-ai.vercel.app/
 User-agent: *
 Allow: /
+Allow: /about.html
+Allow: /privacy.html
+Allow: /terms.html
+Allow: /llms.txt
 
 Sitemap: https://alika-ai.vercel.app/sitemap.xml

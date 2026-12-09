@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>ALIKA AI — Autonomous Voice &amp; Vision Companion for Windows &amp; Android</title>
 
-  <meta name="description" content="ALIKA AI for Windows &amp; Android: Real-time Multimodal Voice &amp; Vision Companion powered by Gemini Live WebSockets. Official Microsoft Store (Alika AI - Assistant), Direct Windows v1.0.4 Installer, and Android APK v1.0.4. Developed by Karan Gautam.">
+  <meta name="description" content="ALIKA AI for Windows &amp; Android: Real-time Multimodal Voice &amp; Vision Companion powered by Gemini Live WebSockets. Created by Karan Gautam, Founder of ALIKA AI. Official Microsoft Store (Alika AI - Assistant), Direct Windows v1.0.4 Installer, and Android APK v1.0.4.">
+  <meta name="author" content="Karan Gautam">
+  <link rel="author" href="https://www.linkedin.com/in/karan-gautam-alika">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -16,7 +18,7 @@
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://alika-ai.vercel.app/">
   <meta property="og:title" content="ALIKA AI — Voice &amp; Vision Companion for Windows &amp; Android">
-  <meta property="og:description" content="Official Microsoft Store app (Alika AI - Assistant), standalone Windows v1.0.4 installer, and Android v1.0.4 companion with Floating Bubble. Private local BYOK architecture.">
+  <meta property="og:description" content="Created by Karan Gautam. Official Microsoft Store app (Alika AI - Assistant), standalone Windows v1.0.4 installer, and Android v1.0.4 companion with Floating Bubble. Private local BYOK architecture.">
   <meta property="og:image" content="https://alika-ai.vercel.app/docs/assets/alika-github-social-preview.png">
   <meta property="og:site_name" content="ALIKA AI">
 
@@ -24,31 +26,70 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://alika-ai.vercel.app/">
   <meta name="twitter:title" content="ALIKA AI — Voice &amp; Vision Companion for Windows &amp; Android">
-  <meta name="twitter:description" content="Voice &amp; Vision AI Companion for Windows (Microsoft Store + .exe) and Android (v1.0.4 APK). Private BYOK + local SQLite memory.">
+  <meta name="twitter:description" content="Created by Karan Gautam. Voice &amp; Vision AI Companion for Windows (Microsoft Store + .exe) and Android (v1.0.4 APK). Private BYOK + local SQLite memory.">
   <meta name="twitter:image" content="https://alika-ai.vercel.app/docs/assets/alika-github-social-preview.png">
 
-  <!-- SoftwareApplication Structured Data (Windows & Android v1.0.4) -->
+  <!-- Entity Graph Structured Data (SoftwareApplication, Organization, Person) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Alika AI - Assistant",
-    "alternateName": "ALIKA AI",
-    "applicationCategory": "UtilitiesApplication",
-    "operatingSystem": ["Windows 10", "Windows 11", "Android 7.0+ (API 24)"],
-    "softwareVersion": "1.0.4",
-    "url": "https://alika-ai.vercel.app/",
-    "installUrl": "https://apps.microsoft.com/detail/9ND5HLW95F8M",
-    "downloadUrl": "https://alika-ai.vercel.app/public/downloads/ALIKA-AI-v1.0.4.apk",
-    "author": {
-      "@type": "Person",
-      "name": "Karan Gautam"
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+    "@graph": [
+      {
+        "@type": "Person",
+        "@id": "https://alika-ai.vercel.app/#person",
+        "name": "Karan Gautam",
+        "jobTitle": "Founder, Creator & Lead Developer",
+        "description": "Founder, Creator, and Lead Developer of ALIKA AI, a local-first multimodal voice and vision AI companion for Windows and Android.",
+        "url": "https://alika-ai.vercel.app/about.html",
+        "sameAs": [
+          "https://www.linkedin.com/in/karan-gautam-alika",
+          "https://github.com/karansankhwar09-tech",
+          "https://alika-ai.vercel.app/"
+        ]
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://alika-ai.vercel.app/#organization",
+        "name": "ALIKA AI",
+        "url": "https://alika-ai.vercel.app/",
+        "logo": "https://alika-ai.vercel.app/assets/ALIKA_BRAND_LOGO_MASTER.png",
+        "founder": {
+          "@id": "https://alika-ai.vercel.app/#person"
+        },
+        "sameAs": [
+          "https://github.com/karansankhwar09-tech/alika-ai-web",
+          "https://github.com/karansankhwar09-tech/Alika-ai-releases",
+          "https://apps.microsoft.com/detail/9ND5HLW95F8M"
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://alika-ai.vercel.app/#software",
+        "name": "ALIKA AI",
+        "alternateName": "Alika AI - Assistant",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": ["Windows 10", "Windows 11", "Android 7.0+ (API 24)"],
+        "softwareVersion": "1.0.4",
+        "url": "https://alika-ai.vercel.app/",
+        "installUrl": "https://apps.microsoft.com/detail/9ND5HLW95F8M",
+        "downloadUrl": "https://alika-ai.vercel.app/public/downloads/ALIKA-AI-v1.0.4.apk",
+        "image": "https://alika-ai.vercel.app/docs/assets/alika-github-social-preview.png",
+        "author": {
+          "@id": "https://alika-ai.vercel.app/#person"
+        },
+        "creator": {
+          "@id": "https://alika-ai.vercel.app/#person"
+        },
+        "publisher": {
+          "@id": "https://alika-ai.vercel.app/#organization"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
   }
   </script>
 
@@ -488,7 +529,7 @@
               <span id="videoStatusText" class="text-cyan-300 font-bold">Neural Engine: Connected &amp; Ready</span>
             </div>
             <div class="flex items-center gap-3">
-              <span class="text-slate-300 font-medium">Crafted with ❤️ by Karan</span>
+              <span class="text-slate-300 font-medium">Crafted by Karan Gautam</span>
               <!-- Audio Waveform Visualizer -->
               <div class="waveform-bars">
                 <span class="wave-bar"></span>
@@ -2928,6 +2969,42 @@
     </div>
   </section>
 
+  <!-- ABOUT THE CREATOR SECTION -->
+  <section id="creator" class="py-16 border-t border-white/10 relative z-10 scroll-mt-20">
+    <div class="max-w-5xl mx-auto px-6 fx-aperture">
+      <div class="glass-card p-6 sm:p-8 rounded-3xl border border-cyan-500/20 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="flex items-start gap-4 sm:gap-5">
+          <img src="assets/ALIKA_BRAND_LOGO_ICON.png" alt="ALIKA AI Brand Mark — Karan Gautam" width="56" height="56" loading="lazy" decoding="async" onerror="this.onerror=null;this.src='favicon.png';" class="w-14 h-14 rounded-2xl object-cover aspect-square shrink-0 border border-cyan-400/40 shadow-lg shadow-cyan-500/15">
+          <div class="space-y-2">
+            <span class="inline-block px-3 py-0.5 rounded-full text-[11px] font-mono font-bold bg-cyan-500/10 text-cyan-300 border border-cyan-500/25">
+              ABOUT THE CREATOR
+            </span>
+            <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">
+              Karan Gautam &mdash; <span class="text-cyan-300">Founder, Creator &amp; Lead Developer</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-2xl">
+              ALIKA AI is independently architected and built in India by <strong class="text-white">Karan Gautam</strong>, focusing on local-first BYOK desktop engineering, transparent voice &amp; vision privacy boundaries, and distraction-free productivity workflows across Windows 10/11 and Android.
+            </p>
+            <div class="flex flex-wrap items-center gap-2.5 pt-2 text-xs font-mono">
+              <a href="about.html" class="px-3.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-200 border border-cyan-400/35 font-semibold transition">
+                Full Creator Bio &rarr;
+              </a>
+              <a href="https://www.linkedin.com/in/karan-gautam-alika" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-white/15 transition">
+                LinkedIn Profile &rarr;
+              </a>
+              <a href="https://github.com/karansankhwar09-tech" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-200 border border-white/15 transition">
+                GitHub Profile &rarr;
+              </a>
+              <a href="https://apps.microsoft.com/detail/9ND5HLW95F8M" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-sky-300 border border-sky-400/25 transition">
+                Microsoft Store &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- COPYRIGHT & LICENSING NOTICE -->
   <section id="copyright" class="py-16 border-t border-white/10 bg-slate-950/60 relative z-10">
     <div class="max-w-5xl mx-auto px-6">
@@ -2942,7 +3019,7 @@
               <span>Copyright &amp; Licensing Notice</span>
             </h3>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              All intellectual property rights, source architecture, branding, design assets, and proprietary neural companion workflows of ALIKA AI are exclusively owned and authored by <strong class="text-white">Karan</strong>. Unauthorized cloning, redistribution, decompilation, rebranding, commercial resale, or removal of creator attribution is strictly prohibited. Any copyright infringement or unlawful distribution is subject to immediate legal enforcement under applicable Digital Copyright Laws and international intellectual property regulations.
+              All intellectual property rights, source architecture, branding, design assets, and proprietary neural companion workflows of ALIKA AI are exclusively owned and authored by <strong class="text-white">Karan Gautam, Founder of ALIKA AI</strong>. Unauthorized cloning, redistribution, decompilation, rebranding, commercial resale, or removal of creator attribution is strictly prohibited. Any copyright infringement or unlawful distribution is subject to immediate legal enforcement under applicable Digital Copyright Laws and international intellectual property regulations.
             </p>
           </div>
         </div>
@@ -3071,7 +3148,12 @@
             Midnight Intelligence. Human Warmth. Local-first Voice &amp; Vision AI built for Windows 10 &amp; 11 and Android 7.0+ (API 24&ndash;36).
           </p>
           <div class="text-[11px] text-slate-400 space-y-2">
-            <div>Publisher: <strong class="text-slate-300">Developed by karan (Karan Gautam)</strong> &bull; <a href="mailto:karansankhwar09@gmail.com" class="text-cyan-400 hover:underline">karansankhwar09@gmail.com</a></div>
+            <div>Publisher: <strong class="text-slate-300">Created and developed by Karan Gautam, Founder of ALIKA AI</strong> &bull; <a href="mailto:karansankhwar09@gmail.com" class="text-cyan-400 hover:underline">karansankhwar09@gmail.com</a></div>
+            <div class="flex flex-wrap items-center gap-3 pt-0.5">
+              <a href="about.html" class="text-cyan-300 hover:text-cyan-200 underline">About Karan Gautam</a>
+              <a href="https://www.linkedin.com/in/karan-gautam-alika" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-300 underline">LinkedIn</a>
+              <a href="https://github.com/karansankhwar09-tech" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-cyan-300 underline">GitHub</a>
+            </div>
             <div class="flex flex-wrap items-center gap-2 pt-1">
               <a href="https://apps.microsoft.com/detail/9ND5HLW95F8M" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg ms-store-btn fx-ms-obsidian fx-prism-edge text-[11px] font-bold text-white">
                 <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true" class="shrink-0">
@@ -3104,6 +3186,7 @@
         <div class="space-y-3">
           <h4 class="text-xs font-bold text-white uppercase tracking-wider">Legal &amp; Trust</h4>
           <ul class="space-y-2">
+            <li><a href="about.html" class="footer-nav-link">About the Creator</a></li>
             <li><a href="privacy.html" class="footer-nav-link">Privacy Policy</a></li>
             <li><a href="terms.html" class="footer-nav-link">Terms of Service</a></li>
             <li><a href="#privacy-trust" class="footer-nav-link">Packet Path Transparency</a></li>
@@ -3141,7 +3224,7 @@
       <!-- Bottom Bar -->
       <div class="border-t border-white/5 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-[11px] text-slate-500">
         <div>
-          <span>&copy; 2026 ALIKA AI. All rights reserved. <strong class="text-slate-300">Developed by karan (Karan Gautam)</strong>.</span>
+          <span>&copy; 2026 ALIKA AI. All rights reserved. <strong class="text-slate-300">Created and developed by Karan Gautam, Founder of ALIKA AI</strong>.</span>
         </div>
 
         <div class="flex items-center gap-4">
