@@ -1,0 +1,42 @@
+name: Bug Report
+description: Report a reproducible issue in ALIKA AI (Windows Store, Direct .exe, Android APK, or Website).
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **IMPORTANT:** GitHub Issues are **public**. Never paste your Gemini API key (`secrets.json`), `alika_cloud_token`, `pairing.json`, or private SQLite data. For security bugs, email `karansankhwar09@gmail.com` per `SECURITY.md`.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform & Channel
+      options:
+        - Windows 10/11 (Microsoft Store 9ND5HLW95F8M)
+        - Windows 10/11 (Direct .exe v1.0.4)
+        - Android APK (com.alika.android v1.0.4)
+        - Official Website (alika-ai.vercel.app)
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App Version & OS Build
+      placeholder: "e.g., v1.0.4 on Windows 11 23H2 / Android 15 (POCO M6 Pro 5G)"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Connection Mode
+      options:
+        - Primary Local BYOK (secrets.json)
+        - Free Guest Mode / Google Sign-In / Cloud Backup
+        - Not applicable (Website)
+  - type: textarea
+    id: steps
+    attributes:
+      label: Reproduction Steps & Expected Behavior
+      description: Clear steps to reproduce without sensitive personal prompts.
+    validations:
+      required: true
