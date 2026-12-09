@@ -17,7 +17,7 @@
   <meta property="og:url" content="https://alika-ai.vercel.app/">
   <meta property="og:title" content="ALIKA AI — Voice &amp; Vision Companion for Windows &amp; Android">
   <meta property="og:description" content="Official Microsoft Store app (Alika AI - Assistant), standalone Windows v1.0.4 installer, and Android v1.0.4 companion with Floating Bubble. Private local BYOK architecture.">
-  <meta property="og:image" content="https://alika-ai.vercel.app/assets/ALIKA_DASHBOARD_HERO.png">
+  <meta property="og:image" content="https://alika-ai.vercel.app/docs/assets/alika-github-social-preview.png">
   <meta property="og:site_name" content="ALIKA AI">
 
   <!-- Twitter Card -->
@@ -25,7 +25,7 @@
   <meta name="twitter:url" content="https://alika-ai.vercel.app/">
   <meta name="twitter:title" content="ALIKA AI — Voice &amp; Vision Companion for Windows &amp; Android">
   <meta name="twitter:description" content="Voice &amp; Vision AI Companion for Windows (Microsoft Store + .exe) and Android (v1.0.4 APK). Private BYOK + local SQLite memory.">
-  <meta name="twitter:image" content="https://alika-ai.vercel.app/assets/ALIKA_DASHBOARD_HERO.png">
+  <meta name="twitter:image" content="https://alika-ai.vercel.app/docs/assets/alika-github-social-preview.png">
 
   <!-- SoftwareApplication Structured Data (Windows & Android v1.0.4) -->
   <script type="application/ld+json">
@@ -638,7 +638,7 @@
             <div id="interruptChatContainer" class="space-y-3 mb-6 min-h-[170px]">
               <div class="chat-bubble-user text-xs sm:text-sm">
                 <strong class="text-cyan-300 block mb-1">User:</strong>
-                "Alika, meri screen par yeh error code dekho aur samjhao kya dikkat hai."
+                "Alika, inspect this error code on my screen and explain what is wrong."
               </div>
               <div id="interruptAlikaSpeech" class="chat-bubble-alika text-xs sm:text-sm">
                 <div class="flex items-center justify-between gap-2 mb-1">
@@ -693,13 +693,13 @@
         <!-- Tappable Command Chips -->
         <div class="flex flex-wrap gap-2.5 mb-5">
           <button type="button" class="cmd-chip active" data-sim-cmd="automation">
-            🛠️ PC Automation: &ldquo;Brightness 60% karo aur Chrome kholo&rdquo;
+            🛠️ PC Automation: &ldquo;Set brightness to 60% and open Chrome&rdquo;
           </button>
           <button type="button" class="cmd-chip" data-sim-cmd="debugging">
-            🔍 Screen Debugging: &ldquo;Alt+Q, yeh error samjhao&rdquo;
+            🔍 Screen Debugging: &ldquo;Alt+Q, explain this error&rdquo;
           </button>
           <button type="button" class="cmd-chip" data-sim-cmd="study">
-            📚 Study &amp; Exam Hub: &ldquo;20 min Pomodoro aur aaj ka SSC study target note karo&rdquo;
+            📚 Study &amp; Exam Hub: &ldquo;Start a 20-min Pomodoro and log today's study target&rdquo;
           </button>
         </div>
 
@@ -726,7 +726,7 @@
                 <span class="text-slate-200">2. launch_application(&ldquo;Google Chrome&rdquo;)</span>
                 <span class="text-emerald-400 font-bold">Done</span>
               </div>
-              <p class="text-slate-300 font-sans text-xs pt-1">&ldquo;Done! Display brightness 60% par set kar di gayi hai aur Chrome launch ho raha hai.&rdquo;</p>
+              <p class="text-slate-300 font-sans text-xs pt-1">&ldquo;Done! Display brightness has been set to 60% and Chrome is launching.&rdquo;</p>
             </div>
           </div>
 
@@ -1028,7 +1028,7 @@
             </div>
             <h3 class="text-xl font-bold text-white mb-1">ALIKA AI for macOS</h3>
             <p class="text-slate-400 text-xs leading-relaxed mb-6">
-              Apple Silicon (M1/M2/M3/M4) aur Intel Macs ke liye universal binary build architecture plan kiya ja chuka hai. Windows release ke baad deploy kiya jayega.
+              Planned universal binary build architecture for Apple Silicon (M1&ndash;M4) and Intel Macs following Windows and Android stabilization.
             </p>
           </div>
           <div class="p-3 rounded-xl bg-black/40 border border-purple-500/20 text-center">
@@ -1440,7 +1440,7 @@
     </div>
   </section>
 
-  <!-- ABOUT ALIKA AI & DETAILED CAPABILITIES (HINGLISH) -->
+  <!-- ABOUT ALIKA AI & DETAILED CAPABILITIES -->
   <section id="about" data-fx-chapter="features" class="py-24 border-t border-white/5 relative z-10">
     <div class="max-w-7xl mx-auto px-6 fx-aperture">
       
@@ -1448,10 +1448,10 @@
         <span class="px-4 py-1.5 rounded-full text-xs font-mono font-bold bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
           NEXT-GEN MULTIMODAL POWER
         </span>
-        <h2 lang="hi-Latn" class="text-3xl sm:text-5xl font-black text-white mt-4 tracking-tight">
-          Aakhir ALIKA AI Kya Hai Aur <br>
+        <h2 class="text-3xl sm:text-5xl font-black text-white mt-4 tracking-tight">
+          What Is ALIKA AI and <br>
           <span class="bg-gradient-to-r from-cyan-400 via-blue-400 to-indigo-400 bg-clip-text text-transparent">
-            Yeh Kya-Kya Kar Sakti Hai?
+            What Can It Do For You?
           </span>
         </h2>
         <p class="text-slate-400 mt-4 text-base sm:text-lg leading-relaxed">
@@ -1739,8 +1739,8 @@
             <div>
               <span class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 mb-4 inline-block">With ALIKA AI</span>
               <h3 class="text-xl font-bold text-white mb-3">Hands-Free Natural Voice Automation</h3>
-              <p lang="hi-Latn" class="text-sm text-slate-300 leading-relaxed mb-4">
-                Seedha boliye: <em>"Alika, brightness 60% karo aur Chrome kholo"</em>. Local FastAPI agent running on port 8765 executes verified Windows UIA calls instantly without disrupting your workflow.
+              <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                Just speak naturally (in English or Hinglish): <em>"Alika, set screen brightness to 60% and open Chrome"</em>. The local FastAPI agent on port 8765 executes verified Windows UIA calls without interrupting your workflow.
               </p>
               <div class="zoomable-img-wrapper border border-white/10 rounded-xl overflow-hidden cursor-zoom-in">
                 <img src="assets/ALIKA_HANDS_AUTOMATION.png" alt="ALIKA AI Windows Hands Automation Interface" width="1366" height="768" loading="lazy" decoding="async" class="zoomable-img w-full h-auto">
@@ -1877,8 +1877,8 @@
             The Floating Desktop Island
           </span>
         </h2>
-        <p lang="hi-Latn" class="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">
-          Screen ke top-center par floating companion island jo Windows GSMTC media controls, system vitals, aur instant scratchpad tools provide karta hai.
+        <p class="text-slate-400 mt-3 text-sm sm:text-base leading-relaxed">
+          A floating companion island anchored at the top-center of your screen providing Windows GSMTC media controls, live system vitals, and instant scratchpad tools.
         </p>
         <div class="mt-4 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-900/80 border border-white/10 text-xs font-mono text-cyan-300">
           <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-pulse"></span>
@@ -2491,8 +2491,8 @@
         <h2 class="text-3xl sm:text-5xl font-black text-white mt-4 tracking-tight">
           ALIKA AI Setup &amp; Installation Ritual
         </h2>
-        <p lang="hi-Latn" class="text-slate-400 mt-4 text-base sm:text-lg">
-          Google AI Studio se free API key nikalne se lekar ALIKA AI ko awaken karne tak ke 5 verified steps:
+        <p class="text-slate-400 mt-4 text-base sm:text-lg">
+          Follow these 5 verified steps to create your free Google AI Studio API key and launch ALIKA AI:
         </p>
       </div>
 
@@ -2510,7 +2510,7 @@
             </div>
             <h4 class="text-sm font-bold text-white mb-1">Operating System</h4>
             <p class="text-xs text-slate-400 leading-relaxed">
-              Windows 10 (64-Bit) ya Windows 11 (Build 19041+). Modern 64-bit architecture required.
+              Windows 10 (64-bit) or Windows 11 (Build 19041+). Modern 64-bit architecture required.
             </p>
           </div>
 
@@ -2553,9 +2553,9 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center glass-card p-6 sm:p-8 rounded-3xl border border-white/10 hover:border-cyan-500/30 transition">
           <div class="space-y-4">
             <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">STEP 01</span>
-            <h3 lang="hi-Latn" class="text-2xl font-bold text-white">Google AI Studio Kholein</h3>
-            <p lang="hi-Latn" class="text-slate-400 text-sm leading-relaxed">
-              Apne browser me Google AI Studio (<a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline font-semibold">aistudio.google.com</a>) open kijiye aur top-left par diye gaye <strong class="text-white">&ldquo;+ Create API key&rdquo;</strong> button par click kijiye. Yeh Google AI Studio free tier ke sath aasaani se use kiya ja sakta hai.
+            <h3 class="text-2xl font-bold text-white">Open Google AI Studio</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Open Google AI Studio (<a href="https://aistudio.google.com/" target="_blank" rel="noopener noreferrer" class="text-cyan-400 underline font-semibold">aistudio.google.com</a>) in your browser and click the <strong class="text-white">&ldquo;+ Create API key&rdquo;</strong> button in the top-left corner. Personal usage works seamlessly with Google AI Studio&rsquo;s free tier.
             </p>
           </div>
           <div class="zoomable-img-wrapper border border-white/10 shadow-lg">
@@ -2570,9 +2570,9 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center glass-card p-6 sm:p-8 rounded-3xl border border-white/10 hover:border-blue-500/30 transition">
           <div class="space-y-4">
             <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-blue-500/20 text-blue-300 border border-blue-500/30">STEP 02</span>
-            <h3 lang="hi-Latn" class="text-2xl font-bold text-white">API Key Generate Karein</h3>
-            <p lang="hi-Latn" class="text-slate-400 text-sm leading-relaxed">
-              Pop-up screen aane par apna Google Cloud Project chun lijiye aur <strong class="text-white">&ldquo;Create API key in existing project&rdquo;</strong> par click karke apni private key ko clipboard me copy kar lein.
+            <h3 class="text-2xl font-bold text-white">Generate Your API Key</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              When the dialog appears, select a Google Cloud Project and click <strong class="text-white">&ldquo;Create API key in existing project&rdquo;</strong>, then copy your private API key to the clipboard.
             </p>
           </div>
           <div class="zoomable-img-wrapper border border-white/10 shadow-lg">
@@ -2587,9 +2587,9 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center glass-card p-6 sm:p-8 rounded-3xl border border-white/10 hover:border-indigo-500/30 transition">
           <div class="space-y-4">
             <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">STEP 03</span>
-            <h3 lang="hi-Latn" class="text-2xl font-bold text-white">ALIKA AI Setup Ko Launch Karein</h3>
-            <p lang="hi-Latn" class="text-slate-400 text-sm leading-relaxed">
-              Download kiye huye <strong class="text-white">Alika.AI.Setup.exe</strong> par double click karein. Screen par ALIKA AI ka futuristic boot screen dikhega: <em>&ldquo;Alika Starting up... Made with ❤️ by Karan&rdquo;</em>.
+            <h3 class="text-2xl font-bold text-white">Launch ALIKA AI</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Install from the Microsoft Store or double-click your downloaded <strong class="text-white">Alika.AI.Setup.exe</strong> installer. ALIKA AI opens with its boot screen: <em>&ldquo;Alika Starting up... Made with ❤️ by Karan&rdquo;</em>.
             </p>
           </div>
           <div class="zoomable-img-wrapper border border-white/10 shadow-lg">
@@ -2604,9 +2604,9 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center glass-card p-6 sm:p-8 rounded-3xl border border-white/10 hover:border-purple-500/30 transition">
           <div class="space-y-4">
             <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/30">STEP 04</span>
-            <h3 lang="hi-Latn" class="text-2xl font-bold text-white">Gemini API Key Save Karein</h3>
-            <p lang="hi-Latn" class="text-slate-400 text-sm leading-relaxed">
-              ALIKA AI window me apni copy ki hui Google API key paste karein aur <strong class="text-white">&ldquo;Save Key&rdquo;</strong> dabayein. Key aapke system me safely local <code class="text-purple-300">secrets.json</code> me store hoti hai, kisi bhi cloud server ya intermediary par upload nahi hoti.
+            <h3 class="text-2xl font-bold text-white">Save Your Gemini API Key</h3>
+            <p class="text-slate-400 text-sm leading-relaxed">
+              Paste your copied Google API key into ALIKA AI and click <strong class="text-white">&ldquo;Save Key&rdquo;</strong>. In Primary Local BYOK mode, your key is saved locally in <code class="text-purple-300">secrets.json</code> and is not uploaded to any ALIKA server (or you can opt into Free Guest Mode in Settings if you do not have a key yet).
             </p>
           </div>
           <div class="zoomable-img-wrapper border border-white/10 shadow-lg">
@@ -2622,8 +2622,8 @@
           <div class="space-y-4">
             <span class="px-3 py-1 rounded-lg text-xs font-mono font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">STEP 05</span>
             <h3 class="text-2xl font-bold text-white">ALIKA AI is Ready to Assist!</h3>
-            <p lang="hi-Latn" class="text-slate-400 text-sm leading-relaxed">
-              Badhai ho! ALIKA AI active ho chuki hai. Mic on karke seedha <strong class="text-white">&ldquo;Hey Alika&rdquo;</strong> bole ya <strong class="text-white">Alt + M</strong> dabakar kisi bhi waqt continuous real-time assistance payein! Screen capture ke liye <strong class="text-white">Alt + Q</strong> use karein.
+            <p class="text-slate-400 text-sm leading-relaxed">
+              You are all set. For privacy, the microphone and optional wake-word listener start <strong class="text-white">OFF</strong> at launch&mdash;press <strong class="text-white">Alt + M</strong> (or click the mic button) anytime to start real-time Gemini Live voice in English or Hinglish, and press <strong class="text-white">Alt + Q</strong> for on-demand screen vision. Optional wake-word detection can be toggled on separately in Settings.
             </p>
           </div>
           <div class="zoomable-img-wrapper border border-white/10 shadow-lg">
@@ -2654,14 +2654,14 @@
             <button type="button" class="troubleshoot-trigger" aria-expanded="false">
               <span class="flex items-center gap-3">
                 <i data-lucide="shopping-bag" class="w-5 h-5 text-sky-400 shrink-0"></i>
-                <span lang="hi-Latn">Microsoft Store (Alika AI - Assistant) vs Direct .exe — kaunsa install karein?</span>
+                <span>Microsoft Store (Alika AI - Assistant) vs Direct .exe &mdash; which should I install?</span>
               </span>
               <i data-lucide="chevron-down" class="w-5 h-5 troubleshoot-icon"></i>
             </button>
             <div class="troubleshoot-content">
               <div class="troubleshoot-content-inner">
-                <p lang="hi-Latn">
-                  Dono editions me same ALIKA Desktop features milte hain. <strong>Microsoft Store (<a href="https://apps.microsoft.com/detail/9ND5HLW95F8M" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline">9ND5HLW95F8M</a>)</strong> automatic signed updates ke liye best hai (SmartScreen prompt ke bina), jabki <strong>Direct .exe</strong> GitHub Releases se portable offline installer prefer karne walon ke liye hai.
+                <p>
+                  Both editions deliver the same ALIKA Desktop experience. The <strong>Microsoft Store (<a href="https://apps.microsoft.com/detail/9ND5HLW95F8M" target="_blank" rel="noopener noreferrer" class="text-sky-300 underline">9ND5HLW95F8M</a>)</strong> edition is best for automatic Store-signed updates without Windows SmartScreen prompts, while the <strong>Direct .exe</strong> from GitHub Releases suits users who prefer a standalone NSIS installer.
                 </p>
               </div>
             </div>
@@ -2672,14 +2672,14 @@
             <button type="button" class="troubleshoot-trigger" aria-expanded="false">
               <span class="flex items-center gap-3">
                 <i data-lucide="sparkles" class="w-5 h-5 text-emerald-400 shrink-0"></i>
-                <span lang="hi-Latn">Kya ALIKA AI free hai? Google Gemini API key ka koi charge lagta hai kya?</span>
+                <span>Is ALIKA AI free? Does Google&rsquo;s Gemini API key cost anything?</span>
               </span>
               <i data-lucide="chevron-down" class="w-5 h-5 troubleshoot-icon"></i>
             </button>
             <div class="troubleshoot-content">
               <div class="troubleshoot-content-inner">
-                <p lang="hi-Latn">
-                  ALIKA AI app bilkul <strong>free</strong> hai. Primary Local BYOK mode me aap Google AI Studio (<code>aistudio.google.com</code>) ka free-tier API key use kar sakte hain (zero credit card needed for standard free limits), ya settings me Free Guest Mode choose kar sakte hain.
+                <p>
+                  The ALIKA AI app is <strong>free</strong> to download. In Primary Local BYOK mode, you can use a free-tier Google AI Studio API key (<code>aistudio.google.com</code> &mdash; no credit card required for standard free-tier limits), or choose optional Free Guest Mode in Settings.
                 </p>
               </div>
             </div>
@@ -2690,14 +2690,14 @@
             <button type="button" class="troubleshoot-trigger" aria-expanded="false">
               <span class="flex items-center gap-3">
                 <i data-lucide="smartphone" class="w-5 h-5 text-emerald-400 shrink-0"></i>
-                <span lang="hi-Latn">Android version kaise install karein aur PhonePe / Indus Appstore ka kya status hai?</span>
+                <span>How do I install the Android version and what is the PhonePe / Indus Appstore status?</span>
               </span>
               <i data-lucide="chevron-down" class="w-5 h-5 troubleshoot-icon"></i>
             </button>
             <div class="troubleshoot-content">
               <div class="troubleshoot-content-inner">
-                <p lang="hi-Latn">
-                  Aap signed <strong>ALIKA-AI-v1.0.4.apk</strong> ko website par <strong>For Android</strong> button se seedha download aur verify (SHA-256) karke install kar sakte hain. Official <strong>PhonePe / Indus Appstore listing abhi In Review</strong> status me hai.
+                <p>
+                  You can download the signed <strong>ALIKA-AI-v1.0.4.apk</strong> directly from the <strong>For Android</strong> button on this site and verify its full SHA-256 digest before installing. The official <strong>PhonePe / Indus Appstore listing is currently In Review</strong>.
                 </p>
               </div>
             </div>

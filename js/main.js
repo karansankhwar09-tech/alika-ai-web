@@ -577,7 +577,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="text-slate-200">2. launch_application("Google Chrome")</span>
             <span class="text-emerald-400 font-bold">Done</span>
           </div>
-          <p class="text-slate-300 font-sans text-xs pt-1">"Done! Display brightness 60% par set kar di gayi hai aur Chrome launch ho raha hai."</p>
+          <p class="text-slate-300 font-sans text-xs pt-1">"Done! Display brightness has been set to 60% and Chrome is launching."</p>
         </div>`
     },
     debugging: {
@@ -591,7 +591,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <div class="p-3 rounded-xl bg-black/50 border border-cyan-500/25 text-xs text-slate-200 leading-relaxed">
           <strong class="text-cyan-300 block mb-1">ALIKA AI Explanation (Simulation):</strong>
-          "Line 19 par audio chunk null pass ho raha hai kyunki mic stream initialize hone se pehle frame send hua. Pehle <code class='text-cyan-300'>if (!pcmBuffer) return;</code> guard add karein."
+          "On line 19, a null audio chunk is passed because a frame fired before the mic stream finished initializing. Add a <code class='text-cyan-300'>if (!pcmBuffer) return;</code> guard first."
         </div>`
     },
     study: {
@@ -746,9 +746,9 @@ document.addEventListener('DOMContentLoaded', () => {
         interruptDemoStep = 'speaking';
         interruptStatusBadge.textContent = 'Simulation: Alika Speaking';
         interruptStatusBadge.className = 'px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/10 text-cyan-300 border border-cyan-500/30';
-        speechEl.innerHTML = '<span class="text-white font-medium">"Zaroor! Aapke code me line 42 par ek asynchronous lock issue hai, jisme background worker thread main loop ko block kar raha hai aur connection timeout throw..."</span>';
+        speechEl.innerHTML = '<span class="text-white font-medium">"Sure! Line 42 in your code has an asynchronous lock issue where the background worker thread blocks the main loop and triggers a connection timeout..."</span>';
         if (waveEl) waveEl.classList.remove('hidden');
-        interruptActionBtn.innerHTML = '<i data-lucide="hand" class="w-4 h-4"></i><span>Interrupt Alika: "Ruko! Port 5432 batao"</span>';
+        interruptActionBtn.innerHTML = '<i data-lucide="hand" class="w-4 h-4"></i><span>Interrupt Alika: "Hold on! Tell me port 5432"</span>';
         interruptActionBtn.className = 'w-full sm:w-auto px-6 py-3 rounded-xl interrupt-pulse-btn text-xs font-bold flex items-center justify-center gap-2';
         if (typeof lucide !== 'undefined') lucide.createIcons();
       } else if (interruptDemoStep === 'speaking') {
@@ -758,10 +758,10 @@ document.addEventListener('DOMContentLoaded', () => {
         interruptStatusBadge.className = 'px-3 py-1 rounded-full text-xs font-mono bg-rose-500/10 text-rose-300 border border-rose-500/30';
         const b = document.createElement('div');
         b.className = 'chat-bubble-user text-xs sm:text-sm mt-3';
-        b.innerHTML = '<strong class="text-cyan-300 block mb-1">User (Interrupted mid-speech):</strong> "Ruko! Database port 5432 ke baare me batao"';
+        b.innerHTML = '<strong class="text-cyan-300 block mb-1">User (Interrupted mid-speech):</strong> "Hold on! What is database port 5432 used for?"';
         const r = document.createElement('div');
         r.className = 'chat-bubble-alika text-xs sm:text-sm mt-3 border border-emerald-500/30 bg-emerald-950/20';
-        r.innerHTML = '<strong class="text-emerald-400 block mb-1">ALIKA AI (Simulation):</strong> "Bilkul! Port 5432 PostgreSQL server ka default port hai."';
+        r.innerHTML = '<strong class="text-emerald-400 block mb-1">ALIKA AI (Simulation):</strong> "Port 5432 is the default PostgreSQL database server port."';
         interruptChatContainer.appendChild(b);
         interruptChatContainer.appendChild(r);
         interruptActionBtn.innerHTML = '<i data-lucide="rotate-ccw" class="w-4 h-4"></i><span>Replay Interrupt Simulation</span>';
@@ -770,7 +770,7 @@ document.addEventListener('DOMContentLoaded', () => {
       } else {
         interruptDemoStep = 'initial';
         interruptChatContainer.innerHTML = `
-          <div class="chat-bubble-user text-xs sm:text-sm"><strong class="text-cyan-300 block mb-1">User:</strong>"Alika, meri screen par yeh error code dekho aur samjhao kya dikkat hai."</div>
+          <div class="chat-bubble-user text-xs sm:text-sm"><strong class="text-cyan-300 block mb-1">User:</strong>"Alika, inspect this error code on my screen and explain what is wrong."</div>
           <div id="interruptAlikaSpeech" class="chat-bubble-alika text-xs sm:text-sm mt-3"><strong class="text-amber-400 block mb-1">ALIKA AI (Ready):</strong><span class="text-slate-300">Press start to run the voice interruption simulation...</span></div>`;
         interruptStatusBadge.textContent = 'Simulation • not connected to the app';
         interruptStatusBadge.className = 'px-3 py-1 rounded-full text-xs font-mono bg-amber-500/10 text-amber-300 border border-amber-500/25';
