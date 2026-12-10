@@ -36,8 +36,7 @@
           "mainEntityOfPage": "https://alika-ai.vercel.app/about.html",
           "sameAs": [
             "https://www.linkedin.com/in/karan-gautam-alika",
-            "https://github.com/karansankhwar09-tech",
-            "https://alika-ai.vercel.app/"
+            "https://github.com/karansankhwar09-tech"
           ]
         },
         {
@@ -48,7 +47,13 @@
           "logo": "https://alika-ai.vercel.app/assets/ALIKA_BRAND_LOGO_MASTER.png",
           "founder": {
             "@id": "https://alika-ai.vercel.app/#person"
-          }
+          },
+          "sameAs": [
+            "https://www.linkedin.com/company/145580271/",
+            "https://github.com/karansankhwar09-tech/alika-ai-web",
+            "https://github.com/karansankhwar09-tech/Alika-ai-releases",
+            "https://apps.microsoft.com/detail/9ND5HLW95F8M"
+          ]
         },
         {
           "@type": "SoftwareApplication",
@@ -69,6 +74,14 @@
           },
           "publisher": {
             "@id": "https://alika-ai.vercel.app/#organization"
+          },
+          "subjectOf": {
+            "@type": "TechArticle",
+            "headline": "Building ALIKA AI: A Local-First Voice & Vision Companion for Windows and Android",
+            "url": "https://dev.to/karansankhwar09tech/building-alika-ai-a-local-first-voice-vision-companion-for-windows-and-android-4oe5",
+            "author": {
+              "@id": "https://alika-ai.vercel.app/#person"
+            }
           }
         }
       ]
@@ -288,7 +301,7 @@
         <ul>
             <li><strong>Windows Desktop (Microsoft Store &amp; Standalone):</strong> Published on the Microsoft Store as <a href="https://apps.microsoft.com/detail/9ND5HLW95F8M" target="_blank" rel="noopener noreferrer">Alika AI - Assistant</a> alongside a direct NSIS installer (<code>Alika.AI.Setup.exe</code>) at <a href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/tag/v1.0.4" target="_blank" rel="noopener noreferrer">Alika-ai-releases</a>. Features real-time Gemini Live WebSockets (<code>Alt+M</code>), volatile-RAM screen inspection (<code>Alt+Q</code>), an ice-white Dynamic Notch HUD, a loopback Windows automation agent (<code>127.0.0.1:8765</code>), and local SQLite memory.</li>
             <li><strong>Android Companion (<code>com.alika.android</code>):</strong> Compact signed APK (<code>ALIKA-AI-v1.0.4.apk</code>, ~6.34 MB, API 24&ndash;36) with an opt-in Floating Voice Bubble, Memory Core, Knowledge Vault, and <em>Maarg</em> 3-level study tracker. PhonePe / Indus Appstore distribution is currently listed as <em>In Review</em>.</li>
-            <li><strong>Primary BYOK vs. Optional Cloud Modes:</strong> Defaults to local Bring-Your-Own-Key (<code>secrets.json</code>) direct TLS communication with Google Gemini, with an optional Free Guest Mode and Google Sign-In powered by Cloudflare Workers (<code>alika-cloud-backend.alika-brain.workers.dev</code>) clearly disclosed in the <a href="privacy.html">Privacy &amp; Security Policy</a>.</li>
+            <li><strong>Primary BYOK vs. Optional Cloud Modes:</strong> Defaults to local Bring-Your-Own-Key (<code>secrets.json</code>) direct TLS communication with Google Gemini, while optional cloud services (Free Guest Mode, Google Sign-In, and opt-in sync) use Cloudflare Workers / <strong>ALIKA Cloud Backend</strong> (<code>alika-cloud-backend.alika-brain.workers.dev</code>), as clearly disclosed in the <a href="privacy.html">Privacy &amp; Security Policy</a>.</li>
         </ul>
 
         <h2>Official Links &amp; Contact</h2>
@@ -297,6 +310,8 @@
             <li><strong>GitHub:</strong> <a href="https://github.com/karansankhwar09-tech" target="_blank" rel="noopener noreferrer">https://github.com/karansankhwar09-tech</a></li>
             <li><strong>Official Release Hub:</strong> <a href="https://alika-ai.vercel.app/">https://alika-ai.vercel.app/</a></li>
             <li><strong>Microsoft Store Listing:</strong> <a href="https://apps.microsoft.com/detail/9ND5HLW95F8M" target="_blank" rel="noopener noreferrer">Alika AI - Assistant (9ND5HLW95F8M)</a></li>
+            <li><strong>ALIKA AI LinkedIn Company Page:</strong> <a href="https://www.linkedin.com/company/145580271/" target="_blank" rel="noopener noreferrer">https://www.linkedin.com/company/145580271/</a></li>
+            <li><strong>DEV.to Technical Article:</strong> <a href="https://dev.to/karansankhwar09tech/building-alika-ai-a-local-first-voice-vision-companion-for-windows-and-android-4oe5" target="_blank" rel="noopener noreferrer">Building ALIKA AI: A Local-First Voice &amp; Vision Companion for Windows and Android</a></li>
             <li><strong>Email &amp; Security Disclosure:</strong> <a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a></li>
         </ul>
     </div>

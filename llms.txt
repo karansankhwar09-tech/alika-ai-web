@@ -6,18 +6,29 @@
 - **Name:** Karan Gautam
 - **Role:** Founder, Creator, and Lead Developer of ALIKA AI (India)
 - **Creator Page:** https://alika-ai.vercel.app/about.html
-- **LinkedIn:** https://www.linkedin.com/in/karan-gautam-alika
+- **Personal LinkedIn:** https://www.linkedin.com/in/karan-gautam-alika
 - **GitHub:** https://github.com/karansankhwar09-tech
+- **DEV.to Profile:** https://dev.to/karansankhwar09tech
 - **Contact:** karansankhwar09@gmail.com
 
-## Official Channels & Releases (v1.0.4)
+## Organization (ALIKA AI)
+- **Name:** ALIKA AI
+- **Founder:** Karan Gautam
+- **Official Website:** https://alika-ai.vercel.app/
+- **LinkedIn Company Page:** https://www.linkedin.com/company/145580271/
+- **Windows Microsoft Store (`Alika AI - Assistant`):** https://apps.microsoft.com/detail/9ND5HLW95F8M
+- **GitHub Web Hub & Docs:** https://github.com/karansankhwar09-tech/alika-ai-web
+- **GitHub Release Binaries & SHA-256 Archive:** https://github.com/karansankhwar09-tech/Alika-ai-releases
+
+## Official Releases (v1.0.4)
 - **Website Hub:** https://alika-ai.vercel.app/
 - **Windows Microsoft Store (`Alika AI - Assistant`):** https://apps.microsoft.com/detail/9ND5HLW95F8M
 - **Windows Standalone Installer (`Alika.AI.Setup.exe`, 345,446,888 B):** https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v1.0.4/Alika.AI.Setup.exe
 - **Android Companion APK (`ALIKA-AI-v1.0.4.apk` / `ALIKA.apk`, 6,643,460 B, `com.alika.android`):** https://alika-ai.vercel.app/public/downloads/ALIKA-AI-v1.0.4.apk
 - **Android Appstore Status:** PhonePe / Indus Appstore listing is currently In Review.
-- **GitHub Web Hub & Docs:** https://github.com/karansankhwar09-tech/alika-ai-web
-- **GitHub Release Binaries & SHA-256 Archive:** https://github.com/karansankhwar09-tech/Alika-ai-releases
+
+## Technical Publications
+- **DEV.to Technical Article:** https://dev.to/karansankhwar09tech/building-alika-ai-a-local-first-voice-vision-companion-for-windows-and-android-4oe5
 
 ## Key Architecture & Verified Capabilities
 - **Voice Conversation (`Alt+M`):** Real-time bidirectional voice streaming over TLS WebSockets (`wss://`) to Google Gemini Live in English and Hinglish, with barge-in interruption and a `450ms` mic guard. Microphone starts OFF at launch.
@@ -25,7 +36,7 @@
 - **Dynamic Notch HUD (Windows) & Floating Bubble (Android):** Top-center Windows companion bar with GSMTC media controls, CPU/RAM vitals, Pomodoro focus clock, sticky scratchpad, and opt-in `SYSTEM_ALERT_WINDOW` floating voice bubble on Android.
 - **Local Desktop Loopback (`127.0.0.1:8765`):** User-initiated FastAPI Win32 UI Automation and hardware controls bound strictly to localhost with Bearer session authentication (`ALIKA_AGENT_SECRET`).
 - **Local Persistence:** SQLite database (`alika_daily_memory.sqlite`) and workspace files stored under `%USERPROFILE%\.alika-ai` (Microsoft Store MSIX), `%APPDATA%\Alika AI` (Direct NSIS), and Android app private storage.
-- **Primary BYOK vs. Optional Guest Mode:** Defaults to Bring-Your-Own-Key (`secrets.json`) connecting directly over TLS to Google Gemini. Optional Free Guest Mode, Google Sign-In, Cloud Backup, and Daily Targets / pairing sync use Cloudflare Workers (`alika-cloud-backend.alika-brain.workers.dev`) as disclosed in the Privacy Policy.
+- **Primary BYOK vs. Optional Cloud Services:** Primary mode is direct Google Gemini BYOK (`secrets.json`) connectivity over TLS with no ALIKA server in the default path. Optional cloud services via ALIKA Cloud Backend / Cloudflare Workers (`alika-cloud-backend.alika-brain.workers.dev`) handle strictly opt-in Free Guest Mode, Google Sign-In, Cloud Backup, and Daily Targets / pairing sync, as disclosed in the Privacy Policy.
 
 ## Governance & Legal Pages
 - **Privacy Policy:** https://alika-ai.vercel.app/privacy.html
