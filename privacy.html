@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
@@ -171,9 +171,9 @@
 
     <div class="card">
         <h1>Privacy &amp; Security Policy</h1>
-        <p class="meta-date">Version 1.0.5 • Effective: December 2026</p>
+        <p class="meta-date">Version 1.0.6 • Effective: December 2026</p>
 
-        <p><strong style="color: #f8fafc;">Publisher: Created and developed by Karan Gautam, Founder of ALIKA AI. Microsoft Store listing name: Alika AI - Assistant.</strong></p>
+        <p><strong style="color: #f8fafc;">Publisher: Developed by karan (Karan Gautam). Microsoft Store listing name: Alika AI - Assistant.</strong></p>
 
         <p>ALIKA AI ("we", "our", or "the application") respects your personal privacy and values architectural transparency. This Privacy &amp; Security Policy explains what data is processed locally on your device, when data is transmitted to Google Gemini or optional Cloudflare cloud services, and how you control or delete your information across our Windows desktop editions, mobile apps, and website.</p>
 
@@ -188,7 +188,7 @@
             <li><strong>Google Sign-In (Optional):</strong> OAuth 2.0 login flows via <code>/api/auth/google/url</code> and <code>/api/auth/google/callback</code> on the Cloudflare Worker and redirects back to your localhost callback port, storing your session JWT and basic profile fields (<code>id</code>, <code>username</code>, <code>role</code>) locally in <code>localStorage</code>.</li>
             <li><strong>Cloud Backup Live Token Mode (Optional):</strong> Switching explicitly to Cloud Backup calls <code>POST /api/live/token</code> with your Bearer token to mint a short-lived ephemeral Gemini Live WebSocket token server-side so you can stream voice within daily quotas. Real-time audio still connects directly to Google Gemini Live WebSockets rather than being archived on Cloudflare. Full local conversation logs and SQLite memory databases are never automatically uploaded.</li>
             <li><strong>Daily Targets &amp; Cross-Device Pairing Sync (Optional):</strong> Study targets saved locally in <code>targets.json</code> (subject/chapter title, priority, target hours/questions, completion status, revision dates) can optionally sync with Cloudflare D1 (<code>/api/targets</code>, <code>/api/targets/sync</code>, <code>/api/targets/:id</code>). When mobile companion pairing (<code>pairing.json</code>) is linked, sync events flow via <code>/api/sync</code> and <code>/api/sync/events</code> using your pairing <code>sessionToken</code> and <code>desktop-alika-client</code> device ID.</li>
-            <li><strong>Cloud Retention &amp; Account/Sync Deletion Controls:</strong> Local session tokens (<code>alika_cloud_token</code>, <code>alika_pairing_session</code>) can be cleared immediately inside <strong>Settings</strong> (Sign Out / Clear) or by removing local storage. Deleting a target inside the app issues <code>DELETE /api/targets/:id</code> and propagates <code>target_deleted</code> to Cloudflare D1. Guest session tokens and account/D1 sync records remain on Cloudflare backend until you sign out locally, delete synced targets, or email Official Email (<a href="mailto:contact.alikai@gmail.com">contact.alikai@gmail.com</a>) or Developer Email (<a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a>) to request complete server-side deletion of your guest/Google account profile or synced Cloudflare D1 data.</li>
+            <li><strong>Cloud Retention &amp; Account/Sync Deletion Controls:</strong> Local session tokens (<code>alika_cloud_token</code>, <code>alika_pairing_session</code>) can be cleared immediately inside <strong>Settings</strong> (Sign Out / Clear) or by removing local storage. Deleting a target inside the app issues <code>DELETE /api/targets/:id</code> and propagates <code>target_deleted</code> to Cloudflare D1. Guest session tokens and account/D1 sync records remain on Cloudflare backend until you sign out locally, delete synced targets, or email <a href="mailto:contact.alikai@gmail.com">contact.alikai@gmail.com</a> / <a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a> to request complete server-side deletion of your guest/Google account profile or synced Cloudflare D1 data.</li>
         </ul>
 
         <h2>2. Microphone, Camera &amp; Wake-Word Defaults</h2>
@@ -225,7 +225,7 @@
         <p>ALIKA AI includes an in-app reporting tool accessible from assistant messages (<strong>Report AI Response</strong>) and <strong>Settings &gt; About &gt; Report AI Content</strong>:</p>
         <ul>
             <li><strong>Sanitized &amp; User-Reviewed Preview:</strong> Before anything can be submitted, you review and may edit the specific single AI response snippet, select a reason category, and add optional notes. App version/platform metadata is attached, while API keys, passwords, authentication tokens, and complete chat histories are strictly excluded.</li>
-            <li><strong>Explicit Consent &amp; Public GitHub Issue Warning:</strong> Nothing is transmitted automatically. After you check the explicit consent box and click <strong>Submit via GitHub Issues</strong>, ALIKA opens your web browser to a pre-filled report form on the official <strong>public</strong> GitHub Issues repository (<a href="https://github.com/karansankhwar09-tech/alika-ai-web/issues" target="_blank" rel="noopener noreferrer">karansankhwar09-tech/alika-ai-web</a>). Submitting an issue on GitHub makes that report publicly visible on GitHub. If you prefer private safety reporting without posting publicly on GitHub, click <strong>Copy Report</strong> inside the modal and email it directly to Support Email (<a href="mailto:contact.alikai@gmail.com">contact.alikai@gmail.com</a>) or Developer Email (<a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a>).</li>
+            <li><strong>Explicit Consent &amp; Public GitHub Issue Warning:</strong> Nothing is transmitted automatically. After you check the explicit consent box and click <strong>Submit via GitHub Issues</strong>, ALIKA opens your web browser to a pre-filled report form on the official <strong>public</strong> GitHub Issues repository (<a href="https://github.com/karansankhwar09-tech/alika-ai-web/issues" target="_blank" rel="noopener noreferrer">karansankhwar09-tech/alika-ai-web</a>). Submitting an issue on GitHub makes that report publicly visible on GitHub. If you prefer private safety reporting without posting publicly on GitHub, click <strong>Copy Report</strong> inside the modal and email it directly to <a href="mailto:contact.alikai@gmail.com">contact.alikai@gmail.com</a> or <a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a>.</li>
         </ul>
 
         <h2>7. Website Privacy &amp; Third-Party Services</h2>
@@ -238,17 +238,16 @@
         </ul>
 
         <h2>8. Contact, Data Deletion &amp; Security Inquiries</h2>
-        <p><strong>Publisher:</strong> Created and developed by Karan Gautam, Founder of ALIKA AI • <strong>Microsoft Store listing name:</strong> Alika AI - Assistant</p>
+        <p><strong>Publisher:</strong> Developed by karan (Karan Gautam) • <strong>Microsoft Store listing name:</strong> Alika AI - Assistant</p>
         <ul>
-            <li><strong>Official Email:</strong> <a href="mailto:contact.alikai@gmail.com">contact.alikai@gmail.com</a></li>
-            <li><strong>Developer Email:</strong> <a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a></li>
-            <li><strong>Creator Profile &amp; Bio:</strong> <a href="about.html">About Karan Gautam</a> • <a href="https://www.linkedin.com/in/karan-gautam-alika" target="_blank" rel="noopener noreferrer">LinkedIn</a> • <a href="https://github.com/karansankhwar09-tech" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><strong>Official ALIKA Support Email:</strong> <a href="mailto:contact.alikai@gmail.com">contact.alikai@gmail.com</a></li>
+            <li><strong>Developer Support &amp; Privacy Email:</strong> <a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a></li>
             <li><strong>Official GitHub Repository:</strong> <a href="https://github.com/karansankhwar09-tech/alika-ai-web" target="_blank" rel="noopener noreferrer">https://github.com/karansankhwar09-tech/alika-ai-web</a></li>
         </ul>
     </div>
 
     <footer>
-        Publisher: Created and developed by Karan Gautam, Founder of ALIKA AI • Microsoft Store listing name: Alika AI - Assistant • <a href="about.html">About the Creator</a> • <a href="https://www.linkedin.com/in/karan-gautam-alika" target="_blank" rel="noopener noreferrer">LinkedIn</a> • <a href="https://github.com/karansankhwar09-tech" target="_blank" rel="noopener noreferrer">GitHub</a> • <a href="terms.html">Terms of Service</a> • Support Email: <a href="mailto:contact.alikai@gmail.com">contact.alikai@gmail.com</a> • Developer Email: <a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a>
+        Publisher: Developed by karan (Karan Gautam) • Microsoft Store listing name: Alika AI - Assistant • <a href="terms.html">Terms of Service</a> • Support: <a href="mailto:contact.alikai@gmail.com">contact.alikai@gmail.com</a> / <a href="mailto:karansankhwar09@gmail.com">karansankhwar09@gmail.com</a>
     </footer>
 </body>
 </html>
