@@ -13,8 +13,8 @@ body:
       label: Platform & Channel
       options:
         - Windows 10/11 (Microsoft Store 9ND5HLW95F8M)
-        - Windows 10/11 (Direct .exe v1.0.4)
-        - Android APK (com.alika.android v1.0.4)
+        - Windows 10/11 (Direct .exe v2.0.0)
+        - Android APK (com.alika.android v2.0.0)
         - Official Website (alika-ai.vercel.app)
     validations:
       required: true
@@ -22,7 +22,7 @@ body:
     id: version
     attributes:
       label: App Version & OS Build
-      placeholder: "e.g., v1.0.4 on Windows 11 23H2 / Android 15 (POCO M6 Pro 5G)"
+      placeholder: "e.g., v2.0.0 on Windows 11 23H2 / Android 15 (POCO M6 Pro 5G)"
     validations:
       required: true
   - type: dropdown

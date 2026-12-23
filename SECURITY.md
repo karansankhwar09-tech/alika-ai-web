@@ -7,8 +7,8 @@ Only builds distributed through the verified channels below are official **ALIKA
 | Platform | Channel | Official Source |
 |---|---|---|
 | **Windows 10 / 11** | Microsoft Store (`Alika AI - Assistant`) | [Microsoft Store ID `9ND5HLW95F8M`](https://apps.microsoft.com/detail/9ND5HLW95F8M) |
-| **Windows 10 / 11** | Direct Installer (`Alika.AI.Setup.exe`) | [GitHub Releases (`Alika-ai-releases`)](https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/tag/v1.0.4) |
-| **Android 7.0+ (`minSdk 24`)** | Signed Direct APK (`com.alika.android`) | [alika-ai.vercel.app](https://alika-ai.vercel.app/public/downloads/ALIKA-AI-v1.0.4.apk) or [`ALIKA.apk` (`v1.0.4`)](https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/tag/v1.0.4) |
+| **Windows 10 / 11** | Direct Installer (`Alika.AI.Setup.exe`) | [GitHub Releases (`Alika-ai-releases`)](https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/tag/v2.0.0) |
+| **Android 7.0+ (`minSdk 24`)** | Signed Direct APK (`com.alika.android`) | [alika-ai.vercel.app](https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v2.0.0/ALIKA.apk) or [`ALIKA.apk` (`v2.0.0`)](https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/tag/v2.0.0) |
 
 ---
 
@@ -20,7 +20,7 @@ Send private security reports directly to:
 - **Email:** `karansankhwar09@gmail.com`
 
 Include where possible:
-1. Platform (`Windows MSIX`, `Windows NSIS .exe`, `Android .apk`, or `Website`) and exact version (`e.g. v1.0.4`).
+1. Platform (`Windows MSIX`, `Windows NSIS .exe`, `Android .apk`, or `Website`) and exact version (`e.g. v2.0.0`).
 2. Step-by-step reproduction notes or Proof of Concept.
 3. Whether the issue affects local loopback execution (`127.0.0.1:8765`), API key handling (`secrets.json`), Android native bridge/permissions, or optional Cloudflare Worker endpoints (`alika-cloud-backend.alika-brain.workers.dev`).
 
@@ -33,20 +33,20 @@ Include where possible:
 
 ---
 
-## Verifying Binary Checksums (`v1.0.4`)
+## Verifying Binary Checksums (`v2.0.0`)
 
 Before running downloaded installers outside the Microsoft Store, verify SHA-256 integrity:
 
 **Windows (`PowerShell`):**
 ```powershell
 Get-FileHash .\Alika.AI.Setup.exe -Algorithm SHA256
-# Expected: 72dafc0b90ff177e65c1bdf915537d44468de2744b9c2560e634549dc4ea2df7
+# Expected: 63744620a1b9b2bafbdd651f9f9382b2f4f1dabf1730c2699aaac68a36aba69f
 ```
 
 **Android APK (`sha256sum`):**
 ```bash
-sha256sum ALIKA-AI-v1.0.4.apk   # (or ALIKA.apk from GitHub Releases)
-# Expected: b00f934c9ed45baf813356210a5a49131336642877b3f28ea20c2f993b911db9
+sha256sum ALIKA.apk   # (or ALIKA.apk from GitHub Releases)
+# Expected: b2c1dbb5a28e1361f3e53a04879653e26958fc3c6ed098cf9442a97fc8d17674
 ```
 
 ---

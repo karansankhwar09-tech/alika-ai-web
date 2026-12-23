@@ -152,11 +152,11 @@ document.addEventListener('DOMContentLoaded', () => {
     if (isAndroidOrMobile && androidCta) {
       androidCta.classList.add('ring-2', 'ring-emerald-400/70');
       heroCtaZone.prepend(androidCta);
-      if (osBadge) osBadge.textContent = 'Android device detected • APK v1.0.5 prioritized';
+      if (osBadge) osBadge.textContent = 'Android device detected • APK v2.0.0 prioritized';
       if (navAndCta) navAndCta.classList.add('ring-1', 'ring-emerald-400/60');
     } else {
       if (winCta) winCta.classList.add('ring-1', 'ring-cyan-300/50');
-      if (osBadge) osBadge.textContent = 'Windows environment • Microsoft Store & .exe v1.0.5';
+      if (osBadge) osBadge.textContent = 'Windows environment • Microsoft Store & .exe v2.0.0';
       if (navWinCta) navWinCta.classList.add('ring-1', 'ring-cyan-300/60');
     }
   }
@@ -170,7 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         await navigator.share({
           title: 'ALIKA AI — Voice & Vision Companion',
-          text: 'Download ALIKA AI for Windows (Microsoft Store) or Android v1.0.5 APK:',
+          text: 'Download ALIKA AI for Windows (Microsoft Store) or Android v2.0.0 APK:',
           url: shareUrl
         });
         return;
@@ -895,7 +895,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // 11. v1.0.5 Release Notes Modal
+  // 11. v2.0.0 Release Notes Modal
   const releaseModal = document.getElementById('releaseNotesModal');
   const releaseClose = document.getElementById('releaseNotesCloseBtn');
   function openReleaseNotes() {
