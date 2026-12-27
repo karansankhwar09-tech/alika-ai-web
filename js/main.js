@@ -141,7 +141,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 4. OS-Aware Hero, Nav & Mobile Dock Highlighting + Share / Send to PC
-  const navWinCta = document.getElementById('navWindowsCta');
   const navAndCta = document.getElementById('navAndroidCta');
   const ua = navigator.userAgent || '';
   const isAndroidOrMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(ua);
@@ -157,7 +156,6 @@ document.addEventListener('DOMContentLoaded', () => {
     } else {
       if (winCta) winCta.classList.add('ring-1', 'ring-cyan-300/50');
       if (osBadge) osBadge.textContent = 'Windows environment • Microsoft Store & .exe v2.0.0';
-      if (navWinCta) navWinCta.classList.add('ring-1', 'ring-cyan-300/60');
     }
   }
 
