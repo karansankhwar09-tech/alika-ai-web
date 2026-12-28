@@ -1,3 +1,7 @@
+## [App v2.0.1] — 2026-12-28
+- Fixed double/echo voice audio, removed legacy 3D bloat & backdrop-blur lag, and added live web awareness, emotion appraisal, AudioWorklet, and hardened subprocesses.
+- **Windows .exe (312.51 MB, Alika.AI.Setup.exe):** `caa41aaad7fe5bf97edc4798d0a0a1b373a6d35d0e285420284153b159d6984f`
+- **Android .apk (6.38 MB, ALIKA.apk):** `75300100f6fc16ed2bcdbc3180144739cfd852906bcc9e908c9f28f4b9538b1b`
 # Changelog — ALIKA AI & Official Web Hub
 
 All release versions and checksums below are verified against [`karansankhwar09-tech/Alika-ai-releases`](https://github.com/karansankhwar09-tech/Alika-ai-releases/releases) and [`karansankhwar09-tech/alika-ai-web`](https://github.com/karansankhwar09-tech/alika-ai-web).

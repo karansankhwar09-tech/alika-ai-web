@@ -8,7 +8,7 @@
   <p>
     <a href="https://apps.microsoft.com/detail/9ND5HLW95F8M"><strong>Microsoft Store (9ND5HLW95F8M)</strong></a> &bull;
     <a href="https://alika-ai.vercel.app/"><strong>Official Website</strong></a> &bull;
-    <a href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/tag/v2.0.0"><strong>v2.0.0 Binary Releases</strong></a> &bull;
+    <a href="https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/tag/v2.0.1"><strong>v2.0.1 Binary Releases</strong></a> &bull;
     <a href="https://alika-ai.vercel.app/privacy.html"><strong>Privacy Policy</strong></a> &bull;
     <a href="https://alika-ai.vercel.app/terms.html"><strong>Terms of Service</strong></a>
   </p>
@@ -26,7 +26,7 @@
 | **System Doctor Vitals (`assets/ALIKA_DOCTOR_VITALS.png`)** | **5-Pillar Architecture (`assets/ALIKA_ARCHITECTURE_PILLARS.png`)** |
 | ![Windows System Doctor](assets/ALIKA_DOCTOR_VITALS.png) | ![ALIKA Architecture Pillars](assets/ALIKA_ARCHITECTURE_PILLARS.png) |
 
-### Android 15 Companion (`com.alika.android v2.0.0`, POCO M6 Pro 5G `1080x2460`)
+### Android 15 Companion (`com.alika.android v2.0.1`, POCO M6 Pro 5G `1080x2460`)
 
 | Home Console | Maarg Exam Study Hub | Optional Companion Sync UI |
 | :---: | :---: | :---: |
@@ -56,7 +56,7 @@ ALIKA AI separates local OS control, private credential storage, and real-time G
 
 ## Platform Comparison & Features
 
-| Capability | Windows 10 / 11 (`v2.0.0`) | Android (`v2.0.0`, API 24–36) |
+| Capability | Windows 10 / 11 (`v2.0.1`) | Android (`v2.0.1`, API 24–36) |
 |---|---|---|
 | **Distribution** | Microsoft Store (`9ND5HLW95F8M`) & Direct `.exe` | Signed Direct `.apk` (`PhonePe / Indus Appstore: In Review`) |
 | **Voice Conversation** | Gemini Live `wss://` (`Alt+M`), Voice Interrupt | Fullscreen Voice Overlay (`450ms Mic Guard`) |
@@ -68,13 +68,13 @@ ALIKA AI separates local OS control, private credential storage, and real-time G
 
 ---
 
-## Installation & Verified SHA-256 Checksums (`v2.0.0`)
+## Installation & Verified SHA-256 Checksums (`v2.0.1`)
 
 | Platform | Package / Channel | Exact Size | Verified SHA-256 Digest |
 |---|---|---|---|
 | **Windows (Recommended)** | [Microsoft Store — `Alika AI - Assistant`](https://apps.microsoft.com/detail/9ND5HLW95F8M) | MSIX Package | Store-signed (`9ND5HLW95F8M`) |
-| **Windows Direct** | [`Alika.AI.Setup.exe`](https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v2.0.0/Alika.AI.Setup.exe) | `345,548,824 B` (`~329 MB`) | `63744620a1b9b2bafbdd651f9f9382b2f4f1dabf1730c2699aaac68a36aba69f` |
-| **Android APK** | [`ALIKA.apk`](https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v2.0.0/ALIKA.apk) / [`ALIKA.apk`](https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/tag/v2.0.0) | `6,845,394 B` (`~6.53 MB`) | `b2c1dbb5a28e1361f3e53a04879653e26958fc3c6ed098cf9442a97fc8d17674` |
+| **Windows Direct** | [`Alika.AI.Setup.exe`](https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v2.0.1/Alika.AI.Setup.exe) | `312.51 MB` (`~313 MB`) | `caa41aaad7fe5bf97edc4798d0a0a1b373a6d35d0e285420284153b159d6984f` |
+| **Android APK** | [`ALIKA.apk`](https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v2.0.1/ALIKA.apk) / [`ALIKA.apk`](https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/tag/v2.0.1) | `6.38 MB` (`~6.38 MB`) | `75300100f6fc16ed2bcdbc3180144739cfd852906bcc9e908c9f28f4b9538b1b` |
 
 **Verify Checksums Locally:**
 ```powershell
@@ -105,7 +105,7 @@ sha256sum ALIKA.apk
 
 See the full copy-paste pack for both `alika-ai-web` and `Alika-ai-releases` plus profile bio in [`docs/GITHUB_PRESENCE_GUIDE.md`](docs/GITHUB_PRESENCE_GUIDE.md):
 
-- **Description (`alika-ai-web`):** `ALIKA AI v2.0.0 — Local-first multimodal voice & vision AI companion for Windows (Microsoft Store 9ND5HLW95F8M) & Android, powered by Gemini Live & BYOK.`
+- **Description (`alika-ai-web`):** `ALIKA AI v2.0.1 — Local-first multimodal voice & vision AI companion for Windows (Microsoft Store 9ND5HLW95F8M) & Android, powered by Gemini Live & BYOK.`
 - **Website Homepage:** `https://alika-ai.vercel.app/`
 - **Recommended Repository Topics:** `alika-ai`, `gemini-live`, `ai-assistant`, `voice-assistant`, `multimodal-ai`, `windows-app`, `android-app`, `microsoft-store`, `byok`, `local-first`, `sqlite`, `productivity`, `study-assistant`, `desktop-companion`, `vercel`
 - **Social Preview Upload Image (GitHub Settings -> Options -> Social Preview):** Upload [`docs/assets/alika-github-social-preview.png`](docs/assets/alika-github-social-preview.png) (`1280x640` PNG).

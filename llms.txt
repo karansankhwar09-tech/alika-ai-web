@@ -20,11 +20,11 @@
 - **GitHub Web Hub & Docs:** https://github.com/karansankhwar09-tech/alika-ai-web
 - **GitHub Release Binaries & SHA-256 Archive:** https://github.com/karansankhwar09-tech/Alika-ai-releases
 
-## Official Releases (v2.0.0)
+## Official Releases (v2.0.1)
 - **Website Hub:** https://alika-ai.vercel.app/
 - **Windows Microsoft Store (`Alika AI - Assistant`):** https://apps.microsoft.com/detail/9ND5HLW95F8M
-- **Windows Standalone Installer (`Alika.AI.Setup.exe`, 345,548,824 B):** https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v2.0.0/Alika.AI.Setup.exe
-- **Android Companion APK (`ALIKA.apk`, 6,845,394 B, `com.alika.android`):** https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v2.0.0/ALIKA.apk
+- **Windows Standalone Installer (`Alika.AI.Setup.exe`, 312.51 MB):** https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v2.0.1/Alika.AI.Setup.exe
+- **Android Companion APK (`ALIKA.apk`, 6.38 MB, `com.alika.android`):** https://github.com/karansankhwar09-tech/Alika-ai-releases/releases/download/v2.0.1/ALIKA.apk
 - **Android Appstore Status:** PhonePe / Indus Appstore listing is currently In Review.
 
 ## Technical Publications
