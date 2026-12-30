@@ -53,8 +53,8 @@
   }
   </script>
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Built Tailwind CSS (3.4) -->
+  <link rel="stylesheet" href="css/tailwind.css?v=1">
   <!-- Lucide Icons (Pinned exact version) -->
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
 
@@ -63,31 +63,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <script>
-    if (typeof tailwind !== 'undefined') {
-      tailwind.config = {
-        darkMode: 'class',
-        theme: {
-          extend: {
-            fontFamily: {
-              sans: ['Plus Jakarta Sans', 'sans-serif'],
-              mono: ['JetBrains Mono', 'monospace'],
-            },
-            colors: {
-              brand: {
-                cyan: '#00d9f9',
-                mint: '#34f5c5',
-                blue: '#3b82f6',
-                indigo: '#6366f1',
-                void: '#030712',
-                console: '#0b1224',
-              }
-            }
-          }
-        }
-      };
-    }
-  </script>
+
 
   <!-- Modular Stylesheets -->
   <link rel="stylesheet" href="css/main.css?v=20261208d">
