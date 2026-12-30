@@ -233,7 +233,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const orbStateData = {
     idle: { badge: 'State: Idle (Passive Baseline)', color: 'text-cyan-400', desc: 'Simulation: Dedicated idle loop (assets/idle.mp4). Calm daylight/midnight posture with soft cyan aura.' },
     listening: { badge: 'State: Listening (Audio Input)', color: 'text-emerald-400', desc: 'Simulation: Dedicated listening loop (assets/listening.mp4). Attentive expression tuned to voice input.' },
-    thinking: { badge: 'State: Thinking (Reasoning Core)', color: 'text-purple-400', desc: 'Simulation: Dedicated thinking loop (assets/thinking.mp4). Multi-step reasoning & tool synthesis state.' },
+    thinking: { badge: 'State: Thinking (Reasoning Core)', color: 'text-cyan-300', desc: 'Simulation: Dedicated thinking loop (assets/thinking.mp4). Multi-step reasoning & tool synthesis state.' },
     speaking: { badge: 'State: Speaking (Barge-In Audio)', color: 'text-sky-400', desc: 'Simulation: Dedicated speaking loop (assets/speaking.mp4). Natural vocal expression during Gemini Live output.' },
     seeing: { badge: 'State: Seeing (Screen Vision)', color: 'text-amber-400', desc: 'Simulation: Dedicated seeing loop (assets/seeing.mp4). Active perception state when inspecting screens or cameras.' },
     acting: { badge: 'State: Acting (Win32 Agent)', color: 'text-rose-400', desc: 'Simulation: Dedicated acting loop (assets/acting.mp4). Focused execution posture for :8765 Windows automation.' }
@@ -564,7 +564,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
             <span>ALIKA NOTCH &bull; Executing 2 Windows Actions</span>
           </div>
-          <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">Simulation</span>
+          <span class="text-xs font-mono px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">Simulation</span>
         </div>
         <div class="space-y-2 text-xs font-mono">
           <div class="p-2.5 rounded-lg bg-black/50 border border-emerald-500/25 flex items-center justify-between">
@@ -582,10 +582,10 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Alt+Q Screen Vision • Live Code Debugger',
       subtitle: 'Simulation • Volatile RAM Capture + Gemini Live',
       html: `
-        <div class="p-3 rounded-xl bg-rose-950/30 border border-rose-500/30 font-mono text-[11px] mb-3 overflow-x-auto">
+        <div class="p-3 rounded-xl bg-rose-950/30 border border-rose-500/30 font-mono text-xs mb-3 overflow-x-auto">
           <div class="text-slate-400 mb-1">server.ts &bull; Captured via Alt+Q</div>
           <div class="text-slate-300">18  const session = await connectGeminiLive();</div>
-          <div class="bg-rose-500/20 text-rose-200 px-2 py-0.5 rounded border-l-2 border-rose-400">19  session.sendAudio(null); // TypeError: Cannot read properties of null (byteLength)</div>
+          <div class="bg-rose-500/20 text-rose-200 px-2 py-0.5 rounded border border-rose-400/50">19  session.sendAudio(null); // TypeError: Cannot read properties of null (byteLength)</div>
         </div>
         <div class="p-3 rounded-xl bg-black/50 border border-cyan-500/25 text-xs text-slate-200 leading-relaxed">
           <strong class="text-cyan-300 block mb-1">ALIKA AI Explanation (Simulation):</strong>
@@ -600,12 +600,12 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30">
             <div class="text-amber-300 font-bold mb-1">Pomodoro Timer Active</div>
             <div class="text-2xl font-black text-white">20:00</div>
-            <div class="text-[11px] text-slate-300 mt-1">Focus lock enabled in Dynamic Notch</div>
+            <div class="text-xs text-slate-300 mt-1">Focus lock enabled in Dynamic Notch</div>
           </div>
           <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-1.5">
             <div class="text-emerald-300 font-bold">Daily Target &amp; Scratchpad</div>
             <div class="text-slate-200">[ ] SSC CGL: Quantitative Aptitude (50 Qs)</div>
-            <div class="text-slate-400 text-[11px]">Saved to local targets &amp; Notch Notes</div>
+            <div class="text-slate-400 text-xs">Saved to local targets &amp; Notch Notes</div>
           </div>
         </div>`
     }
@@ -640,7 +640,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const replyBox = document.createElement('div');
       replyBox.className = 'p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-slate-100';
       const badge = document.createElement('span');
-      badge.className = 'inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[10px] font-bold mr-2';
+      badge.className = 'inline-block px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-xs font-bold mr-2';
       badge.textContent = 'Simulation';
       const txt = document.createTextNode('This is a simulation. Install ALIKA on Windows or Android to run real commands.');
       replyBox.appendChild(badge);
@@ -672,7 +672,7 @@ document.addEventListener('DOMContentLoaded', () => {
       left.className = 'font-bold';
       left.textContent = data[0];
       const right = document.createElement('span');
-      right.className = 'px-2 py-0.5 rounded-full bg-slate-900 text-cyan-300 text-[10px]';
+      right.className = 'px-2 py-0.5 rounded-full bg-slate-900 text-cyan-300 text-xs';
       right.textContent = data[1];
       notchSimDisplay.appendChild(left);
       notchSimDisplay.appendChild(right);

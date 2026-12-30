@@ -1,29 +1,37 @@
-/* ALIKA premium layer: quiet midnight, one glow (the character). Delete the <link> to undo. */
-:root{--ink:#050914;--pearl:#f4f6fb;--mist:#a9b4c9;--line:rgba(196,210,255,.12);--ice:#a8dcff}
-body.midnight-canvas{background:var(--ink)!important}
+/* ALIKA Midnight to Dawn design layer: flat obsidian, hairline borders, one ice-cyan accent. */
+:root{--ink:#050914;--surface:#080e1d;--card:#0b1223;--pearl:#f8fafc;--mist:#a9b4c9;--muted:#94a3b8;--line:rgba(196,210,255,.12);--ice:#a8dcff}
+body.midnight-canvas{background:var(--ink)!important;background-image:none!important;font-family:'Instrument Sans',system-ui,sans-serif!important;color:var(--pearl)}
+#hero{background:var(--ink)!important;background-image:none!important}
+#hero::before{display:none!important}
+#heroCharacterStage::before{display:none!important}
 #hero h1,#hero h1 *{background:none!important;-webkit-text-fill-color:var(--pearl)!important;color:var(--pearl)!important;font-weight:600!important;text-shadow:none!important}
 #hero h1{letter-spacing:-.035em;line-height:1.08!important}
 #hero .telemetry-strip,#heroOsDetectBadge{display:none!important}
-#hero h1+p{background:none!important;-webkit-text-fill-color:var(--ice);font-size:1.15rem!important;font-weight:500!important}
+#hero h1+p{background:none!important;-webkit-text-fill-color:var(--ice)!important;color:var(--ice)!important;font-size:1.15rem!important;font-weight:500!important}
 #hero h1+p+p{color:var(--mist)!important;font-weight:400!important}
 section[id]{border-color:var(--line)!important}
-section h2{font-weight:600!important;letter-spacing:-.025em;color:var(--pearl);text-wrap:balance}
+section h2{font-weight:600!important;letter-spacing:-.025em;color:var(--pearl)!important;text-wrap:balance}
 section p{text-wrap:pretty}
-.font-mono:not(code){font-family:'Plus Jakarta Sans',system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
-.animate-ping{display:none}
+.font-mono:not(code){font-family:'Instrument Sans',system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
+.animate-ping,.animate-pulse{animation:none!important}
+.animate-ping{display:none!important}
 #hero a,#hero button{border-radius:12px!important;box-shadow:none!important}
 #heroCtaZone>*:hover{border-color:var(--ice)!important}
 :focus-visible{outline:2px solid var(--ice);outline-offset:3px}
-@media(min-width:768px){section[id]:not(#hero){padding-block:7rem}}
+::selection{background:rgba(168,220,255,.22);color:var(--pearl)}
+@media(min-width:768px){section[id]:not(#hero){padding-block:6rem}}
 
-/* whole page */
+/* whole page: flat, high-contrast, zero colored glows */
 section span.rounded-full:has(+h2){display:none}
-section h2,section h2 *{background:none!important;-webkit-text-fill-color:var(--pearl)!important;text-shadow:none!important}
+section h2,section h2 *{background:none!important;-webkit-text-fill-color:var(--pearl)!important;color:var(--pearl)!important;text-shadow:none!important}
 section h2{font-size:clamp(1.9rem,3.6vw,2.75rem)!important;line-height:1.15!important}
-section[id]:not(#hero){background:transparent!important}
-section[id]:nth-of-type(even):not(#hero){background:#080e1d!important}
-.glass-card{background:#0b1223!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:none!important;backdrop-filter:none!important}
-.glow-cyan{box-shadow:none!important}
+section[id]:not(#hero){background:var(--ink)!important;background-image:none!important}
+section[id]:nth-of-type(even):not(#hero){background:var(--surface)!important;background-image:none!important}
+.glass-card,.fx-glass-card,.bento-tile,.feedback-card,.giscus-mount-card{background:var(--card)!important;background-image:none!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 8px 24px rgba(0,0,0,.28)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.glass-card .glass-card,.bento-tile .glass-card,.glass-card [class*="rounded-"][class*="border"]:not(button):not(a):not(input):not(select):not(textarea):not(span):not(img){box-shadow:none!important}
+.glow-cyan,.glow-btn,.ms-store-btn{box-shadow:none!important}
 section a.rounded-xl,section button.rounded-xl,section a.rounded-2xl,section button.rounded-2xl{border-radius:12px!important;box-shadow:none!important}
 .font-black{font-weight:700!important}
+.text-slate-500{color:var(--muted)!important}
+.vision-screen-wrapper{padding:12px!important}
 .hidden{display:none!important}

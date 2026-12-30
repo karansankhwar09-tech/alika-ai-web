@@ -1,4 +1,4 @@
-// Live GitHub Discussions (Giscus) Integration
+// Live GitHub Discussions (Giscus) Integration with safe error handling
 const GISCUS_CONFIG = {
   repo: "karansankhwar09-tech/alika-ai-web",
   repoId: "R_kgDOUqWz1g",
@@ -14,12 +14,35 @@ const GISCUS_CONFIG = {
   loading: "lazy"
 };
 
+function restoreGiscusFallback(placeholder) {
+  if (!placeholder) return;
+  placeholder.style.display = "block";
+}
+
 function initGiscus() {
   const thread = document.getElementById("giscus-thread");
   const placeholder = document.getElementById("giscus-placeholder");
   if (!thread || !GISCUS_CONFIG.repoId || !GISCUS_CONFIG.categoryId) return;
 
-  if (placeholder) placeholder.style.display = "none";
+  // Keep graceful fallback visible if Giscus cannot reach GitHub or returns empty JSON
+  window.addEventListener("message", function(event) {
+    if (event.origin !== "https://giscus.app") return;
+    const data = event.data && event.data.giscus;
+    if (data && data.error) {
+      const msg = String(data.error);
+      if (/unexpected end of json|failed to execute 'json'|network|fetch/i.test(msg)) {
+        const frame = thread.querySelector("iframe.giscus-frame");
+        if (frame) frame.remove();
+        restoreGiscusFallback(placeholder);
+      }
+    }
+  });
+
+  // Only attempt remote Giscus embed on http(s) origins where cross-origin frames work cleanly
+  if (window.location.protocol !== "http:" && window.location.protocol !== "https:") {
+    restoreGiscusFallback(placeholder);
+    return;
+  }
 
   const s = document.createElement("script");
   s.src = "https://giscus.app/client.js";
@@ -38,8 +61,13 @@ function initGiscus() {
   s.crossOrigin = "anonymous";
   s.async = true;
 
+  s.onload = function() {
+    if (placeholder && thread.querySelector("iframe.giscus-frame")) {
+      placeholder.style.display = "none";
+    }
+  };
   s.onerror = function() {
-    if (placeholder) placeholder.style.display = "block";
+    restoreGiscusFallback(placeholder);
   };
 
   thread.appendChild(s);
