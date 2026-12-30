@@ -26,3 +26,4 @@ section[id]:nth-of-type(even):not(#hero){background:#080e1d!important}
 .glow-cyan{box-shadow:none!important}
 section a.rounded-xl,section button.rounded-xl,section a.rounded-2xl,section button.rounded-2xl{border-radius:12px!important;box-shadow:none!important}
 .font-black{font-weight:700!important}
+.hidden{display:none!important}
