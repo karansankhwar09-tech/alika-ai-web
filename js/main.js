@@ -1352,3 +1352,66 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 });
+// ── Midnight to Dawn: Delegated Cursor Specular Spotlight & Scroll Choreography ──
+document.addEventListener('DOMContentLoaded', () => {
+  const prefersReduced = () =>
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isCalm = () =>
+    document.documentElement.classList.contains('calm-mode');
+  const canHover = () =>
+    window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  const cardSelector = '.glass-card, .bento-tile, .bento-card, .signal-channel-card, .roadmap-col, .android-frame';
+  const cards = Array.from(document.querySelectorAll(cardSelector));
+  cards.forEach((el) => el.classList.add('alika-spotlight'));
+
+  // Single delegated pointermove listener (auto-disabled on touch & Calm Mode)
+  let activeSpotCard = null;
+  document.addEventListener(
+    'pointermove',
+    (e) => {
+      if (!canHover() || isCalm() || prefersReduced()) return;
+      const card = e.target && e.target.closest ? e.target.closest('.alika-spotlight') : null;
+      if (activeSpotCard && activeSpotCard !== card) {
+        activeSpotCard.style.setProperty('--spot-opacity', '0');
+      }
+      activeSpotCard = card;
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mx', `${(e.clientX - rect.left).toFixed(1)}px`);
+      card.style.setProperty('--my', `${(e.clientY - rect.top).toFixed(1)}px`);
+      card.style.setProperty('--spot-opacity', '1');
+    },
+    { passive: true }
+  );
+
+  // Clean IntersectionObserver scroll reveals (18px lift, 60ms sibling stagger, capped)
+  if (prefersReduced() || isCalm() || typeof IntersectionObserver === 'undefined') return;
+  const revealTargets = Array.from(
+    document.querySelectorAll(
+      'section:not(#hero) .bento-tile, section:not(#hero) .gallery-grid-item:not(.hidden), section:not(#hero) .signal-channel-card, section:not(#hero) .roadmap-col, section:not(#hero) .glass-card'
+    )
+  ).filter((el) => el.getBoundingClientRect().top > window.innerHeight * 0.9);
+
+  if (!revealTargets.length) return;
+  const siblingIndex = new Map();
+  revealTargets.forEach((el) => {
+    const parent = el.parentElement;
+    const idx = siblingIndex.get(parent) || 0;
+    siblingIndex.set(parent, idx + 1);
+    el.style.setProperty('--reveal-delay', `${Math.min(idx * 60, 240)}ms`);
+    el.classList.add('alika-reveal');
+  });
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -40px 0px' }
+  );
+  revealTargets.forEach((el) => io.observe(el));
+});

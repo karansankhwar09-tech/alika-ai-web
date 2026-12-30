@@ -1,37 +1,394 @@
-/* ALIKA Midnight to Dawn design layer: flat obsidian, hairline borders, one ice-cyan accent. */
-:root{--ink:#050914;--surface:#080e1d;--card:#0b1223;--pearl:#f8fafc;--mist:#a9b4c9;--muted:#94a3b8;--line:rgba(196,210,255,.12);--ice:#a8dcff}
-body.midnight-canvas{background:var(--ink)!important;background-image:none!important;font-family:'Instrument Sans',system-ui,sans-serif!important;color:var(--pearl)}
-#hero{background:var(--ink)!important;background-image:none!important}
-#hero::before{display:none!important}
-#heroCharacterStage::before{display:none!important}
-#hero h1,#hero h1 *{background:none!important;-webkit-text-fill-color:var(--pearl)!important;color:var(--pearl)!important;font-weight:600!important;text-shadow:none!important}
-#hero h1{letter-spacing:-.035em;line-height:1.08!important}
-#hero .telemetry-strip,#heroOsDetectBadge{display:none!important}
-#hero h1+p{background:none!important;-webkit-text-fill-color:var(--ice)!important;color:var(--ice)!important;font-size:1.15rem!important;font-weight:500!important}
-#hero h1+p+p{color:var(--mist)!important;font-weight:400!important}
-section[id]{border-color:var(--line)!important}
-section h2{font-weight:600!important;letter-spacing:-.025em;color:var(--pearl)!important;text-wrap:balance}
-section p{text-wrap:pretty}
-.font-mono:not(code){font-family:'Instrument Sans',system-ui,sans-serif!important;letter-spacing:0!important;text-transform:none!important}
-.animate-ping,.animate-pulse{animation:none!important}
-.animate-ping{display:none!important}
-#hero a,#hero button{border-radius:12px!important;box-shadow:none!important}
-#heroCtaZone>*:hover{border-color:var(--ice)!important}
-:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
-::selection{background:rgba(168,220,255,.22);color:var(--pearl)}
-@media(min-width:768px){section[id]:not(#hero){padding-block:6rem}}
+/* ALIKA AI — Midnight to Dawn (Final Craft Layer)
+ * 4-step obsidian luminance ladder, architectural hero grid, top horizon sheen,
+ * cursor-tracking specular spotlight, scroll reveals, and tactile hardware rims.
+ */
+:root {
+  color-scheme: dark;
+  --bg-canvas: #090d16;
+  --bg-band: #0f1522;
+  --bg-card: #141c2d;
+  --bg-hover: #1b253a;
+  --ink: #090d16;
+  --surface: #0f1522;
+  --card: #141c2d;
+  --pearl: #f8fafc;
+  --mist: #a9b4c9;
+  --muted: #94a3b8;
+  --line: rgba(255, 255, 255, 0.08);
+  --line-spec: rgba(255, 255, 255, 0.11);
+  --ice: #a8dcff;
+  --cta-cyan: #22d3ee;
+  --cta-ink: #040812;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
 
-/* whole page: flat, high-contrast, zero colored glows */
-section span.rounded-full:has(+h2){display:none}
-section h2,section h2 *{background:none!important;-webkit-text-fill-color:var(--pearl)!important;color:var(--pearl)!important;text-shadow:none!important}
-section h2{font-size:clamp(1.9rem,3.6vw,2.75rem)!important;line-height:1.15!important}
-section[id]:not(#hero){background:var(--ink)!important;background-image:none!important}
-section[id]:nth-of-type(even):not(#hero){background:var(--surface)!important;background-image:none!important}
-.glass-card,.fx-glass-card,.bento-tile,.feedback-card,.giscus-mount-card{background:var(--card)!important;background-image:none!important;border:1px solid var(--line)!important;border-radius:18px!important;box-shadow:0 8px 24px rgba(0,0,0,.28)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-.glass-card .glass-card,.bento-tile .glass-card,.glass-card [class*="rounded-"][class*="border"]:not(button):not(a):not(input):not(select):not(textarea):not(span):not(img){box-shadow:none!important}
-.glow-cyan,.glow-btn,.ms-store-btn{box-shadow:none!important}
-section a.rounded-xl,section button.rounded-xl,section a.rounded-2xl,section button.rounded-2xl{border-radius:12px!important;box-shadow:none!important}
-.font-black{font-weight:700!important}
-.text-slate-500{color:var(--muted)!important}
-.vision-screen-wrapper{padding:12px!important}
-.hidden{display:none!important}
+html, body {
+  background-color: var(--bg-canvas) !important;
+  color: var(--pearl);
+}
+
+body.midnight-canvas {
+  background: var(--bg-canvas) !important;
+  background-image: none !important;
+  font-family: 'Instrument Sans', system-ui, sans-serif !important;
+  color: var(--pearl);
+}
+
+/* ── Midnight to Dawn Hero & Install Console Atmosphere ────────────────── */
+#hero, #download {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--bg-canvas) !important;
+  background-image: none !important;
+}
+
+#hero::before, #download::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 62% at 50% 18%, #000 32%, transparent 82%);
+  mask-image: radial-gradient(ellipse 80% 62% at 50% 18%, #000 32%, transparent 82%);
+}
+
+#hero::after, #download::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: min(440px, 55vh);
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(34, 211, 238, 0.16) 0%, rgba(168, 220, 255, 0.09) 48%, rgba(245, 158, 11, 0.10) 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.35) 38%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, rgba(0, 0, 0, 0.35) 38%, transparent 100%);
+}
+
+#download::after {
+  height: 220px;
+  opacity: 0.65;
+}
+
+#hero > *, #download > * {
+  position: relative;
+  z-index: 1;
+}
+
+#heroCharacterStage::before {
+  display: none !important;
+}
+
+/* ── Commanding Hero Typography & CTAs ─────────────────────────────────── */
+#hero h1, #hero h1 * {
+  background: none !important;
+  -webkit-text-fill-color: var(--pearl) !important;
+  color: var(--pearl) !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+
+#hero h1 {
+  font-size: clamp(2.7rem, 5.4vw, 4.4rem) !important;
+  letter-spacing: -0.035em !important;
+  line-height: 1.05 !important;
+  text-wrap: balance;
+}
+
+#hero .telemetry-strip, #heroOsDetectBadge {
+  display: none !important;
+}
+
+#hero h1 + p {
+  background: none !important;
+  -webkit-text-fill-color: var(--ice) !important;
+  color: var(--ice) !important;
+  font-size: 1.15rem !important;
+  font-weight: 500 !important;
+}
+
+#hero h1 + p + p {
+  color: var(--mist) !important;
+  font-weight: 400 !important;
+}
+
+/* High-impact primary CTA (#22d3ee / #040812 ink) + frosted secondary CTA */
+#hero a, #hero button {
+  border-radius: 12px !important;
+  transition: transform 180ms var(--ease-out-expo), background-color 180ms var(--ease-out-expo), border-color 180ms var(--ease-out-expo), box-shadow 180ms var(--ease-out-expo);
+}
+
+#heroCtaZone > .glow-btn,
+.floating-nav .glow-btn {
+  background: var(--cta-cyan) !important;
+  color: var(--cta-ink) !important;
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.42), 0 8px 24px rgba(0, 0, 0, 0.34) !important;
+}
+
+#heroCtaZone > .glow-btn *,
+.floating-nav .glow-btn * {
+  color: var(--cta-ink) !important;
+}
+
+#heroCtaZone > .glow-btn:hover,
+.floating-nav .glow-btn:hover {
+  background: #67e8f9 !important;
+  transform: translateY(-1px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 12px 28px rgba(0, 0, 0, 0.42) !important;
+}
+
+#heroCtaZone > a:not(.glow-btn):not(.ms-store-btn),
+#heroCtaZone > button {
+  background: rgba(20, 28, 45, 0.72) !important;
+  backdrop-filter: blur(8px) !important;
+  -webkit-backdrop-filter: blur(8px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.11) !important;
+  color: var(--pearl) !important;
+}
+
+#heroCtaZone > a:not(.glow-btn):not(.ms-store-btn):hover,
+#heroCtaZone > button:hover {
+  background: rgba(27, 37, 58, 0.88) !important;
+  border-color: rgba(168, 220, 255, 0.45) !important;
+  transform: translateY(-1px);
+}
+
+#heroCtaZone > .ms-store-btn {
+  background: #f8fafc !important;
+  color: #040812 !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 8px 24px rgba(0, 0, 0, 0.32) !important;
+}
+
+#heroCtaZone > .ms-store-btn:hover {
+  transform: translateY(-1px);
+}
+
+/* Deeply framed 3D elevated Hero Desktop Preview bezel */
+#hero .perspective > .glass-card {
+  background: linear-gradient(180deg, #1b253a 0%, #141c2d 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 22px !important;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    0 32px 72px rgba(0, 0, 0, 0.6),
+    0 8px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+/* ── Alternating 4-Step Obsidian Section Bands & Center-Fading Dividers ─ */
+section[id] {
+  border-top: 0 !important;
+  position: relative;
+}
+
+section[id]:not(#hero)::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(100%, 84rem);
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.14) 50%, transparent 100%);
+  pointer-events: none;
+  z-index: 2;
+}
+
+section[id]:not(#hero):not(#download) {
+  background: var(--bg-canvas) !important;
+  background-image: none !important;
+}
+
+section[id]:nth-of-type(even):not(#hero):not(#download) {
+  background: var(--bg-band) !important;
+  background-image: none !important;
+}
+
+@media (min-width: 768px) {
+  section[id]:not(#hero) {
+    padding-block: 6rem;
+  }
+}
+
+/* ── Typography & Accessibility Floor ──────────────────────────────────── */
+section span.rounded-full:has(+h2) { display: none; }
+
+section h2, section h2 * {
+  background: none !important;
+  -webkit-text-fill-color: var(--pearl) !important;
+  color: var(--pearl) !important;
+  text-shadow: none !important;
+}
+
+section h2 {
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.025em !important;
+  line-height: 1.15 !important;
+  text-wrap: balance;
+}
+
+section p { text-wrap: pretty; }
+
+.font-mono:not(code) {
+  font-family: 'Instrument Sans', system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+
+.font-black { font-weight: 700 !important; }
+.text-slate-500 { color: var(--muted) !important; }
+.animate-ping, .animate-pulse { animation: none !important; }
+.animate-ping { display: none !important; }
+
+:focus-visible { outline: 2px solid var(--ice); outline-offset: 3px; }
+::selection { background: rgba(168, 220, 255, 0.24); color: var(--pearl); }
+
+/* ── Tactile Hardware Cards + Specular Top Rim ─────────────────────────── */
+.glass-card,
+.fx-glass-card,
+.bento-tile,
+.bento-card,
+.signal-channel-card,
+.roadmap-col,
+.feedback-card,
+.giscus-mount-card {
+  position: relative;
+  background: var(--bg-card) !important;
+  background-image: none !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 1px 0 var(--line-spec), 0 12px 32px rgba(0, 0, 0, 0.34) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  transition: background-color 220ms var(--ease-out-expo), border-color 220ms var(--ease-out-expo), box-shadow 220ms var(--ease-out-expo);
+}
+
+.glass-card:hover,
+.bento-tile:hover,
+.bento-card:hover,
+.signal-channel-card:hover,
+.roadmap-col:hover {
+  background: var(--bg-hover) !important;
+  border-color: rgba(255, 255, 255, 0.14) !important;
+}
+
+/* Floating modals lift cleanly to step 4 */
+.glass-modal-backdrop > div {
+  background: var(--bg-hover) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 28px 70px rgba(0, 0, 0, 0.58) !important;
+}
+
+/* ── Overdrive: Cursor-Tracking Specular Spotlight ─────────────────────── */
+.alika-spotlight {
+  position: relative;
+  overflow: hidden;
+  --mx: 50%;
+  --my: 0%;
+  --spot-opacity: 0;
+}
+
+.alika-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 2;
+  opacity: var(--spot-opacity);
+  transition: opacity 260ms var(--ease-out-expo);
+  background: radial-gradient(
+    360px circle at var(--mx) var(--my),
+    rgba(168, 220, 255, 0.10),
+    rgba(255, 255, 255, 0.03) 38%,
+    transparent 70%
+  );
+}
+
+.alika-spotlight:hover {
+  --spot-opacity: 1;
+}
+
+html.calm-mode .alika-spotlight::after {
+  display: none !important;
+}
+
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .alika-spotlight::after { display: none !important; }
+}
+
+/* ── Scroll Choreography (IntersectionObserver + progressive fallback) ── */
+.alika-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 560ms var(--ease-out-expo),
+    transform 560ms var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.alika-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+html.calm-mode .alika-reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .alika-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── Tactile Press & Screenshot Rim Framing ────────────────────────────── */
+button:not(:disabled):active,
+a.rounded-xl:active,
+a.rounded-2xl:active,
+.glow-btn:active,
+.ms-store-btn:active,
+.neon-btn:active {
+  transform: scale(0.98) !important;
+  transition-duration: 100ms !important;
+}
+
+.zoomable-img-wrapper,
+.feature-visual {
+  border: 1px solid rgba(255, 255, 255, 0.10) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.vision-screen-wrapper { padding: 12px !important; }
+
+.floating-nav {
+  background: rgba(15, 21, 34, 0.88) !important;
+  backdrop-filter: blur(12px) !important;
+  -webkit-backdrop-filter: blur(12px) !important;
+  border: 1px solid rgba(255, 255, 255, 0.11) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 14px 36px rgba(0, 0, 0, 0.42) !important;
+}
+
+.fx-dawn-gate {
+  background: var(--bg-canvas) !important;
+  background-image: none !important;
+  border-top: 1px solid var(--line) !important;
+}
+
+.hidden { display: none !important; }
