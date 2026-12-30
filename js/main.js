@@ -1328,3 +1328,27 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 });
+
+// Gallery progressive disclosure (6 items initially + Show more)
+document.addEventListener('DOMContentLoaded', () => {
+  const showMoreBtn = document.getElementById('galleryShowMoreBtn');
+  if (!showMoreBtn) return;
+  const extras = Array.from(document.querySelectorAll('.gallery-extra'));
+  let expanded = false;
+  showMoreBtn.addEventListener('click', () => {
+    expanded = !expanded;
+    extras.forEach((el) => el.classList.toggle('hidden', !expanded));
+    showMoreBtn.textContent = expanded ? 'Show less' : `Show more (${extras.length} more)`;
+  });
+  document.querySelectorAll('.gallery-filter-pill').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      if (pill.getAttribute('data-filter') !== 'all') {
+        extras.forEach((el) => el.classList.remove('hidden'));
+        showMoreBtn.classList.add('hidden');
+      } else {
+        extras.forEach((el) => el.classList.toggle('hidden', !expanded));
+        showMoreBtn.classList.remove('hidden');
+      }
+    });
+  });
+});
