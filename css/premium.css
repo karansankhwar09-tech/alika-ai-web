@@ -8,13 +8,11 @@
 
 html, body { background-color: #070b10; }
 body.midnight-canvas {
-  background-image:
-    radial-gradient(ellipse at 75% 5%, rgba(30, 110, 129, .16), transparent 32rem),
-    linear-gradient(180deg, #070b10 0%, #0a1018 45%, #080c12 100%);
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background-image: none;
+  font-family: "Instrument Sans", system-ui, sans-serif;
 }
 .fx-sky-backdrop {
-  background: radial-gradient(ellipse at 65% 4%, rgba(72, 139, 153, .07), transparent 55%);
+  background-image: none;
 }
 .floating-nav-container { top: 16px; padding-inline: clamp(12px, 3vw, 48px); }
 .floating-nav {
@@ -36,7 +34,7 @@ body.midnight-canvas {
   background: #f1f6f7;
   color: #10171c;
   border: 1px solid #fff;
-  box-shadow: 0 5px 24px rgba(178, 234, 242, .13);
+  box-shadow: none;
 }
 .floating-nav .glow-btn:hover, #heroCtaZone .glow-btn:hover { background: #c9f5f7; }
 
@@ -44,10 +42,7 @@ body.midnight-canvas {
   isolation: isolate;
   padding-top: clamp(112px, 11vw, 160px);
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 76% 44%, rgba(33, 119, 137, .25), transparent 34%),
-    radial-gradient(ellipse at 46% 8%, rgba(139, 176, 188, .07), transparent 45%),
-    linear-gradient(160deg, #090e14 0%, #080e16 55%, #0a1018 100%);
+  background-image: none;
 }
 #hero::before {
   content: "";
@@ -56,10 +51,7 @@ body.midnight-canvas {
   z-index: -1;
   pointer-events: none;
   opacity: .38;
-  background-image:
-    radial-gradient(1px 1px at 18px 29px, #a8cbd2 45%, transparent 70%),
-    radial-gradient(1px 1px at 91px 74px, #7798a5 45%, transparent 70%),
-    radial-gradient(1px 1px at 137px 12px, #c0d7dc 45%, transparent 70%);
+  background-image: none;
   background-size: 173px 137px, 227px 191px, 283px 239px;
   mask-image: linear-gradient(#000, transparent 95%);
 }
@@ -94,9 +86,9 @@ body.midnight-canvas {
 #hero .hero-highlight {
   color: #a7edf2;
   background: linear-gradient(105deg, #edfafa 0%, #8adbe5 65%, #65c7d5 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  
+  
+  -webkit-text-fill-color: #f8fafc;
 }
 .premium-hero-copy > p:nth-of-type(1) {
   margin: 18px 0 0;
@@ -134,7 +126,7 @@ body.midnight-canvas {
   background: #f1f6f7;
   color: #10171c;
   border: 1px solid #fff;
-  box-shadow: 0 5px 24px rgba(178, 234, 242, .13);
+  box-shadow: none;
 }
 #heroCtaZone > .glow-btn {
   background: #15232d;
@@ -152,7 +144,7 @@ body.midnight-canvas {
 .premium-hero-copy > p:nth-of-type(3) {
   margin: 12px 0 0;
   color: #899aa6;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.6;
 }
 .premium-hero-copy > .mt-6 {
@@ -160,7 +152,7 @@ body.midnight-canvas {
   gap: 8px 18px;
   margin-top: 18px;
   color: #8e9eaa;
-  font-size: 10px;
+  font-size: 12px;
   line-height: 1.5;
 }
 .premium-hero-layout #heroCharacterStage {
@@ -177,7 +169,7 @@ body.midnight-canvas {
   position: absolute;
   inset: 3% -7% 10%;
   z-index: -1;
-  background: radial-gradient(ellipse, rgba(54, 181, 198, .28), rgba(33, 103, 127, .10) 42%, transparent 70%);
+  background-image: none;
   filter: blur(16px);
   pointer-events: none;
 }
@@ -278,9 +270,9 @@ section:not(#hero) > div > .text-center:has(> h2) h2 {
 }
 section:not(#hero) > div > .text-center:has(> h2) h2 span {
   background: linear-gradient(110deg, #e1f5f6, #88d6e0);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+  
+  
+  -webkit-text-fill-color: #f8fafc;
 }
 section:not(#hero) > div > .text-center:has(> h2) > p {
   max-width: 68ch;
@@ -316,7 +308,7 @@ section:nth-of-type(even):not(#hero) {
 #capabilities .bento-tile:nth-child(1),
 #capabilities .bento-tile:nth-child(4n + 2) {
   grid-column: span 6;
-  background: radial-gradient(ellipse at 90% 0%, rgba(54, 151, 169, .19), transparent 65%), #101c26;
+  background-image: none;
 }
 #capabilities .bento-tile h3 {
   font-size: clamp(1.2rem, 1.8vw, 1.65rem);
@@ -339,10 +331,10 @@ section:nth-of-type(even):not(#hero) {
   border-radius: 999px;
 }
 .fx-dawn-gate {
-  background: radial-gradient(ellipse at 15% 0%, rgba(53, 128, 147, .15), transparent 45%), #080e15;
+  background-image: none;
   border-top: 1px solid var(--line-soft);
   padding-top: clamp(42px, 6vw, 90px);
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: "Instrument Sans", system-ui, sans-serif;
 }
 .fx-dawn-gate > div > .grid > :first-child {
   border-bottom: 1px solid var(--line-soft);
@@ -389,7 +381,7 @@ section:nth-of-type(even):not(#hero) {
   .premium-hero-copy > p:nth-of-type(3) { order: 7; }
   .premium-hero-copy > .mt-6 { order: 8; }
   #hero {
-    background: radial-gradient(ellipse at 50% 31%, rgba(40, 132, 151, .25), transparent 28%), #080e15;
+    background-image: none;
   }
   #capabilities.bento-track { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   #capabilities .bento-tile { grid-column: 1 / -1 !important; min-height: 0; border-radius: 20px; }
@@ -419,7 +411,7 @@ section .orb-state-btn {
   color: #c4d0d8;
   border-radius: 999px;
   box-shadow: none;
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: "Instrument Sans", system-ui, sans-serif;
 }
 section .filter-pill.active,
 section .hero-tab-btn.active,
@@ -459,10 +451,7 @@ section .orb-state-btn.active {
 
 /* Immersive product presentation */
 #hero {
-  background:
-    radial-gradient(ellipse at 75% 39%, rgba(72, 97, 173, .22), transparent 35%),
-    radial-gradient(ellipse at 58% 27%, rgba(45, 151, 163, .18), transparent 39%),
-    linear-gradient(155deg, #080c12 0%, #09131c 52%, #0a1019 100%);
+  background-image: none;
 }
 #hero::before {
   opacity: .6;
@@ -501,7 +490,7 @@ section .orb-state-btn.active {
 .floating-nav {
   background: linear-gradient(110deg, rgba(15, 24, 32, .96), rgba(8, 14, 22, .96));
   border-color: rgba(175, 214, 230, .2);
-  box-shadow: 0 10px 35px rgba(0, 0, 0, .3), inset 0 1px rgba(255, 255, 255, .04);
+  box-shadow: 0 10px 35px rgba(0, 0, 0, .3);
 }
 @media (min-width: 1024px) {
   #hero { padding-top: clamp(110px, 9vw, 150px); }
@@ -556,10 +545,7 @@ section .orb-state-btn.active {
 section:not(#hero) > div > .text-center:has(> h2) h2 { font-weight: 600; }
 @media (max-width: 767px) {
   #hero {
-    background:
-      radial-gradient(ellipse at 50% 33%, rgba(63, 107, 174, .25), transparent 36%),
-      radial-gradient(ellipse at 75% 15%, rgba(36, 130, 147, .15), transparent 30%),
-      #080e15;
+    background-image: none;
   }
   .premium-hero-layout #heroCharacterStage { max-width: 430px !important; margin-inline: auto !important; }
   #heroCharacterStage #heroParallaxWrap { width: min(78%, 320px); }

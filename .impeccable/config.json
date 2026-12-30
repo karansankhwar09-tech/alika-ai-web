@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "instrument sans",
+        "createdAt": "2026-12-30T04:02:59.784Z",
+        "reason": "Explicitly requested by user brief"
+      }
+    ]
+  }
+}
